@@ -4,7 +4,8 @@ import debounce from 'lodash.debounce';
 import Entity from './Entity';
 import { faSearch, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { AwesomeIcon } from '../AwesomeIcon';
-import Toolbar from './Toolbar';
+import Toolbar, { panelId, tabId } from './Toolbar';
+import AddEntityPanel from './AddEntityPanel';
 import Events, { createEventScope } from '../../lib/Events';
 import { record, whenLoaded } from '../../lib/history';
 
@@ -20,6 +21,7 @@ export default class SceneGraph extends React.Component {
   };
 
   state = {
+    activeTab: 'hierarchy',
     entities: [],
     expandedElements: new WeakMap(),
     filter: '',
@@ -77,6 +79,20 @@ export default class SceneGraph extends React.Component {
     }
     if (prevProps.visible !== this.props.visible) this.observeSize();
   }
+
+  setActiveTab = (activeTab) => {
+    if (activeTab === this.state.activeTab) return;
+    this.setState({ activeTab, scrollTop: 0 }, () => {
+      this.observeSize();
+      if (activeTab === 'hierarchy' && this.props.selectedEntity) {
+        this.revealSelection();
+      }
+    });
+  };
+
+  addPrimitive = (element) => {
+    if (element) Events.emit('entitycreate', { element, components: {} });
+  };
 
   observeSize() {
     this.resizeObserver?.disconnect();
@@ -314,6 +330,20 @@ export default class SceneGraph extends React.Component {
 
   render() {
     if (!this.props.visible) return null;
+    if (this.state.activeTab === 'add') {
+      return (
+        <div id="scenegraph" className="scenegraph">
+          <div className="scenegraph-toolbar">
+            <Toolbar activeTab="add" onTabChange={this.setActiveTab} />
+          </div>
+          <AddEntityPanel
+            id={panelId('add')}
+            labelledBy={tabId('add')}
+            onSelectPrimitive={this.addPrimitive}
+          />
+        </div>
+      );
+    }
     const rows = this.getVisibleEntities();
     const first = Math.max(
       0,
@@ -332,7 +362,14 @@ export default class SceneGraph extends React.Component {
     return (
       <div id="scenegraph" className="scenegraph">
         <div className="scenegraph-toolbar">
-          <Toolbar />
+          <Toolbar activeTab="hierarchy" onTabChange={this.setActiveTab} />
+        </div>
+        <div
+          id={panelId('hierarchy')}
+          className="hierarchy-panel"
+          role="tabpanel"
+          aria-labelledby={tabId('hierarchy')}
+        >
           <div className="search">
             <input
               id="filter"
@@ -367,49 +404,49 @@ export default class SceneGraph extends React.Component {
               <AwesomeIcon icon={faSearch} />
             )}
           </div>
-        </div>
-        <div
-          className="outliner"
-          role="tree"
-          aria-label="Scene entities"
-          tabIndex="0"
-          ref={this.outliner}
-          aria-activedescendant={
-            selected >= first && selected < end
-              ? this.rowId(this.props.selectedEntity)
-              : undefined
-          }
-          onKeyDown={this.onKeyDown}
-          onScroll={(event) =>
-            this.setState({ scrollTop: event.currentTarget.scrollTop })
-          }
-        >
           <div
-            role="presentation"
-            aria-hidden="true"
-            style={{ height: first * ROW_HEIGHT }}
-          />
-          {rows.slice(first, end).map(({ entity, depth }) => (
-            <Entity
-              key={this.rowId(entity)}
-              id={this.rowId(entity)}
-              depth={depth}
-              entity={entity}
-              isFiltering={!!this.state.filter}
-              isExpanded={!!this.state.expandedElements.get(entity)}
-              isSelected={entity === this.props.selectedEntity}
-              selectEntity={this.handleRowSelect}
-              toggleExpandedCollapsed={this.toggleExpandedCollapsed}
-              onDragStart={this.onDragStart}
-              onDrop={this.onDrop}
+            className="outliner"
+            role="tree"
+            aria-label="Scene entities"
+            tabIndex="0"
+            ref={this.outliner}
+            aria-activedescendant={
+              selected >= first && selected < end
+                ? this.rowId(this.props.selectedEntity)
+                : undefined
+            }
+            onKeyDown={this.onKeyDown}
+            onScroll={(event) =>
+              this.setState({ scrollTop: event.currentTarget.scrollTop })
+            }
+          >
+            <div
+              role="presentation"
+              aria-hidden="true"
+              style={{ height: first * ROW_HEIGHT }}
             />
-          ))}
-          <div
-            role="presentation"
-            aria-hidden="true"
-            style={{ height: (rows.length - end) * ROW_HEIGHT }}
-          />
-          {!rows.length && <p role="status">No matching entities.</p>}
+            {rows.slice(first, end).map(({ entity, depth }) => (
+              <Entity
+                key={this.rowId(entity)}
+                id={this.rowId(entity)}
+                depth={depth}
+                entity={entity}
+                isFiltering={!!this.state.filter}
+                isExpanded={!!this.state.expandedElements.get(entity)}
+                isSelected={entity === this.props.selectedEntity}
+                selectEntity={this.handleRowSelect}
+                toggleExpandedCollapsed={this.toggleExpandedCollapsed}
+                onDragStart={this.onDragStart}
+                onDrop={this.onDrop}
+              />
+            ))}
+            <div
+              role="presentation"
+              aria-hidden="true"
+              style={{ height: (rows.length - end) * ROW_HEIGHT }}
+            />
+            {!rows.length && <p role="status">No matching entities.</p>}
+          </div>
         </div>
       </div>
     );
