@@ -117,3 +117,24 @@ export function areVectorsEqual(v1, v2) {
     Object.is(v1.w, v2.w)
   );
 }
+
+/**
+ * Turn a schema or component name into a readable label.
+ * e.g. 'segmentsHeight' -> 'Segments height', 'look-controls' -> 'Look controls'.
+ */
+export function humanize(name) {
+  const words = String(name)
+    .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/[-_]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .map((word, index) =>
+      /^[A-Z\d]{2,}$/.test(word)
+        ? word
+        : index === 0
+          ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+          : word.toLowerCase()
+    );
+  return words.join(' ');
+}

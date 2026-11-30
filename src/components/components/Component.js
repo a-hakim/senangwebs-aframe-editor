@@ -7,6 +7,7 @@ import Collapsible from '../Collapsible';
 import Events, { createEventScope } from '../../lib/Events';
 import Swal from 'sweetalert2';
 import { record } from '../../lib/history';
+import { humanize } from '../../lib/utils';
 
 const isSingleProperty = AFRAME.schema.isSingleProperty;
 
@@ -127,13 +128,22 @@ export default class Component extends React.Component {
     }
 
     return (
-      <Collapsible collapsed={this.props.isCollapsed} label={this.props.name}>
+      <Collapsible
+        collapsed={this.props.isCollapsed}
+        label={this.props.name}
+        className="componentCard"
+      >
         <div className="componentHeader collapsible-header">
           <span
             className="componentTitle"
             title={subComponentName || componentName}
           >
-            <span>{subComponentName || componentName}</span>
+            <span className="componentName">{humanize(componentName)}</span>
+            {subComponentName && (
+              <span className="componentInstance">
+                {subComponentName.slice(componentName.length + 2)}
+              </span>
+            )}
           </span>
           <div className="componentHeaderActions">
             {/* <button type="button"
@@ -154,8 +164,9 @@ export default class Component extends React.Component {
             </button> */}
             <button
               type="button"
-              title="Remove component"
-              className="button"
+              title={'Remove ' + (subComponentName || componentName)}
+              aria-label={'Remove ' + (subComponentName || componentName)}
+              className="button componentRemove"
               onClick={this.removeComponent}
             >
               <AwesomeIcon icon={faTrashAlt} />

@@ -67,9 +67,9 @@ export default class Mixin extends React.Component {
   render() {
     return (
       <div className="mixinOptions">
-        <div className="propertyRow">
-          <span className="text">mixins</span>
-          <span className="mixinValue">
+        <div className="propertyRow propertyRowStacked">
+          <span className="text">Mixins</span>
+          <span className="propertyControl mixinValue">
             <Select
               aria-label="Mixins"
               id="mixinSelect"

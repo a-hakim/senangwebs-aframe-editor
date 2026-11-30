@@ -58,19 +58,6 @@ propertyRowDefined() {
   color #A3A3A3
   width 100%
 
-div.vec2,
-div.vec3,
-div.vec4
-  display flex
-  gap 4px
-
-.vec2 input.number,
-.vec3 input.number
-  width 50px
-
-.vec4 input.number
-  width 34px
-
 .collapsible-header
   align-items center
   display flex
@@ -79,21 +66,10 @@ div.vec4
     color #fff
 
 .collapsible-content
-  padding 5px 0
+  padding 8px 0 12px
   display flex
   flex-direction column
-  gap 8px
-
-.componentTitle span
-  max-width 200px
-  overflow hidden
-  text-overflow ellipsis
-  text-transform uppercase
-  white-space nowrap
-  color #fff
-  font-weight 600
-  vertical-align bottom !important
-  display flex
+  gap 6px
 
 .collapsible .static
   display flex
@@ -169,71 +145,6 @@ div.vec4
   border-top-color $white
   margin-top 7px
 
-.propertyRow
-  display flex
-  flex-direction column
-  font-size 12px
-  min-height 30px
-  padding 2px 15px
-
-  .text
-    cursor default
-    display inline-block
-    overflow hidden
-    padding-bottom 4px
-    text-overflow ellipsis
-    vertical-align middle
-    width 180px
-    text-transform capitalize
-
-  .map_value
-    margin 0 0 0 5px
-    width 68px
-
-  .Select-control
-    font-size 11px
-    height 24px
-
-  .Select-placeholder,
-  .Select--single > .Select-control .Select-value
-    line-height 19px
-
-  .Select-input
-    height 22px
-
-  input[type=text],
-  input[type=number],
-  input.string,
-  input.number
-    background $bgdark
-    border-radius 8px
-    color white
-    min-height 32px
-    padding-bottom 1px
-    padding-left 8px
-    padding-right 8px
-    padding-top 1px
-    &:last-child
-      padding-right 0
-
-  input.string
-    padding-left 8px
-    box-sizing border-box
-    width 100%
-
-  input[type=text]:focus,
-  input.string:focus
-    box-shadow none
-
-  .color_value
-    margin 0 0 0 5px
-    width 68px
-    letter-spacing 1px
-
-.propertyRowDefined .text
-  color $red
-  font-weight 500
-
 .components *
   vertical-align middle
 
@@ -249,34 +160,6 @@ a.help-link
 a.help-linkhover
   opacity 1
 
-#addComponentContainer
-  align-items center
-  display flex
-  flex-direction column
-  justify-content center
-  padding 20px 10px
-  background $bgdark
-
-  #addComponent
-    text-align left
-    width 200px
-    .select__control
-      background #161616
-      height 35px
-      color $primary
-    .option
-      display flex
-      justify-content space-between
-      span
-        color $primary
-
-  #addComponentHeader
-    font-size 15px
-    margin 5px 0 10px 0
-
-  input[type=text]:focus
-    box-shadow none
-
 .Select-menu-outer .is-focused span
   color #fff
 
@@ -287,8 +170,6 @@ a.help-linkhover
 #componentEntityHeader
   .collapsible-header
     position relative
-  .collapse-button
-    display none
   .static
     height 14px
     background $bgdark
@@ -304,12 +185,6 @@ a.help-linkhover
 #mixinSelect
   width 100%
 
-.propertyRow .texture
-  display flex
-  gap 4px
-  input
-    margin-left 0
-
 #componentEntityHeader .gltfIcon img
   top 0
 
@@ -317,3 +192,5 @@ svg
   color $white
   &:hover
     color $primary
+
+@import './inspectorPanel'

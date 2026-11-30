@@ -13,6 +13,9 @@ import Vec4Widget from '../widgets/Vec4Widget';
 import Vec3Widget from '../widgets/Vec3Widget';
 import Vec2Widget from '../widgets/Vec2Widget';
 import { updateEntity } from '../../lib/entity';
+import { humanize } from '../../lib/utils';
+
+const STACKED_TYPES = ['vec2', 'vec3', 'vec4'];
 
 export default class PropertyRow extends React.Component {
   static propTypes = {
@@ -134,31 +137,36 @@ export default class PropertyRow extends React.Component {
       props.schema.type === 'selector'
         ? props.entity.getDOMAttribute(props.componentname)?.[props.name]
         : JSON.stringify(props.data);
+    const isDefined = props.isSingle
+      ? !!props.entity.getDOMAttribute(props.componentname)
+      : props.name in (props.entity.getDOMAttribute(props.componentname) || {});
     const title =
-      props.name + '\n - type: ' + props.schema.type + '\n - value: ' + value;
+      props.name +
+      '\n - type: ' +
+      props.schema.type +
+      '\n - value: ' +
+      value +
+      (isDefined ? '\n - set on this entity' : '\n - default value');
+    const isStacked = STACKED_TYPES.includes(props.schema.type);
 
     const className = clsx({
       propertyRow: true,
-      propertyRowDefined: props.isSingle
-        ? !!props.entity.getDOMAttribute(props.componentname)
-        : props.name in
-          (props.entity.getDOMAttribute(props.componentname) || {})
+      propertyRowStacked: isStacked,
+      propertyRowDefined: isDefined
     });
 
     return (
       <div className={className}>
         <label
-          htmlFor={
-            ['vec2', 'vec3', 'vec4'].includes(props.schema.type)
-              ? this.id + '-x'
-              : this.id
-          }
+          htmlFor={isStacked ? this.id + '-x' : this.id}
           className="text"
           title={title}
         >
-          {props.name}
+          {humanize(props.name)}
         </label>
-        {this.getWidget(props.schema.type)}
+        <div className="propertyControl">
+          {this.getWidget(props.schema.type)}
+        </div>
       </div>
     );
   }

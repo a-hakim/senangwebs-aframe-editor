@@ -48,9 +48,9 @@ export default class CommonComponents extends React.Component {
     });
   }
 
-  renderCommonAttributes() {
+  renderCommonAttributes(names) {
     const entity = this.props.entity;
-    return ['position', 'rotation', 'scale', 'visible'].map((componentName) => {
+    return names.map((componentName) => {
       const schema = AFRAME.components[componentName].schema;
       var data = entity.object3D[componentName];
       if (componentName === 'rotation') {
@@ -96,6 +96,7 @@ export default class CommonComponents extends React.Component {
     if (!entity) {
       return <div />;
     }
+    const className = (entity.getAttribute('class') || '').trim();
 
     return (
       <Collapsible id="componentEntityHeader" className="commonComponents">
@@ -103,24 +104,38 @@ export default class CommonComponents extends React.Component {
           <EntityRepresentation entity={entity} />
         </div>
         <div className="collapsible-content">
+          <p className="propertyGroupTitle">Identity</p>
           <div className="propertyRow">
             <label htmlFor="entity-id" className="text">
               ID
             </label>
-            <InputWidget
-              id="entity-id"
-              label="Entity ID"
-              onChange={changeId}
-              entity={entity}
-              name="id"
-              value={entity.id}
-            />
+            <div className="propertyControl">
+              <InputWidget
+                id="entity-id"
+                label="Entity ID"
+                onChange={changeId}
+                entity={entity}
+                name="id"
+                value={entity.id}
+              />
+            </div>
           </div>
           <div className="propertyRow">
-            <label className="text">class</label>
-            <span>{entity.getAttribute('class')}</span>
+            <span className="text">Class</span>
+            <div className="propertyControl">
+              {className ? (
+                <span className="propertyValue" title={className}>
+                  {className}
+                </span>
+              ) : (
+                <span className="propertyValue empty">None</span>
+              )}
+            </div>
           </div>
-          {this.renderCommonAttributes()}
+          <p className="propertyGroupTitle">Transform</p>
+          {this.renderCommonAttributes(['position', 'rotation', 'scale'])}
+          <p className="propertyGroupTitle">Settings</p>
+          {this.renderCommonAttributes(['visible'])}
           <Mixins entity={entity} />
         </div>
       </Collapsible>

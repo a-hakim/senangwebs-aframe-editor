@@ -1,0 +1,342 @@
+// Properties panel: property rows, component cards, add-component bar.
+// The entity header (#componentEntityHeader .static) is intentionally untouched.
+
+$fieldBg = $bgdark
+$fieldBorder = #27272a
+$fieldBorderHover = #3f3f46
+$fieldBgHover = #111114
+$fieldBgFocus = #000000
+$labelMuted = #a1a1aa
+$textStrong = #fafafa
+
+// Group headings inside the entity section
+.propertyGroupTitle
+  margin 10px 16px 2px
+  color #71717a
+  font-size 11px
+  font-weight 600
+  letter-spacing 0.06em
+  text-transform uppercase
+
+  &:first-child
+    margin-top 4px
+
+// Property rows: label on the left, control on the right
+.propertyRow
+  display grid
+  grid-template-columns 96px minmax(0, 1fr)
+  align-items center
+  column-gap 10px
+  row-gap 6px
+  min-height 32px
+  padding 0 16px
+  font-size 12px
+
+  > .text
+    position relative
+    display block
+    overflow hidden
+    color $labelMuted
+    cursor default
+    font-size 12px
+    padding 0
+    text-overflow ellipsis
+    text-transform none
+    white-space nowrap
+    width auto
+
+  &.propertyRowStacked
+    grid-template-columns minmax(0, 1fr)
+    row-gap 6px
+
+  input[type=text],
+  input[type=number],
+  input.string,
+  input.number
+    box-sizing border-box
+    width 100%
+    min-width 0
+    min-height 30px
+    margin 0
+    padding 0 8px
+    background $fieldBg
+    border 0
+    border-radius 6px
+    color $textStrong
+    font-size 13px
+
+    &:hover
+      background $fieldBgHover
+
+    &:focus
+      background $fieldBgFocus
+      box-shadow none
+      outline none
+
+  input[type=checkbox]
+    width 18px
+    height 18px
+
+  .field-error
+    flex-basis 100%
+    font-size 11px
+
+// A property that is explicitly set on the entity (not a default)
+.propertyRowDefined > .text
+  color $textStrong
+  font-weight 500
+
+  &::before
+    content ''
+    display inline-block
+    width 6px
+    height 6px
+    margin-right 6px
+    border-radius 50%
+    background $primary
+    vertical-align 1px
+
+.propertyControl
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap 6px
+  min-width 0
+
+  > .select-widget,
+  > .mixinValue,
+  > .color-widget,
+  > .texture,
+  > input
+    flex 1 1 auto
+    min-width 0
+    width 100%
+
+.propertyValue
+  overflow hidden
+  color #e4e4e7
+  font-size 13px
+  text-overflow ellipsis
+  white-space nowrap
+
+  &.empty
+    color #71717a
+    font-style italic
+
+// Vectors with coloured axis tags
+.propertyRow .vec2,
+.propertyRow .vec3,
+.propertyRow .vec4
+  display grid
+  gap 6px
+  width 100%
+
+.propertyRow .vec2
+  grid-template-columns repeat(2, minmax(0, 1fr))
+
+.propertyRow .vec3
+  grid-template-columns repeat(3, minmax(0, 1fr))
+
+.propertyRow .vec4
+  grid-template-columns repeat(4, minmax(0, 1fr))
+
+.vec-field
+  position relative
+  display flex
+  flex-wrap wrap
+  min-width 0
+
+.propertyRow .vec-field input.number
+  padding-left 22px
+
+.vec-axis
+  position absolute
+  top 0
+  left 0
+  z-index 1
+  display flex
+  align-items center
+  justify-content center
+  width 20px
+  height 30px
+  font-size 10px
+  font-weight 700
+  pointer-events none
+
+.axis-x .vec-axis
+  color #f87171
+
+.axis-y .vec-axis
+  color #4ade80
+
+.axis-z .vec-axis
+  color #60a5fa
+
+.axis-w .vec-axis
+  color #c084fc
+
+// Selects, colours and textures inside rows
+.propertyRow
+  .select__control
+    min-height 30px
+    background $fieldBg
+    border 0
+    border-radius 6px
+    font-size 13px
+
+    &:hover
+      background $fieldBgHover
+
+  .select__control--is-focused
+    background $fieldBgFocus
+
+  .select__value-container
+    height auto
+    min-height 28px
+    padding 0 8px
+
+  .select__indicator
+    height auto
+
+  .color-widget
+    display flex
+    gap 6px
+
+    input.color
+      flex 0 0 30px
+      width 30px
+      height 30px
+      padding 2px
+      border 0
+      border-radius 6px
+      background $fieldBg
+      cursor pointer
+
+    input.color_value
+      flex 1
+      width auto
+      margin 0
+      letter-spacing 0.5px
+
+  .texture
+    flex-wrap nowrap
+
+    .texture-picker
+      flex 0 0 30px
+      width 30px
+      height 30px
+      padding 2px
+
+    canvas
+      width 24px
+      height 24px
+
+// Component cards
+.componentCard
+  border-top 1px solid $fieldBorder
+
+  .static
+    padding 8px 10px 8px 8px
+    background $bg
+    border-bottom 0
+
+    &:hover
+      background #1f1f23
+
+  .componentTitle
+    display flex
+    align-items center
+    gap 8px
+    min-width 0
+
+  .componentName
+    overflow hidden
+    color $textStrong
+    font-size 13px
+    font-weight 600
+    text-overflow ellipsis
+    white-space nowrap
+
+  .componentInstance
+    flex-shrink 0
+    padding 0 8px
+    border-radius 999px
+    background rgba(0, 255, 153, 0.1)
+    color $primary
+    font-size 11px
+    line-height 18px
+
+  .componentHeaderActions .componentRemove
+    display flex
+    align-items center
+    justify-content center
+    width 28px
+    height 28px
+    padding 0
+    border-radius 6px
+
+    svg
+      color #71717a
+
+    &:hover,
+    &:focus-visible
+      background #3b1d1b
+
+      svg
+        color #f87171
+
+  .collapsible-content
+    padding 2px 0 14px
+
+// "Components" bar with add-component search
+#addComponentContainer
+  display flex
+  flex-direction column
+  gap 8px
+  padding 14px 16px
+  background $bgdark
+  border-top 1px solid $fieldBorder
+
+  .addComponentHeading
+    display flex
+    align-items center
+    gap 8px
+
+  #addComponentHeader
+    margin 0
+    color $textStrong
+    font-size 13px
+    font-weight 600
+
+  .addComponentCount
+    min-width 18px
+    padding 0 6px
+    border-radius 999px
+    background #3f3f46
+    color #e4e4e7
+    font-size 11px
+    line-height 18px
+    text-align center
+
+  #addComponent
+    width 100%
+    text-align left
+
+    .select__control
+      min-height 34px
+      background $bg
+      border 0
+      border-radius 8px
+
+      &:hover
+        background #1f1f23
+
+    .select__placeholder
+      color $labelMuted
+
+    .option
+      display flex
+      justify-content space-between
+
+      span
+        color $primary

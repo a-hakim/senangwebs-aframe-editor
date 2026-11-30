@@ -4,6 +4,7 @@ import Events from '../../lib/Events';
 import Select from 'react-select';
 import Swal from 'sweetalert2';
 import { record } from '../../lib/history';
+import DEFAULT_COMPONENTS from './DefaultComponents';
 
 export default class AddComponent extends React.Component {
   static propTypes = {
@@ -90,10 +91,18 @@ export default class AddComponent extends React.Component {
     }
 
     this.getComponentsOptions();
+    const count = Object.keys(entity.components).filter(
+      (name) => !DEFAULT_COMPONENTS.includes(name)
+    ).length;
 
     return (
       <div id="addComponentContainer">
-        <p id="addComponentHeader">COMPONENTS</p>
+        <div className="addComponentHeading">
+          <p id="addComponentHeader">Components</p>
+          <span className="addComponentCount" title="Components on this entity">
+            {count}
+          </span>
+        </div>
         <Select
           aria-label="Add component"
           id="addComponent"
@@ -102,7 +111,8 @@ export default class AddComponent extends React.Component {
           options={this.options}
           simpleValue
           clearable={true}
-          placeholder="Add component..."
+          placeholder="+ Add a component..."
+          value={null}
           noResultsText="No components found"
           onChange={this.addComponent}
           optionRenderer={this.renderOption}
