@@ -35233,7 +35233,31 @@ body.aframe-inspector-opened {
   padding: 0;
   height: 48px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#aframeInspector #toolbar .toolbarActions .toolbarTabs {
+  display: contents;
+}
+#aframeInspector #toolbar .toolbarActions .button.tab {
+  color: #aaa;
+  border-bottom: 2px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+#aframeInspector #toolbar .toolbarActions .button.tab:hover {
+  color: #fff;
+}
+#aframeInspector #toolbar .toolbarActions .button.tab.active {
+  color: #0f9;
+  border-bottom-color: #0f9;
+}
+#aframeInspector #toolbar .toolbarActions #playPauseScene {
+  color: #aaa;
+  cursor: pointer;
+}
+#aframeInspector #toolbar .toolbarActions #playPauseScene:hover,
+#aframeInspector #toolbar .toolbarActions #playPauseScene[aria-pressed='true'] {
+  color: #0f9;
 }
 #aframeInspector #toolbar .toolbarActions a.button {
   display: flex;
@@ -35315,6 +35339,12 @@ body.aframe-inspector-opened {
   height: 100%;
   min-height: 0;
   flex: 1;
+}
+#aframeInspector #scenegraph .hierarchy-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 #aframeInspector #scenegraph .entity {
   background: #18181b;
@@ -35564,19 +35594,6 @@ body.aframe-inspector-opened {
   color: #a3a3a3;
   width: 100%;
 }
-#aframeInspector div.vec2,
-#aframeInspector div.vec3,
-#aframeInspector div.vec4 {
-  display: flex;
-  gap: 4px;
-}
-#aframeInspector .vec2 input.number,
-#aframeInspector .vec3 input.number {
-  width: 50px;
-}
-#aframeInspector .vec4 input.number {
-  width: 34px;
-}
 #aframeInspector .collapsible-header {
   align-items: center;
   display: flex;
@@ -35586,21 +35603,10 @@ body.aframe-inspector-opened {
   color: #fff;
 }
 #aframeInspector .collapsible-content {
-  padding: 5px 0;
+  padding: 8px 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-#aframeInspector .componentTitle span {
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fff;
-  font-weight: 600;
-  vertical-align: bottom !important;
-  display: flex;
+  gap: 6px;
 }
 #aframeInspector .collapsible .static {
   display: flex;
@@ -35667,75 +35673,6 @@ body.aframe-inspector-opened {
   border-top-color: #a3a3a3;
   margin-top: 7px;
 }
-#aframeInspector .propertyRow {
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  min-height: 30px;
-  padding: 2px 15px;
-}
-#aframeInspector .propertyRow .text {
-  cursor: default;
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 4px;
-  text-overflow: ellipsis;
-  vertical-align: middle;
-  width: 180px;
-  text-transform: capitalize;
-}
-#aframeInspector .propertyRow .map_value {
-  margin: 0 0 0 5px;
-  width: 68px;
-}
-#aframeInspector .propertyRow .Select-control {
-  font-size: 11px;
-  height: 24px;
-}
-#aframeInspector .propertyRow .Select-placeholder,
-#aframeInspector .propertyRow .Select--single > .Select-control .Select-value {
-  line-height: 19px;
-}
-#aframeInspector .propertyRow .Select-input {
-  height: 22px;
-}
-#aframeInspector .propertyRow input[type=text],
-#aframeInspector .propertyRow input[type=number],
-#aframeInspector .propertyRow input.string,
-#aframeInspector .propertyRow input.number {
-  background: #09090b;
-  border-radius: 8px;
-  color: #fff;
-  min-height: 32px;
-  padding-bottom: 1px;
-  padding-left: 8px;
-  padding-right: 8px;
-  padding-top: 1px;
-}
-#aframeInspector .propertyRow input[type=text]:last-child,
-#aframeInspector .propertyRow input[type=number]:last-child,
-#aframeInspector .propertyRow input.string:last-child,
-#aframeInspector .propertyRow input.number:last-child {
-  padding-right: 0;
-}
-#aframeInspector .propertyRow input.string {
-  padding-left: 8px;
-  box-sizing: border-box;
-  width: 100%;
-}
-#aframeInspector .propertyRow input[type=text]:focus,
-#aframeInspector .propertyRow input.string:focus {
-  box-shadow: none;
-}
-#aframeInspector .propertyRow .color_value {
-  margin: 0 0 0 5px;
-  width: 68px;
-  letter-spacing: 1px;
-}
-#aframeInspector .propertyRowDefined .text {
-  color: #0f9;
-  font-weight: 500;
-}
 #aframeInspector .components * {
   vertical-align: middle;
 }
@@ -35751,37 +35688,6 @@ body.aframe-inspector-opened {
 #aframeInspector a.help-linkhover {
   opacity: 1;
 }
-#aframeInspector #addComponentContainer {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 20px 10px;
-  background: #09090b;
-}
-#aframeInspector #addComponentContainer #addComponent {
-  text-align: left;
-  width: 200px;
-}
-#aframeInspector #addComponentContainer #addComponent .select__control {
-  background: #161616;
-  height: 35px;
-  color: #0f9;
-}
-#aframeInspector #addComponentContainer #addComponent .option {
-  display: flex;
-  justify-content: space-between;
-}
-#aframeInspector #addComponentContainer #addComponent .option span {
-  color: #0f9;
-}
-#aframeInspector #addComponentContainer #addComponentHeader {
-  font-size: 15px;
-  margin: 5px 0 10px 0;
-}
-#aframeInspector #addComponentContainer input[type=text]:focus {
-  box-shadow: none;
-}
 #aframeInspector .Select-menu-outer .is-focused span {
   color: #fff;
 }
@@ -35791,9 +35697,6 @@ body.aframe-inspector-opened {
 }
 #aframeInspector #componentEntityHeader .collapsible-header {
   position: relative;
-}
-#aframeInspector #componentEntityHeader .collapse-button {
-  display: none;
 }
 #aframeInspector #componentEntityHeader .static {
   height: 14px;
@@ -35813,13 +35716,6 @@ body.aframe-inspector-opened {
 #aframeInspector #mixinSelect {
   width: 100%;
 }
-#aframeInspector .propertyRow .texture {
-  display: flex;
-  gap: 4px;
-}
-#aframeInspector .propertyRow .texture input {
-  margin-left: 0;
-}
 #aframeInspector #componentEntityHeader .gltfIcon img {
   top: 0;
 }
@@ -35827,6 +35723,338 @@ body.aframe-inspector-opened {
   color: #a3a3a3;
 }
 #aframeInspector svg:hover {
+  color: #0f9;
+}
+#aframeInspector .propertyGroupTitle {
+  margin: 10px 16px 2px;
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#aframeInspector .propertyGroupTitle:first-child {
+  margin-top: 4px;
+}
+#aframeInspector .propertyRow {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  -moz-column-gap: 10px;
+       column-gap: 10px;
+  row-gap: 6px;
+  min-height: 32px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+#aframeInspector .propertyRow > .text {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: #a1a1aa;
+  cursor: default;
+  font-size: 12px;
+  padding: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+  width: auto;
+}
+#aframeInspector .propertyRow.propertyRowStacked {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 6px;
+}
+#aframeInspector .propertyRow input[type=text],
+#aframeInspector .propertyRow input[type=number],
+#aframeInspector .propertyRow input.string,
+#aframeInspector .propertyRow input.number {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  background: #09090b;
+  border: 0;
+  border-radius: 6px;
+  color: #fafafa;
+  font-size: 13px;
+}
+#aframeInspector .propertyRow input[type=text]:hover,
+#aframeInspector .propertyRow input[type=number]:hover,
+#aframeInspector .propertyRow input.string:hover,
+#aframeInspector .propertyRow input.number:hover {
+  background: #111114;
+}
+#aframeInspector .propertyRow input[type=text]:focus,
+#aframeInspector .propertyRow input[type=number]:focus,
+#aframeInspector .propertyRow input.string:focus,
+#aframeInspector .propertyRow input.number:focus {
+  background: #000;
+  box-shadow: none;
+  outline: none;
+}
+#aframeInspector .propertyRow input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+}
+#aframeInspector .propertyRow .field-error {
+  flex-basis: 100%;
+  font-size: 11px;
+}
+#aframeInspector .propertyRowDefined > .text {
+  color: #fafafa;
+  font-weight: 500;
+}
+#aframeInspector .propertyRowDefined > .text::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #0f9;
+  vertical-align: 1px;
+}
+#aframeInspector .propertyControl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#aframeInspector .propertyControl > .select-widget,
+#aframeInspector .propertyControl > .mixinValue,
+#aframeInspector .propertyControl > .color-widget,
+#aframeInspector .propertyControl > .texture,
+#aframeInspector .propertyControl > input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+#aframeInspector .propertyValue {
+  overflow: hidden;
+  color: #e4e4e7;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#aframeInspector .propertyValue.empty {
+  color: #71717a;
+  font-style: italic;
+}
+#aframeInspector .propertyRow .vec2,
+#aframeInspector .propertyRow .vec3,
+#aframeInspector .propertyRow .vec4 {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+#aframeInspector .propertyRow .vec2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#aframeInspector .propertyRow .vec3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#aframeInspector .propertyRow .vec4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#aframeInspector .vec-field {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#aframeInspector .propertyRow .vec-field input.number {
+  padding-left: 22px;
+}
+#aframeInspector .vec-axis {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+#aframeInspector .axis-x .vec-axis {
+  color: #f87171;
+}
+#aframeInspector .axis-y .vec-axis {
+  color: #4ade80;
+}
+#aframeInspector .axis-z .vec-axis {
+  color: #60a5fa;
+}
+#aframeInspector .axis-w .vec-axis {
+  color: #c084fc;
+}
+#aframeInspector .propertyRow .select__control {
+  min-height: 30px;
+  background: #09090b;
+  border: 0;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#aframeInspector .propertyRow .select__control:hover {
+  background: #111114;
+}
+#aframeInspector .propertyRow .select__control--is-focused {
+  background: #000;
+}
+#aframeInspector .propertyRow .select__value-container {
+  height: auto;
+  min-height: 28px;
+  padding: 0 8px;
+}
+#aframeInspector .propertyRow .select__indicator {
+  height: auto;
+}
+#aframeInspector .propertyRow .color-widget {
+  display: flex;
+  gap: 6px;
+}
+#aframeInspector .propertyRow .color-widget input.color {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: #09090b;
+  cursor: pointer;
+}
+#aframeInspector .propertyRow .color-widget input.color_value {
+  flex: 1;
+  width: auto;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+#aframeInspector .propertyRow .texture {
+  flex-wrap: nowrap;
+}
+#aframeInspector .propertyRow .texture .texture-picker {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+}
+#aframeInspector .propertyRow .texture canvas {
+  width: 24px;
+  height: 24px;
+}
+#aframeInspector .componentCard {
+  border-top: 1px solid #27272a;
+}
+#aframeInspector .componentCard .static {
+  padding: 8px 10px 8px 8px;
+  background: #18181b;
+  border-bottom: 0;
+}
+#aframeInspector .componentCard .static:hover {
+  background: #1f1f23;
+}
+#aframeInspector .componentCard .componentTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#aframeInspector .componentCard .componentName {
+  overflow: hidden;
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#aframeInspector .componentCard .componentInstance {
+  flex-shrink: 0;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(0,255,153,0.1);
+  color: #0f9;
+  font-size: 11px;
+  line-height: 18px;
+}
+#aframeInspector .componentCard .componentHeaderActions .componentRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+}
+#aframeInspector .componentCard .componentHeaderActions .componentRemove svg {
+  color: #71717a;
+}
+#aframeInspector .componentCard .componentHeaderActions .componentRemove:hover,
+#aframeInspector .componentCard .componentHeaderActions .componentRemove:focus-visible {
+  background: #3b1d1b;
+}
+#aframeInspector .componentCard .componentHeaderActions .componentRemove:hover svg,
+#aframeInspector .componentCard .componentHeaderActions .componentRemove:focus-visible svg {
+  color: #f87171;
+}
+#aframeInspector .componentCard .collapsible-content {
+  padding: 2px 0 14px;
+}
+#aframeInspector #addComponentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #09090b;
+  border-top: 1px solid #27272a;
+}
+#aframeInspector #addComponentContainer .addComponentHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#aframeInspector #addComponentContainer #addComponentHeader {
+  margin: 0;
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 600;
+}
+#aframeInspector #addComponentContainer .addComponentCount {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #3f3f46;
+  color: #e4e4e7;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+#aframeInspector #addComponentContainer #addComponent {
+  width: 100%;
+  text-align: left;
+}
+#aframeInspector #addComponentContainer #addComponent .select__control {
+  min-height: 34px;
+  background: #18181b;
+  border: 0;
+  border-radius: 8px;
+}
+#aframeInspector #addComponentContainer #addComponent .select__control:hover {
+  background: #1f1f23;
+}
+#aframeInspector #addComponentContainer #addComponent .select__placeholder {
+  color: #a1a1aa;
+}
+#aframeInspector #addComponentContainer #addComponent .option {
+  display: flex;
+  justify-content: space-between;
+}
+#aframeInspector #addComponentContainer #addComponent .option span {
   color: #0f9;
 }
 #aframeInspector svg:not(:root).svg-inline--fa,
@@ -36095,184 +36323,6 @@ body.aframe-inspector-opened {
   color: #fff;
   padding: 2px 16px;
 }
-#aframeInspector .gallery {
-  display: flex;
-  flex-wrap: wrap;
-  overflow: auto;
-  gap: 12px;
-  padding: 2px;
-}
-#aframeInspector .newimage .gallery,
-#aframeInspector .texture-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  max-height: 65vh;
-}
-#aframeInspector .texture-toolbar {
-  flex-wrap: wrap;
-  max-height: none;
-}
-#aframeInspector .url-input-group {
-  min-width: 220px;
-  flex: 1;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-#aframeInspector .url-input-group input {
-  min-width: 0;
-  flex: 1;
-  padding: 8px;
-}
-#aframeInspector .url-input-group .imageUrl {
-  flex: 1;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: none;
-  background: #232323;
-  color: #0f9;
-  font-size: 13px;
-}
-#aframeInspector .url-input-group .imageUrl::-moz-placeholder {
-  color: #666;
-}
-#aframeInspector .url-input-group .imageUrl::placeholder {
-  color: #666;
-}
-#aframeInspector .url-input-group .load-url-btn {
-  height: 32px;
-  padding: 0 16px;
-  white-space: nowrap;
-  font-size: 12px;
-}
-#aframeInspector .registry-section {
-  margin-bottom: 12px;
-}
-#aframeInspector .section-label {
-  display: block;
-  margin-bottom: 8px;
-  color: #888;
-  font-size: 13px;
-}
-#aframeInspector .gallery-item {
-  border-radius: 8px;
-  box-shadow: 0 0 6px rgba(0,0,0,0.6);
-  cursor: pointer;
-  overflow: hidden;
-  width: 155px;
-  transition: box-shadow 0.15s ease;
-}
-#aframeInspector .modal .gallery-item {
-  padding: 0;
-  text-align: left;
-  line-height: 1.4;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  border: 1px solid #323232;
-  font-weight: normal;
-}
-#aframeInspector .modal .gallery-item img {
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-#aframeInspector .modal .gallery-item .detail {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-}
-#aframeInspector .gallery-item.selected,
-#aframeInspector .gallery-item:hover {
-  box-shadow: 0 0 0 2px #0f9;
-}
-#aframeInspector .gallery-item .detail {
-  background-color: #323232;
-  margin: 0;
-  min-height: 60px;
-  padding: 4px 8px 8px 8px;
-}
-#aframeInspector .preview {
-  width: 250px;
-  flex-shrink: 0;
-}
-#aframeInspector .preview label {
-  color: #888;
-  font-size: 12px;
-  display: block;
-  margin-bottom: 4px;
-}
-#aframeInspector .preview input {
-  display: block;
-  margin: 0 0 12px 0;
-  height: 24px;
-  width: 230px;
-  border-radius: 8px;
-}
-#aframeInspector .preview img {
-  border-radius: 8px;
-  margin-bottom: 8px;
-}
-#aframeInspector .preview button {
-  width: 242px;
-  margin-top: 8px;
-}
-#aframeInspector .preview button:hover {
-  background-color: #0f9;
-  color: #000;
-}
-#aframeInspector .preview .detail {
-  margin-bottom: 8px;
-}
-#aframeInspector .preview .detail .title {
-  color: #fff;
-  display: block;
-  max-width: 230px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 13px;
-}
-#aframeInspector .preview .detail .dimensions {
-  color: #888;
-  font-size: 12px;
-  display: block;
-  margin-top: 4px;
-}
-#aframeInspector .gallery-item.selected .detail,
-#aframeInspector .gallery-item:hover .detail {
-  background-color: #444;
-}
-#aframeInspector .gallery-item .detail span {
-  color: #777;
-  display: block;
-  margin-top: 4px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  width: 140px;
-}
-#aframeInspector .gallery-item.selected .detail span,
-#aframeInspector .gallery-item:hover .detail span {
-  color: #888;
-}
-#aframeInspector .gallery-item .detail span.title {
-  color: #fff !important;
-}
-#aframeInspector .gallery .loading-indicator {
-  background: transparent;
-  box-shadow: none;
-  color: #888;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 40px 20px;
-  font-size: 14px;
-  animation: pulse 1.5s ease-in-out infinite;
-}
 #aframeInspector .modal button {
   -webkit-appearance: none;
      -moz-appearance: none;
@@ -36321,88 +36371,364 @@ body.aframe-inspector-opened {
   background-color: #888;
   cursor: none;
 }
-#aframeInspector .newimage {
-  color: #a3a3a3;
-  display: flex;
-  gap: 24px;
-  font-size: 14px;
-  justify-content: space-between;
-  overflow: visible;
-  max-height: none;
-}
-#aframeInspector .newimage input {
-  color: #0f9;
-  padding: 3px 5px;
-}
 #aframeInspector .texture canvas + input {
   margin-left: 5px;
 }
 #aframeInspector .texture svg {
   padding-right: 5px;
 }
-#aframeInspector .uploader-normal-button .hidden {
-  display: none;
-}
-#aframeInspector .assets.search {
-  position: relative;
-  margin-top: 8px;
-  width: 100%;
-}
-#aframeInspector .assets.search svg {
-  position: absolute;
-  right: 10px;
-  top: 8px;
-}
-#aframeInspector .assets.search input {
-  width: calc(100% - 12px);
-  height: 20px;
-  padding: 5px;
-  border-radius: 8px;
-}
-#aframeInspector .new_asset_options {
-  width: 100%;
-  min-width: 0;
-  flex: 1;
-}
-#aframeInspector .new_asset_options > input {
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 32px;
-  margin-bottom: 12px;
-}
-#aframeInspector .new_asset_options > ul {
-  margin-left: 10px;
-  padding: 5px;
-}
-#aframeInspector .new_asset_options > ul > li {
-  padding: 10px 0;
-}
-#aframeInspector .new_asset_options .imageUrl {
-  margin-left: 5px;
-  width: 350px;
-  height: 24px;
-  border-radius: 8px;
-}
 #aframeInspector .texture canvas {
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 8px;
   cursor: pointer;
 }
-@media (max-width: 620px) {
-  #aframeInspector .newimage {
-    flex-direction: column;
+#aframeInspector #textureModal .modal-content {
+  width: 1000px;
+  max-height: 760px;
+}
+#aframeInspector #textureModal .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+#aframeInspector #textureModal button:disabled,
+#aframeInspector #textureModal button:disabled:hover {
+  background-color: #27272a;
+  color: #71717a;
+  cursor: not-allowed;
+}
+#aframeInspector #textureModal code {
+  color: #0f9;
+}
+#aframeInspector .tx-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #09090b;
+  border-radius: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  max-width: 100%;
+}
+#aframeInspector #textureModal .tx-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #a1a1aa;
+  text-shadow: none;
+  text-transform: none;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 6px 14px;
+}
+#aframeInspector #textureModal .tx-tabs button:hover {
+  background: #27272a;
+  color: #fff;
+}
+#aframeInspector #textureModal .tx-tabs button.active {
+  background: #27272a;
+  color: #0f9;
+}
+#aframeInspector .tx-count {
+  background: #3f3f46;
+  color: #e4e4e7;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  min-width: 18px;
+  padding: 0 6px;
+  text-align: center;
+}
+#aframeInspector .tx-hint {
+  flex-shrink: 0;
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+#aframeInspector .tx-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+#aframeInspector .tx-body.with-details {
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+#aframeInspector .tx-main {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px;
+}
+#aframeInspector .tx-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #09090b;
+  color: #fff;
+  font-size: 13px;
+}
+#aframeInspector .tx-input:focus {
+  border-color: #0f9;
+  outline: none;
+}
+#aframeInspector .tx-muted {
+  color: #a1a1aa;
+  font-size: 12px;
+  margin: 0;
+}
+#aframeInspector .tx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  align-content: start;
+  align-items: start;
+}
+#aframeInspector #textureModal .tx-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 0 8px;
+  background: #09090b;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  text-transform: none;
+  color: #fff;
+  text-shadow: none;
+}
+#aframeInspector #textureModal .tx-item:hover {
+  background: #09090b;
+  color: #fff;
+  border-color: #71717a;
+}
+#aframeInspector #textureModal .tx-item.selected {
+  border-color: #0f9;
+  box-shadow: 0 0 0 1px #0f9;
+}
+#aframeInspector .tx-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #27272a;
+  margin-bottom: 6px;
+}
+#aframeInspector .tx-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  -o-object-fit: cover;
+     object-fit: cover;
+  image-rendering: auto;
+}
+#aframeInspector .tx-thumb-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #71717a;
+  font-size: 12px;
+}
+#aframeInspector .tx-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #0f9;
+  color: #000;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0 8px;
+  line-height: 20px;
+}
+#aframeInspector .tx-item-name,
+#aframeInspector .tx-item-meta {
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#aframeInspector .tx-item-name {
+  font-size: 13px;
+}
+#aframeInspector .tx-item-meta {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+#aframeInspector .tx-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 16px;
+  border: 1px dashed #3f3f46;
+  border-radius: 10px;
+  color: #a1a1aa;
+  text-align: center;
+}
+#aframeInspector .tx-empty p {
+  margin: 0;
+}
+#aframeInspector .tx-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+#aframeInspector #textureModal .tx-empty-actions button {
+  text-transform: none;
+}
+#aframeInspector .tx-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#aframeInspector .tx-url {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#aframeInspector .tx-url label {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+#aframeInspector .tx-url-row {
+  display: flex;
+  gap: 8px;
+}
+#aframeInspector .tx-url-row .tx-input {
+  flex: 1;
+  min-width: 0;
+}
+#aframeInspector .tx-details {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #09090b;
+  border-radius: 10px;
+}
+#aframeInspector .tx-details label {
+  color: #a1a1aa;
+  font-size: 12px;
+  margin-top: 4px;
+}
+#aframeInspector .tx-details p {
+  margin: 0;
+}
+#aframeInspector .tx-details-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 120px;
+}
+#aframeInspector .tx-preview-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  -o-object-fit: contain;
+     object-fit: contain;
+  background: #27272a;
+  border-radius: 8px;
+}
+#aframeInspector .tx-note {
+  color: #d4d4d8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#aframeInspector #textureModal .tx-primary {
+  margin-top: auto;
+  width: 100%;
+  background: #0f9;
+  color: #000;
+  text-transform: none;
+}
+#aframeInspector #textureModal .tx-primary:hover {
+  background: #59ffbd;
+}
+#aframeInspector .tx-footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #27272a;
+}
+#aframeInspector #textureModal .tx-secondary {
+  background: #27272a;
+  color: #fff;
+  text-transform: none;
+}
+#aframeInspector #textureModal .tx-secondary:hover {
+  background: #3f3f46;
+  color: #fff;
+}
+#aframeInspector #textureModal .tx-danger {
+  color: #ffb4ad;
+}
+#aframeInspector #textureModal .tx-danger:hover {
+  background: #3b1d1b;
+  color: #ffb4ad;
+}
+@media (max-width: 720px) {
+  #aframeInspector .tx-body.with-details {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
   }
-  #aframeInspector .preview {
-    width: 100%;
+  #aframeInspector .tx-details {
+    max-height: 45vh;
+  }
+  #aframeInspector .tx-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   }
 }
-@keyframes pulse {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
+#aframeInspector #textureModal .tx-main,
+#aframeInspector #textureModal .tx-details {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+#aframeInspector #textureModal .tx-main::-webkit-scrollbar,
+#aframeInspector #textureModal .tx-details::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+#aframeInspector #textureModal .tx-main::-webkit-scrollbar-track,
+#aframeInspector #textureModal .tx-details::-webkit-scrollbar-track {
+  background: transparent;
+}
+#aframeInspector #textureModal .tx-main::-webkit-scrollbar-thumb,
+#aframeInspector #textureModal .tx-details::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+#aframeInspector #textureModal .tx-main::-webkit-scrollbar-thumb:hover,
+#aframeInspector #textureModal .tx-details::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
 }
 #aframeInspector svg:not(:root).svg-inline--fa,
 #aframeInspector svg:not(:host).svg-inline--fa {
@@ -36741,106 +37067,67 @@ body.aframe-inspector-opened {
 #aframeInspector .vec4 {
   flex-wrap: wrap;
 }
-#aframeInspector .modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  -webkit-backdrop-filter: blur(4px);
-          backdrop-filter: blur(4px);
-  background-color: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000 /* Ensure modal is on top */;
-}
 #aframeInspector .modal-content {
-  color: #eee /* Light text */;
+  color: #eee;
   border-radius: 8px;
   min-width: 300px;
   max-width: 600px;
   width: 100%;
   box-shadow: 0 4px 15px rgba(0,0,0,0.2);
 }
-#aframeInspector #primitive-modal .modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#aframeInspector #primitive-modal .modal-content {
-  width: 600px;
-}
 #aframeInspector .modal-body {
   display: flex;
   flex-direction: column;
 }
-#aframeInspector #primitive-modal h3 {
-  text-align: center;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  margin: 0.6em 0;
+#aframeInspector .add-entity-panel {
+  background: #18181b;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  box-sizing: border-box;
 }
 #aframeInspector .primitive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)) /* Responsive grid */;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 #aframeInspector .primitive-button {
   background-color: #09090b;
   color: #fff;
   padding: 8px;
   border-radius: 8px;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   text-align: center;
   aspect-ratio: 1;
-  border: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
   justify-content: center;
   align-items: center;
+  font-size: 14px;
 }
-#aframeInspector .primitive-button svg {
+#aframeInspector .primitive-button svg,
+#aframeInspector .primitive-button .primitive-icon {
   width: 48px;
   height: 48px;
   margin: 4px auto;
   color: #a3a3a3;
   opacity: 1;
 }
-#aframeInspector .primitive-button:hover {
-  border: 1px solid #0f9;
+#aframeInspector .primitive-button:hover,
+#aframeInspector .primitive-button:active,
+#aframeInspector .primitive-button:focus-visible {
+  border-color: #0f9;
+  outline: none;
 }
-#aframeInspector .primitive-button:hover svg {
+#aframeInspector .primitive-button:hover svg,
+#aframeInspector .primitive-button:active svg,
+#aframeInspector .primitive-button:focus-visible svg {
   color: inherit;
   opacity: 1;
-}
-#aframeInspector .primitive-button:active {
-  border: 1px solid #0f9;
-}
-#aframeInspector .primitive-button:active svg {
-  color: inherit;
-  opacity: 1;
-}
-#aframeInspector .modal-close-button {
-  background-color: #777 /* Different color for cancel */;
-  color: #eee;
-  border: 1px solid #999;
-  padding: 8px 15px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  align-self: flex-end /* Position cancel button to the right */;
-}
-#aframeInspector .modal-close-button:hover {
-  background-color: #888;
-}
-@media (max-width: 620px) {
-  #aframeInspector #primitive-modal .primitive-grid {
-    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
-  }
 }
 #aframeInspector .error-boundary {
   position: fixed;
@@ -37399,29 +37686,35 @@ body.aframe-inspector-opened {
               'webpack://./src/style/index.styl',
               'webpack://./src/style/scenegraph.styl',
               'webpack://./src/style/components.styl',
+              'webpack://./src/style/inspectorPanel.styl',
               'webpack://./src/style/entity.styl',
               'webpack://./src/style/help.styl',
               'webpack://./src/style/select.styl',
               'webpack://./src/style/textureModal.styl',
+              'webpack://./src/style/textureBrowser.styl',
               'webpack://./src/style/viewport.styl',
               'webpack://./src/style/widgets.styl',
-              'webpack://./src/style/primitiveModal.styl'
+              'webpack://./src/style/modal.styl',
+              'webpack://./src/style/addEntityPanel.styl'
             ],
             names: [],
             mappings:
-              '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',
+              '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',
             sourcesContent: [
               '$primary=#00FF99\n$primaryhover=lighten(#00FF99, 35%)\n\n$bg=#18181B\n$bgdark=#09090B\n$bglight=#18181B\n$bglighter=lighten(#18181B, 10%)\n\n$red=#00FF99\n$green=#22D3EE\n$orange=#d66853\n\n$black=#222\n$gray=#262626\n$grayalt=#323232\n$grayhover=#444\n\n$lightgray=#AAA\n$white=#A3A3A3\n\n$normalfont=system-ui, BlinkMacSystemFont, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif\n$monospace=system-ui, BlinkMacSystemFont, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif\n\nmedia--1024() {\n  @media (min-width: 1024px) {\n    {block}\n  }\n}\n\n/* CSS rules from the original FontAwesomeIcon component */\nsvg:not(:root).svg-inline--fa, svg:not(:host).svg-inline--fa {\n  overflow: visible;\n  box-sizing: content-box;\n}\n\n.svg-inline--fa {\n  display: inline-block;\n  height: 1em;\n  overflow: visible;\n  vertical-align: -0.125em;\n}\n',
-              "@import './lib';\n\nbody.aframe-inspector-opened,\n.toggle-edit\n  font-family BlinkMacSystemFont, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif\n\n.wf-roboto-n4-active body.aframe-inspector-opened,\n.wf-roboto-n4-active .toggle-edit\n  font-family BlinkMacSystemFont, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif\n\nbody.aframe-inspector-opened\n  background $bgdark\n  color #fff\n  font-size 12px\n  margin 0\n  overflow hidden\n\n#aframeInspector\n  // Keep editor controls separate from host-page styling and layout.\n  position fixed\n  inset 0\n  z-index 10\n  pointer-events none\n\n  @import './scenegraph';\n  @import './components';\n  @import './entity';\n  @import './help';\n  @import './select';\n  @import './textureModal';\n  @import './viewport';\n  @import './widgets';\n  @import './primitiveModal';\n\n  .error-boundary\n    position fixed\n    top 0\n    left 0\n    width 100%\n    height 100%\n    display flex\n    align-items center\n    justify-content center\n    background rgba(0, 0, 0, 0.9)\n    z-index 9999\n    pointer-events all\n\n    .error-content\n      background #1e1e1e\n      border 1px solid #ff4444\n      border-radius 8px\n      padding 24px 32px\n      max-width 500px\n      text-align center\n\n      h2\n        color #ff4444\n        margin 0 0 16px 0\n        font-size 18px\n\n      p\n        color #a3a3a3\n        margin 0 0 16px 0\n\n      pre\n        background #0d0d0d\n        color #ff6b6b\n        padding 12px\n        border-radius 4px\n        font-size 12px\n        overflow-x auto\n        text-align left\n        margin 0 0 16px 0\n\n      button\n        background #00ff99\n        color #000\n        border none\n        padding 10px 24px\n        border-radius 4px\n        cursor pointer\n        font-weight 500\n        font-size 14px\n\n        &:hover\n          background #00cc7a\n\n  .Select,\n  code,\n  pre,\n  input,\n  textarea,\n  select\n    font-family $monospace\n    font-size 14px\n\n  .wf-robotomono-n4-active .Select,\n  .wf-robotomono-n4-active code,\n  .wf-robotomono-n4-active pre,\n  .wf-robotomono-n4-active input,\n  .wf-robotomono-n4-active textarea,\n  .wf-robotomono-n4-active select\n    font-family Roboto Mono, Consolas, Andale Mono, Monaco, Courier New, monospace\n\n  hr\n    border 0\n    border-top 1px solid #ccc\n\n  a\n    cursor pointer\n\n  button\n    position relative\n    appearance none\n    background $bgdark\n    border 1px solid $grayalt\n    color #eee\n    cursor pointer\n    font inherit\n    padding 6px 10px\n\n    &:hover\n      color $primary\n      border-color $primary\n\n    &:disabled\n      opacity .55\n      cursor not-allowed\n\n  button:focus-visible,\n  a:focus-visible,\n  input:focus-visible,\n  select:focus-visible,\n  textarea:focus-visible,\n  [tabindex]:focus-visible\n    outline 2px solid $primary !important\n    outline-offset -2px\n\n  [hidden]\n    display none !important\n\n  code\n    font-family Consolas, Andale Mono, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace\n\n  textarea\n    tab-size 4\n    white-space pre\n    word-wrap normal\n\n  textarea.success\n    border-color #8b8 !important\n\n  textarea.fail\n    background-color rgba(255, 0, 0, 0.05)\n    border-color #f00 !important\n\n  textarea,\n  input\n    outline none /* osx */\n\n  .gltfIcon img\n    box-sizing content-box\n    display inline\n    height 20px\n    left 5px\n    padding 0 5px\n    position relative\n    top 4px\n    vertical-align baseline\n    width 20px\n\n  #sidebar,\n  #scenegraph,\n    .panel\n      cursor default\n      user-select none\n\n  #sceneActions\n    display flex\n    flex-direction row\n    position absolute\n    bottom 0\n    z-index 40\n    width calc(20rem - 48px)\n    height 48px\n    background $bg\n    padding-left 48px\n\n  #sceneActions .sceneActionsTitle\n    letter-spacing 0.1em\n    line-height 1rem\n    font-size 0.75rem\n    padding 0.25rem\n    text-align center\n    background #303032\n    color #989899\n    font-weight 500\n\n  #sceneActions .sceneActionsButton\n    display flex\n\n  .toggle-edit\n    pointer-events auto\n    border 0\n    padding 0\n    background-color $bg\n    box-sizing content-box\n    color white\n    font-size 12px\n    left 0px\n    bottom 0px\n    line-height normal\n    margin 0\n    position absolute\n    text-align center\n    text-decoration none\n    width 48px\n    height 48px\n    display flex\n    align-items center\n    justify-content center\n    z-index 40\n\n  .toggle-edit:hover\n    background-color #141417\n    color white\n\n    svg\n      color $red\n\n  .toggle-save,\n  .toggle-live\n    background-color $bg\n    color white\n    height 40px\n    display flex\n    align-items center\n    justify-content center\n    border 0\n    font-size 16px\n    font-weight 500\n    cursor pointer\n\n  .toggle-save:hover,\n  .toggle-live:hover\n    background-color $bgdark\n\n  #saveSceneBtn\n    width 10rem\n\n  #liveSceneBtn\n    width 10rem\n\n  input\n    border 1px solid #555\n    color #fff\n\n  input,\n  .texture canvas\n    transition 0.1s background-color ease-in-out, 0.1s border-color ease-in-out, 0.1s color ease-in-out\n\n  input[type=text],\n  input[type=number],\n  input.string,\n  input.number\n    min-height 14px\n    outline none\n\n  input[type=\"checkbox\"]\n    appearance auto\n    accent-color $primary\n    cursor pointer\n    margin 0\n    height 18px\n    width 18px\n\n  input[type=\"checkbox\"]:focus\n    box-shadow none\n\n  input.number\n    border 0\n    color white !important\n    cursor col-resize\n    font-size 14px\n    padding 2px\n\n  input.stringfocus,\n  input.numberfocus\n    border 1px solid #00FF99\n    color #fff\n    cursor auto\n\n  input.error\n    border 1px solid #a00\n\n  #sidebar\n    min-height 0\n    background $bg\n    width 100%\n    flex-grow 1\n    overflow-y auto\n\n  #sidebar *\n    vertical-align middle\n\n  input,\n  textarea,\n  select\n    background $black\n    border 1px solid transparent\n    color #888\n\n  select\n    background $bglighter\n\n  input[type=color]\n    background-color #333\n    border 1px solid #111\n    height 28px\n    cursor pointer\n\n  input[type=color]\n    cursor pointer\n    height 25px\n    padding 0\n    width 50px\n\n  /* Note these vendor-prefixed selectors cannot be grouped! */\n  input[type=color]-webkit-color-swatch\n    border 0  /* To remove the gray border. */\n\n  input[type=color]-webkit-color-swatch-wrapper\n    padding 0  /* To remove the inner padding. */\n\n  input[type=color]-moz-color-swatch\n    border 0\n\n  input[type=color]-moz-focus-inner\n    border 0  /* To remove the inner border (specific to Firefox). */\n    padding 0\n\n  .hidden\n    visibility hidden\n    display none !important\n\n  a.button\n    color #A3A3A3\n    font-size 16px\n    margin-left 8px\n    display flex\n    align-items center\n    justify-content center\n    text-decoration none\n\n  a.buttonhover\n    color #00FF99\n\n  @keyframes animateopacity\n    from { opacity: 0 }\n    to { opacity: 1 }\n\n  .hide\n    display none\n\n  .a-canvas.state-dragging\n    cursor grabbing\n\n  #rightPanel\n    top 0\n    width 20rem\n    display flex\n    flex-direction column\n    height calc(100vh - 48px)\n    margin-left auto\n\n  #leftPanel,\n  #rightPanel\n    width 320px\n    max-width calc(100vw - 24px)\n    height calc(100vh - 48px)\n    height calc(100dvh - 48px)\n    min-height 0\n    min-width 0\n    overflow hidden\n    background $bg\n    position relative\n    top auto\n\n  #actionBar\n    display flex\n    align-items center\n    box-sizing border-box\n    padding-left 48px\n    width 100vw\n    height 48px\n    background $bg\n    bottom 0\n    position absolute\n\n    #sw-info\n      display flex\n      flex-direction column\n      justify-content center\n      align-items end\n      width max-content\n      height 100%\n      padding 0 10px\n      margin-left auto\n      color $lightgray\n\n  .save-feedback\n    padding 0 12px\n    color $lightgray\n    font-size 11px\n\n  #inspectorContainer\n    display flex\n    justify-content space-between\n    left 0\n    height 100vh\n    height 100dvh\n    pointer-events none\n    position fixed\n    top 0\n    width 100%\n    z-index 20\n\n  #scenegraph,\n  #viewportBar,\n  #actionBar,\n  #leftPanel,\n  #rightPanel\n    pointer-events all\n\n  .aframe-inspector-opened a-scene .a-canvas\n    background-color #191919\n    z-index 9999\n\n  .toggle-sidebar\n    pointer-events auto\n    align-items center\n    display flex\n    height 100%\n    position absolute\n    z-index 40\n\n    button\n      background #262626\n      color #a3a3a3\n      padding 5px\n      border 0\n      border-radius 0\n\n    a\n      background-color #262626\n      color #A3A3A3\n      padding 5px\n      z-index 40\n\n    a.hover\n      background-color #007370\n      color #fff\n\n  .toggle-sidebar.left\n    top 0\n    left 0\n\n  .toggle-sidebar.right\n    top 0\n    right 0\n\n  @media (max-width: 620px)\n    #sw-info\n      display none\n\n#rightPanel ::-webkit-scrollbar\n#leftPanel ::-webkit-scrollbar {\n    width: 8px;\n    height: 8px;\n}\n\n#rightPanel ::-webkit-scrollbar-track\n#leftPanel ::-webkit-scrollbar-track {\n    background: #18181B;\n}\n\n#rightPanel ::-webkit-scrollbar-thumb\n#leftPanel ::-webkit-scrollbar-thumb {\n    background: rgba(0, 0, 0, 0.5);\n    border-radius: 0;\n}\n\n#rightPanel ::-webkit-scrollbar-thumb:hover\n#leftPanel ::-webkit-scrollbar-thumb:hover {\n    background: rgba(0, 0, 0, 0.75);\n}\n\n.swal2-container\n  background-color rgba(0, 0, 0, 0) !important\n  z-index 10 !important\n\n  .swal2-popup\n    background #18181B !important\n    color #fff !important\n    border-radius 8px !important\n    padding 2.5rem 1.5rem !important\n\n  .swal2-title\n    color #fff !important\n    font-size 28px !important\n    font-weight 700 !important\n    margin 0 !important\n\n  .swal2-html-container\n    color #A3A3A3 !important\n    font-size 16px !important\n    line-height 1.6 !important\n    margin 0 !important\n\n  .swal2-icon\n    margin-top 0 !important\n    border-width 3px !important\n\n    &.swal2-warning\n      border-color #f8bb86 !important\n      color #f8bb86 !important\n\n      .swal2-icon-content\n        font-size 60px !important\n\n  .swal2-actions\n    gap 0.75rem !important\n    margin-top 1rem !important\n    width 100% !important\n    justify-content center !important\n\n  .swal2-confirm, .swal2-cancel\n    background #09090B !important\n    color #fff !important\n    border-radius 0.5rem !important\n    padding 14px 28px !important\n    font-weight 700 !important\n    border none !important\n    font-size 16px !important\n    margin 0 !important\n    transition all 0.2s ease\n\n    &:focus\n      box-shadow none !important\n\n  .swal2-cancel:hover\n    background-color red !important\n    color white !important\n\n  .swal2-confirm:hover\n    background-color $primary !important\n    color #18181B !important\n\n  .swal2-input\n    background #09090B !important\n    color #fff !important\n    border 1px solid #323232 !important\n    border-radius 8px !important\n    box-shadow none !important\n    height 48px !important\n    margin 1rem auto !important\n\n    &:focus\n      border-color $primary !important\n      box-shadow none !important\n",
-              "@import './lib';\n\n#toolbar\n  background-color $bgdark\n\n  .toolbarActions\n    padding 0\n    height 48px\n    display grid\n    grid-template-columns repeat(2, minmax(0, 1fr))\n\n    a.button\n      display flex\n      justify-content center\n      align-items center\n      flex-direction column\n      margin 0\n\n      svg\n        color inherit\n\n      span\n        font-size 12px\n\n    a.button:hover\n      color $primary\n\n    a.disabled\n      color #666\n      cursor default\n\n    .button\n      display flex\n      align-items center\n      justify-content center\n      flex-direction column\n      margin 0\n      border-radius 0\n      background $bgdark\n      border 0\n\n      svg\n        color inherit\n\n      span\n        font-size 12px\n\n#leftPanel\n  display flex\n  flex-direction column\n  width 20rem\n  height calc(100vh - 48px)\n\n.scenegraph-menubar\n    flex-shrink 0\n    display flex\n    height 40px\n    width 100%\n    justify-content space-between\n    background-color $bg\n\n#githubLink\n    display flex\n    align-items center\n    gap 8px\n    font-size 14px\n    height 100%\n    width 320px\n    color $lightgray\n    padding 0 10px\n    text-decoration none\n\n    svg\n        height 18px\n\n#githubLink:hover\n    color $primary\n\n    svg\n        color $primary\n\n#scenegraph\n  background $bg\n  border-top 1px solid #111\n  display flex\n  flex-direction column\n  overflow hidden\n  width 100%\n  height 100%\n  min-height 0\n  flex 1\n\n  .entity\n    background $bg\n    cursor pointer\n    display flex\n    justify-content space-between\n    padding 4px 8px\n    white-space nowrap\n    height 40px\n    box-sizing border-box\n    align-items center\n\n    .entity-label\n      display flex\n      align-items center\n      min-width 0\n      overflow hidden\n\n    .entityPrint\n      overflow hidden\n      text-overflow ellipsis\n\n    button\n      background transparent\n      border 0\n      padding 3px\n      flex-shrink 0\n\n    .entityActions\n      flex-shrink 0\n\n    .visibility-button\n      width 24px\n      height 28px\n\n    .collapsespace\n      margin 0\n      padding 0\n      width 16px\n\n    &:focus-within .entityActions\n      display flex\n\n    &:hover\n      background $bgdark\n\n    &.active\n      background-color #09090B\n      color #fff\n      .component:hover\n        color rgba(0, 0, 0, 0.5)\n      .entityActions\n        display flex\n\n    &.novisible\n      &.active\n        span,\n        svg,\n        .collapsespace,\n        .id\n          color #999\n\n      &:not(.active)\n        span,\n        svg,\n        .collapsespace,\n        .id\n          color #626262\n\n    &.drag-before\n      border-top 2px solid $primary\n\n    &.drag-after\n      border-bottom 2px solid $primary\n\n    &.drag-inside\n      background-color $primary\n      color $bgdark\n\n  .component:hover\n    color rgba(0, 0, 0, 0.5)\n\n  .entityIcons\n    margin-left 2px\n\n  .entityActions\n    display none\n    margin 0 4px\n\n    .button\n      color #fff\n      font-size 12px\n      margin-left 6px\n\n  svg\n    color #CCC\n\n  .entityActions svg:hover\n    color $primary\n\n  .active svg\n    color #FAFAFA\n\n  .id\n    color #ccc\n\n  .option.active .id\n    color #fff\n\n  .collapsespace\n    color #eee\n    display inline-block\n    text-align center\n    width 14px\n    margin-left 8px\n\n  .fa-eye\n    color #bbb\n\n  .icons a.button\n    color #fff\n\n  .search\n    display flex\n    align-items center\n    background $bg\n    padding 0px\n    font-size 16px\n    position relative\n    overflow hidden\n\n    input\n      min-width 0\n      flex 1\n      box-sizing border-box\n      padding-right 40px\n      color $white\n      background $bg\n      border-radius 0px\n      border-bottom 1px solid $bgdark\n      height 40px\n      text-indent 10px\n      width 100%\n\n    button\n      position absolute\n      right 0\n      top 0\n      width 40px\n      height 40px\n      margin 0\n      padding 0\n      border 0\n      background transparent\n\n    svg\n      position absolute\n      right 12px\n      top 12px\n\n  .outliner\n    min-height 0\n    overflow auto\n    overflow-anchor none\n    background $bg\n    color $white\n    cursor default\n    flex 1 1 auto\n    font-size 14px\n    line-height normal\n    outline none\n    overflow-y auto\n    padding 0px\n    width 100%\n\n.scenegraph-bottom\n  background-color #323232\n  border-top 1px solid #111\n  bottom 10\n  height 40px\n  left 0\n  z-index 100\n\n  a\n    float right\n    margin 10px\n",
-              '@import \'./lib\';\n\npropertyRowDefined() {\n  .propertyRowDefined {\n    {block}\n  }\n}\n\n.sidebar-header\n  height 16px\n  font-weight 600\n  color white\n\n.panel-hint\n  padding 12px\n  line-height 1.6\n\n#rightPanel .componentHeader.title\n  box-sizing border-box\n  flex-shrink 0\n\n  button\n    width 40px\n    height 40px\n    padding 0\n    border 0\n    border-radius 0\n    background transparent\n    display flex\n    align-items center\n    justify-content center\n    font-size 16px\n\n.componentHeader.title\n  height 40px\n  width 100%\n  display flex\n  align-items center\n  justify-content space-between\n  background-color $bg\n\n  h3\n    margin 0px auto 0px 15px\n    font-size 14px\n    font-family ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;\n\n  a\n    width 40px\n    height 40px\n    display flex\n    align-items center\n    justify-content center\n    font-size 16px\n    cursor pointer\n\n.components\n  background-color $bg\n  color #A3A3A3\n  width 100%\n\ndiv.vec2,\ndiv.vec3,\ndiv.vec4\n  display flex\n  gap 4px\n\n.vec2 input.number,\n.vec3 input.number\n  width 50px\n\n.vec4 input.number\n  width 34px\n\n.collapsible-header\n  align-items center\n  display flex\n  justify-content space-between\n  .entityPrint\n    color #fff\n\n.collapsible-content\n  padding 5px 0\n  display flex\n  flex-direction column\n  gap 8px\n\n.componentTitle span\n  max-width 200px\n  overflow hidden\n  text-overflow ellipsis\n  text-transform uppercase\n  white-space nowrap\n  color #fff\n  font-weight 600\n  vertical-align bottom !important\n  display flex\n\n.collapsible .static\n  display flex\n  align-items center\n  gap 8px\n  background $bglight\n  border-bottom 2px solid $bg\n  box-sizing content-box\n  cursor pointer\n  padding 12px 10px\n  vertical-align bottom\n  font-size 12px\n  &:hover\n    background $bglighter\n\n  .collapse-toggle\n    background transparent\n    border 0\n    padding 0\n    width 24px\n    height 28px\n    flex-shrink 0\n    display flex\n    align-items center\n    justify-content center\n\n  .collapsible-header\n    flex 1\n    min-width 0\n\n.componentHeaderActions\n  button\n    padding 3px\n    background transparent\n    border 0\n/*\n.collapsible\n  &.collapsed\n    background-color $grayalt\n    .static,\n    .componentHeaderActions\n      color #dedede\n    &:hover\n      background-color $grayhover\n*/\n.collapsible .menu\n  text-align right\n\n.collapsible .menuafter\n  color #bbb\n  content \'\\2807\'\n  font-size 12px\n  padding 5px\n  text-align right\n\n.collapsible .static\n  margin 0\n\n.collapsible .static .collapse-button\n  border 6px solid transparent\n  float left\n  height 0\n  margin-right 10px\n  margin-left 2px\n  width 0\n  margin 0 !important\n\n.collapsible.collapsed .static .collapse-button\n  border-left-color $white\n  margin-top 4px\n\n.collapsible:not(.collapsed) .static .collapse-button\n  border-top-color $white\n  margin-top 7px\n\n.propertyRow\n  display flex\n  flex-direction column\n  font-size 12px\n  min-height 30px\n  padding 2px 15px\n\n  .text\n    cursor default\n    display inline-block\n    overflow hidden\n    padding-bottom 4px\n    text-overflow ellipsis\n    vertical-align middle\n    width 180px\n    text-transform capitalize\n\n  .map_value\n    margin 0 0 0 5px\n    width 68px\n\n  .Select-control\n    font-size 11px\n    height 24px\n\n  .Select-placeholder,\n  .Select--single > .Select-control .Select-value\n    line-height 19px\n\n  .Select-input\n    height 22px\n\n  input[type=text],\n  input[type=number],\n  input.string,\n  input.number\n    background $bgdark\n    border-radius 8px\n    color white\n    min-height 32px\n    padding-bottom 1px\n    padding-left 8px\n    padding-right 8px\n    padding-top 1px\n    &:last-child\n      padding-right 0\n\n  input.string\n    padding-left 8px\n    box-sizing border-box\n    width 100%\n\n  input[type=text]:focus,\n  input.string:focus\n    box-shadow none\n\n  .color_value\n    margin 0 0 0 5px\n    width 68px\n    letter-spacing 1px\n\n.propertyRowDefined .text\n  color $red\n  font-weight 500\n\n.components *\n  vertical-align middle\n\nspan.subcomponent\n  color #999\n  float none !important\n  margin-left 10px\n  vertical-align top !important\n\na.help-link\n  opacity 0.4\n\na.help-linkhover\n  opacity 1\n\n#addComponentContainer\n  align-items center\n  display flex\n  flex-direction column\n  justify-content center\n  padding 20px 10px\n  background $bgdark\n\n  #addComponent\n    text-align left\n    width 200px\n    .select__control\n      background #161616\n      height 35px\n      color $primary\n    .option\n      display flex\n      justify-content space-between\n      span\n        color $primary\n\n  #addComponentHeader\n    font-size 15px\n    margin 5px 0 10px 0\n\n  input[type=text]:focus\n    box-shadow none\n\n.Select-menu-outer .is-focused span\n  color #fff\n\n.component-title\n  align-items center\n  display flex\n\n#componentEntityHeader\n  .collapsible-header\n    position relative\n  .collapse-button\n    display none\n  .static\n    height 14px\n    background $bgdark\n  .entityPrint\n    font-size 14px\n    padding-left 5px\n  .entityName\n    max-width 160px\n    top 0\n  .entityIcons\n    color #FAFAFA\n\n#mixinSelect\n  width 100%\n\n.propertyRow .texture\n  display flex\n  gap 4px\n  input\n    margin-left 0\n\n#componentEntityHeader .gltfIcon img\n  top 0\n\nsvg\n  color $white\n  &:hover\n    color $primary\n',
+              "@import './lib';\n\nbody.aframe-inspector-opened,\n.toggle-edit\n  font-family BlinkMacSystemFont, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif\n\n.wf-roboto-n4-active body.aframe-inspector-opened,\n.wf-roboto-n4-active .toggle-edit\n  font-family BlinkMacSystemFont, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif\n\nbody.aframe-inspector-opened\n  background $bgdark\n  color #fff\n  font-size 12px\n  margin 0\n  overflow hidden\n\n#aframeInspector\n  // Keep editor controls separate from host-page styling and layout.\n  position fixed\n  inset 0\n  z-index 10\n  pointer-events none\n\n  @import './scenegraph';\n  @import './components';\n  @import './entity';\n  @import './help';\n  @import './select';\n  @import './textureModal';\n  @import './viewport';\n  @import './widgets';\n  @import './modal';\n  @import './addEntityPanel';\n\n  .error-boundary\n    position fixed\n    top 0\n    left 0\n    width 100%\n    height 100%\n    display flex\n    align-items center\n    justify-content center\n    background rgba(0, 0, 0, 0.9)\n    z-index 9999\n    pointer-events all\n\n    .error-content\n      background #1e1e1e\n      border 1px solid #ff4444\n      border-radius 8px\n      padding 24px 32px\n      max-width 500px\n      text-align center\n\n      h2\n        color #ff4444\n        margin 0 0 16px 0\n        font-size 18px\n\n      p\n        color #a3a3a3\n        margin 0 0 16px 0\n\n      pre\n        background #0d0d0d\n        color #ff6b6b\n        padding 12px\n        border-radius 4px\n        font-size 12px\n        overflow-x auto\n        text-align left\n        margin 0 0 16px 0\n\n      button\n        background #00ff99\n        color #000\n        border none\n        padding 10px 24px\n        border-radius 4px\n        cursor pointer\n        font-weight 500\n        font-size 14px\n\n        &:hover\n          background #00cc7a\n\n  .Select,\n  code,\n  pre,\n  input,\n  textarea,\n  select\n    font-family $monospace\n    font-size 14px\n\n  .wf-robotomono-n4-active .Select,\n  .wf-robotomono-n4-active code,\n  .wf-robotomono-n4-active pre,\n  .wf-robotomono-n4-active input,\n  .wf-robotomono-n4-active textarea,\n  .wf-robotomono-n4-active select\n    font-family Roboto Mono, Consolas, Andale Mono, Monaco, Courier New, monospace\n\n  hr\n    border 0\n    border-top 1px solid #ccc\n\n  a\n    cursor pointer\n\n  button\n    position relative\n    appearance none\n    background $bgdark\n    border 1px solid $grayalt\n    color #eee\n    cursor pointer\n    font inherit\n    padding 6px 10px\n\n    &:hover\n      color $primary\n      border-color $primary\n\n    &:disabled\n      opacity .55\n      cursor not-allowed\n\n  button:focus-visible,\n  a:focus-visible,\n  input:focus-visible,\n  select:focus-visible,\n  textarea:focus-visible,\n  [tabindex]:focus-visible\n    outline 2px solid $primary !important\n    outline-offset -2px\n\n  [hidden]\n    display none !important\n\n  code\n    font-family Consolas, Andale Mono, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace\n\n  textarea\n    tab-size 4\n    white-space pre\n    word-wrap normal\n\n  textarea.success\n    border-color #8b8 !important\n\n  textarea.fail\n    background-color rgba(255, 0, 0, 0.05)\n    border-color #f00 !important\n\n  textarea,\n  input\n    outline none /* osx */\n\n  .gltfIcon img\n    box-sizing content-box\n    display inline\n    height 20px\n    left 5px\n    padding 0 5px\n    position relative\n    top 4px\n    vertical-align baseline\n    width 20px\n\n  #sidebar,\n  #scenegraph,\n    .panel\n      cursor default\n      user-select none\n\n  #sceneActions\n    display flex\n    flex-direction row\n    position absolute\n    bottom 0\n    z-index 40\n    width calc(20rem - 48px)\n    height 48px\n    background $bg\n    padding-left 48px\n\n  #sceneActions .sceneActionsTitle\n    letter-spacing 0.1em\n    line-height 1rem\n    font-size 0.75rem\n    padding 0.25rem\n    text-align center\n    background #303032\n    color #989899\n    font-weight 500\n\n  #sceneActions .sceneActionsButton\n    display flex\n\n  .toggle-edit\n    pointer-events auto\n    border 0\n    padding 0\n    background-color $bg\n    box-sizing content-box\n    color white\n    font-size 12px\n    left 0px\n    bottom 0px\n    line-height normal\n    margin 0\n    position absolute\n    text-align center\n    text-decoration none\n    width 48px\n    height 48px\n    display flex\n    align-items center\n    justify-content center\n    z-index 40\n\n  .toggle-edit:hover\n    background-color #141417\n    color white\n\n    svg\n      color $red\n\n  .toggle-save,\n  .toggle-live\n    background-color $bg\n    color white\n    height 40px\n    display flex\n    align-items center\n    justify-content center\n    border 0\n    font-size 16px\n    font-weight 500\n    cursor pointer\n\n  .toggle-save:hover,\n  .toggle-live:hover\n    background-color $bgdark\n\n  #saveSceneBtn\n    width 10rem\n\n  #liveSceneBtn\n    width 10rem\n\n  input\n    border 1px solid #555\n    color #fff\n\n  input,\n  .texture canvas\n    transition 0.1s background-color ease-in-out, 0.1s border-color ease-in-out, 0.1s color ease-in-out\n\n  input[type=text],\n  input[type=number],\n  input.string,\n  input.number\n    min-height 14px\n    outline none\n\n  input[type=\"checkbox\"]\n    appearance auto\n    accent-color $primary\n    cursor pointer\n    margin 0\n    height 18px\n    width 18px\n\n  input[type=\"checkbox\"]:focus\n    box-shadow none\n\n  input.number\n    border 0\n    color white !important\n    cursor col-resize\n    font-size 14px\n    padding 2px\n\n  input.stringfocus,\n  input.numberfocus\n    border 1px solid #00FF99\n    color #fff\n    cursor auto\n\n  input.error\n    border 1px solid #a00\n\n  #sidebar\n    min-height 0\n    background $bg\n    width 100%\n    flex-grow 1\n    overflow-y auto\n\n  #sidebar *\n    vertical-align middle\n\n  input,\n  textarea,\n  select\n    background $black\n    border 1px solid transparent\n    color #888\n\n  select\n    background $bglighter\n\n  input[type=color]\n    background-color #333\n    border 1px solid #111\n    height 28px\n    cursor pointer\n\n  input[type=color]\n    cursor pointer\n    height 25px\n    padding 0\n    width 50px\n\n  /* Note these vendor-prefixed selectors cannot be grouped! */\n  input[type=color]-webkit-color-swatch\n    border 0  /* To remove the gray border. */\n\n  input[type=color]-webkit-color-swatch-wrapper\n    padding 0  /* To remove the inner padding. */\n\n  input[type=color]-moz-color-swatch\n    border 0\n\n  input[type=color]-moz-focus-inner\n    border 0  /* To remove the inner border (specific to Firefox). */\n    padding 0\n\n  .hidden\n    visibility hidden\n    display none !important\n\n  a.button\n    color #A3A3A3\n    font-size 16px\n    margin-left 8px\n    display flex\n    align-items center\n    justify-content center\n    text-decoration none\n\n  a.buttonhover\n    color #00FF99\n\n  @keyframes animateopacity\n    from { opacity: 0 }\n    to { opacity: 1 }\n\n  .hide\n    display none\n\n  .a-canvas.state-dragging\n    cursor grabbing\n\n  #rightPanel\n    top 0\n    width 20rem\n    display flex\n    flex-direction column\n    height calc(100vh - 48px)\n    margin-left auto\n\n  #leftPanel,\n  #rightPanel\n    width 320px\n    max-width calc(100vw - 24px)\n    height calc(100vh - 48px)\n    height calc(100dvh - 48px)\n    min-height 0\n    min-width 0\n    overflow hidden\n    background $bg\n    position relative\n    top auto\n\n  #actionBar\n    display flex\n    align-items center\n    box-sizing border-box\n    padding-left 48px\n    width 100vw\n    height 48px\n    background $bg\n    bottom 0\n    position absolute\n\n    #sw-info\n      display flex\n      flex-direction column\n      justify-content center\n      align-items end\n      width max-content\n      height 100%\n      padding 0 10px\n      margin-left auto\n      color $lightgray\n\n  .save-feedback\n    padding 0 12px\n    color $lightgray\n    font-size 11px\n\n  #inspectorContainer\n    display flex\n    justify-content space-between\n    left 0\n    height 100vh\n    height 100dvh\n    pointer-events none\n    position fixed\n    top 0\n    width 100%\n    z-index 20\n\n  #scenegraph,\n  #viewportBar,\n  #actionBar,\n  #leftPanel,\n  #rightPanel\n    pointer-events all\n\n  .aframe-inspector-opened a-scene .a-canvas\n    background-color #191919\n    z-index 9999\n\n  .toggle-sidebar\n    pointer-events auto\n    align-items center\n    display flex\n    height 100%\n    position absolute\n    z-index 40\n\n    button\n      background #262626\n      color #a3a3a3\n      padding 5px\n      border 0\n      border-radius 0\n\n    a\n      background-color #262626\n      color #A3A3A3\n      padding 5px\n      z-index 40\n\n    a.hover\n      background-color #007370\n      color #fff\n\n  .toggle-sidebar.left\n    top 0\n    left 0\n\n  .toggle-sidebar.right\n    top 0\n    right 0\n\n  @media (max-width: 620px)\n    #sw-info\n      display none\n\n#rightPanel ::-webkit-scrollbar\n#leftPanel ::-webkit-scrollbar {\n    width: 8px;\n    height: 8px;\n}\n\n#rightPanel ::-webkit-scrollbar-track\n#leftPanel ::-webkit-scrollbar-track {\n    background: #18181B;\n}\n\n#rightPanel ::-webkit-scrollbar-thumb\n#leftPanel ::-webkit-scrollbar-thumb {\n    background: rgba(0, 0, 0, 0.5);\n    border-radius: 0;\n}\n\n#rightPanel ::-webkit-scrollbar-thumb:hover\n#leftPanel ::-webkit-scrollbar-thumb:hover {\n    background: rgba(0, 0, 0, 0.75);\n}\n\n.swal2-container\n  background-color rgba(0, 0, 0, 0) !important\n  z-index 10 !important\n\n  .swal2-popup\n    background #18181B !important\n    color #fff !important\n    border-radius 8px !important\n    padding 2.5rem 1.5rem !important\n\n  .swal2-title\n    color #fff !important\n    font-size 28px !important\n    font-weight 700 !important\n    margin 0 !important\n\n  .swal2-html-container\n    color #A3A3A3 !important\n    font-size 16px !important\n    line-height 1.6 !important\n    margin 0 !important\n\n  .swal2-icon\n    margin-top 0 !important\n    border-width 3px !important\n\n    &.swal2-warning\n      border-color #f8bb86 !important\n      color #f8bb86 !important\n\n      .swal2-icon-content\n        font-size 60px !important\n\n  .swal2-actions\n    gap 0.75rem !important\n    margin-top 1rem !important\n    width 100% !important\n    justify-content center !important\n\n  .swal2-confirm, .swal2-cancel\n    background #09090B !important\n    color #fff !important\n    border-radius 0.5rem !important\n    padding 14px 28px !important\n    font-weight 700 !important\n    border none !important\n    font-size 16px !important\n    margin 0 !important\n    transition all 0.2s ease\n\n    &:focus\n      box-shadow none !important\n\n  .swal2-cancel:hover\n    background-color red !important\n    color white !important\n\n  .swal2-confirm:hover\n    background-color $primary !important\n    color #18181B !important\n\n  .swal2-input\n    background #09090B !important\n    color #fff !important\n    border 1px solid #323232 !important\n    border-radius 8px !important\n    box-shadow none !important\n    height 48px !important\n    margin 1rem auto !important\n\n    &:focus\n      border-color $primary !important\n      box-shadow none !important\n",
+              "@import './lib';\n\n#toolbar\n  background-color $bgdark\n\n  .toolbarActions\n    padding 0\n    height 48px\n    display grid\n    grid-template-columns repeat(3, minmax(0, 1fr))\n\n    .toolbarTabs\n      display contents\n\n    .button.tab\n      color $lightgray\n      border-bottom 2px solid transparent\n      box-sizing border-box\n      cursor pointer\n\n      &:hover\n        color #fff\n\n      &.active\n        color $primary\n        border-bottom-color $primary\n\n    #playPauseScene\n      color $lightgray\n      cursor pointer\n\n      &:hover,\n      &[aria-pressed='true']\n        color $primary\n\n    a.button\n      display flex\n      justify-content center\n      align-items center\n      flex-direction column\n      margin 0\n\n      svg\n        color inherit\n\n      span\n        font-size 12px\n\n    a.button:hover\n      color $primary\n\n    a.disabled\n      color #666\n      cursor default\n\n    .button\n      display flex\n      align-items center\n      justify-content center\n      flex-direction column\n      margin 0\n      border-radius 0\n      background $bgdark\n      border 0\n\n      svg\n        color inherit\n\n      span\n        font-size 12px\n\n#leftPanel\n  display flex\n  flex-direction column\n  width 20rem\n  height calc(100vh - 48px)\n\n.scenegraph-menubar\n    flex-shrink 0\n    display flex\n    height 40px\n    width 100%\n    justify-content space-between\n    background-color $bg\n\n#githubLink\n    display flex\n    align-items center\n    gap 8px\n    font-size 14px\n    height 100%\n    width 320px\n    color $lightgray\n    padding 0 10px\n    text-decoration none\n\n    svg\n        height 18px\n\n#githubLink:hover\n    color $primary\n\n    svg\n        color $primary\n\n#scenegraph\n  background $bg\n  border-top 1px solid #111\n  display flex\n  flex-direction column\n  overflow hidden\n  width 100%\n  height 100%\n  min-height 0\n  flex 1\n\n  .hierarchy-panel\n    display flex\n    flex-direction column\n    flex 1 1 auto\n    min-height 0\n\n  .entity\n    background $bg\n    cursor pointer\n    display flex\n    justify-content space-between\n    padding 4px 8px\n    white-space nowrap\n    height 40px\n    box-sizing border-box\n    align-items center\n\n    .entity-label\n      display flex\n      align-items center\n      min-width 0\n      overflow hidden\n\n    .entityPrint\n      overflow hidden\n      text-overflow ellipsis\n\n    button\n      background transparent\n      border 0\n      padding 3px\n      flex-shrink 0\n\n    .entityActions\n      flex-shrink 0\n\n    .visibility-button\n      width 24px\n      height 28px\n\n    .collapsespace\n      margin 0\n      padding 0\n      width 16px\n\n    &:focus-within .entityActions\n      display flex\n\n    &:hover\n      background $bgdark\n\n    &.active\n      background-color #09090B\n      color #fff\n      .component:hover\n        color rgba(0, 0, 0, 0.5)\n      .entityActions\n        display flex\n\n    &.novisible\n      &.active\n        span,\n        svg,\n        .collapsespace,\n        .id\n          color #999\n\n      &:not(.active)\n        span,\n        svg,\n        .collapsespace,\n        .id\n          color #626262\n\n    &.drag-before\n      border-top 2px solid $primary\n\n    &.drag-after\n      border-bottom 2px solid $primary\n\n    &.drag-inside\n      background-color $primary\n      color $bgdark\n\n  .component:hover\n    color rgba(0, 0, 0, 0.5)\n\n  .entityIcons\n    margin-left 2px\n\n  .entityActions\n    display none\n    margin 0 4px\n\n    .button\n      color #fff\n      font-size 12px\n      margin-left 6px\n\n  svg\n    color #CCC\n\n  .entityActions svg:hover\n    color $primary\n\n  .active svg\n    color #FAFAFA\n\n  .id\n    color #ccc\n\n  .option.active .id\n    color #fff\n\n  .collapsespace\n    color #eee\n    display inline-block\n    text-align center\n    width 14px\n    margin-left 8px\n\n  .fa-eye\n    color #bbb\n\n  .icons a.button\n    color #fff\n\n  .search\n    display flex\n    align-items center\n    background $bg\n    padding 0px\n    font-size 16px\n    position relative\n    overflow hidden\n\n    input\n      min-width 0\n      flex 1\n      box-sizing border-box\n      padding-right 40px\n      color $white\n      background $bg\n      border-radius 0px\n      border-bottom 1px solid $bgdark\n      height 40px\n      text-indent 10px\n      width 100%\n\n    button\n      position absolute\n      right 0\n      top 0\n      width 40px\n      height 40px\n      margin 0\n      padding 0\n      border 0\n      background transparent\n\n    svg\n      position absolute\n      right 12px\n      top 12px\n\n  .outliner\n    min-height 0\n    overflow auto\n    overflow-anchor none\n    background $bg\n    color $white\n    cursor default\n    flex 1 1 auto\n    font-size 14px\n    line-height normal\n    outline none\n    overflow-y auto\n    padding 0px\n    width 100%\n\n.scenegraph-bottom\n  background-color #323232\n  border-top 1px solid #111\n  bottom 10\n  height 40px\n  left 0\n  z-index 100\n\n  a\n    float right\n    margin 10px\n",
+              "@import './lib';\r\n\r\npropertyRowDefined() {\r\n  .propertyRowDefined {\r\n    {block}\r\n  }\r\n}\r\n\r\n.sidebar-header\r\n  height 16px\r\n  font-weight 600\r\n  color white\r\n\r\n.panel-hint\r\n  padding 12px\r\n  line-height 1.6\r\n\r\n#rightPanel .componentHeader.title\r\n  box-sizing border-box\r\n  flex-shrink 0\r\n\r\n  button\r\n    width 40px\r\n    height 40px\r\n    padding 0\r\n    border 0\r\n    border-radius 0\r\n    background transparent\r\n    display flex\r\n    align-items center\r\n    justify-content center\r\n    font-size 16px\r\n\r\n.componentHeader.title\r\n  height 40px\r\n  width 100%\r\n  display flex\r\n  align-items center\r\n  justify-content space-between\r\n  background-color $bg\r\n\r\n  h3\r\n    margin 0px auto 0px 15px\r\n    font-size 14px\r\n    font-family ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;\r\n\r\n  a\r\n    width 40px\r\n    height 40px\r\n    display flex\r\n    align-items center\r\n    justify-content center\r\n    font-size 16px\r\n    cursor pointer\r\n\r\n.components\r\n  background-color $bg\r\n  color #A3A3A3\r\n  width 100%\r\n\r\n.collapsible-header\r\n  align-items center\r\n  display flex\r\n  justify-content space-between\r\n  .entityPrint\r\n    color #fff\r\n\r\n.collapsible-content\r\n  padding 8px 0 12px\r\n  display flex\r\n  flex-direction column\r\n  gap 6px\r\n\r\n.collapsible .static\r\n  display flex\r\n  align-items center\r\n  gap 8px\r\n  background $bglight\r\n  border-bottom 2px solid $bg\r\n  box-sizing content-box\r\n  cursor pointer\r\n  padding 12px 10px\r\n  vertical-align bottom\r\n  font-size 12px\r\n  &:hover\r\n    background $bglighter\r\n\r\n  .collapse-toggle\r\n    background transparent\r\n    border 0\r\n    padding 0\r\n    width 24px\r\n    height 28px\r\n    flex-shrink 0\r\n    display flex\r\n    align-items center\r\n    justify-content center\r\n\r\n  .collapsible-header\r\n    flex 1\r\n    min-width 0\r\n\r\n.componentHeaderActions\r\n  button\r\n    padding 3px\r\n    background transparent\r\n    border 0\r\n/*\r\n.collapsible\r\n  &.collapsed\r\n    background-color $grayalt\r\n    .static,\r\n    .componentHeaderActions\r\n      color #dedede\r\n    &:hover\r\n      background-color $grayhover\r\n*/\r\n.collapsible .menu\r\n  text-align right\r\n\r\n.collapsible .menuafter\r\n  color #bbb\r\n  content '\\2807'\r\n  font-size 12px\r\n  padding 5px\r\n  text-align right\r\n\r\n.collapsible .static\r\n  margin 0\r\n\r\n.collapsible .static .collapse-button\r\n  border 6px solid transparent\r\n  float left\r\n  height 0\r\n  margin-right 10px\r\n  margin-left 2px\r\n  width 0\r\n  margin 0 !important\r\n\r\n.collapsible.collapsed .static .collapse-button\r\n  border-left-color $white\r\n  margin-top 4px\r\n\r\n.collapsible:not(.collapsed) .static .collapse-button\r\n  border-top-color $white\r\n  margin-top 7px\r\n\r\n.components *\r\n  vertical-align middle\r\n\r\nspan.subcomponent\r\n  color #999\r\n  float none !important\r\n  margin-left 10px\r\n  vertical-align top !important\r\n\r\na.help-link\r\n  opacity 0.4\r\n\r\na.help-linkhover\r\n  opacity 1\r\n\r\n.Select-menu-outer .is-focused span\r\n  color #fff\r\n\r\n.component-title\r\n  align-items center\r\n  display flex\r\n\r\n#componentEntityHeader\r\n  .collapsible-header\r\n    position relative\r\n  .static\r\n    height 14px\r\n    background $bgdark\r\n  .entityPrint\r\n    font-size 14px\r\n    padding-left 5px\r\n  .entityName\r\n    max-width 160px\r\n    top 0\r\n  .entityIcons\r\n    color #FAFAFA\r\n\r\n#mixinSelect\r\n  width 100%\r\n\r\n#componentEntityHeader .gltfIcon img\r\n  top 0\r\n\r\nsvg\r\n  color $white\r\n  &:hover\r\n    color $primary\r\n\r\n@import './inspectorPanel'\r\n",
+              '// Properties panel: property rows, component cards, add-component bar.\r\n// The entity header (#componentEntityHeader .static) is intentionally untouched.\r\n\r\n$fieldBg = $bgdark\r\n$fieldBorder = #27272a\r\n$fieldBorderHover = #3f3f46\r\n$fieldBgHover = #111114\r\n$fieldBgFocus = #000000\r\n$labelMuted = #a1a1aa\r\n$textStrong = #fafafa\r\n\r\n// Group headings inside the entity section\r\n.propertyGroupTitle\r\n  margin 10px 16px 2px\r\n  color #71717a\r\n  font-size 11px\r\n  font-weight 600\r\n  letter-spacing 0.06em\r\n  text-transform uppercase\r\n\r\n  &:first-child\r\n    margin-top 4px\r\n\r\n// Property rows: label on the left, control on the right\r\n.propertyRow\r\n  display grid\r\n  grid-template-columns 96px minmax(0, 1fr)\r\n  align-items center\r\n  column-gap 10px\r\n  row-gap 6px\r\n  min-height 32px\r\n  padding 0 16px\r\n  font-size 12px\r\n\r\n  > .text\r\n    position relative\r\n    display block\r\n    overflow hidden\r\n    color $labelMuted\r\n    cursor default\r\n    font-size 12px\r\n    padding 0\r\n    text-overflow ellipsis\r\n    text-transform none\r\n    white-space nowrap\r\n    width auto\r\n\r\n  &.propertyRowStacked\r\n    grid-template-columns minmax(0, 1fr)\r\n    row-gap 6px\r\n\r\n  input[type=text],\r\n  input[type=number],\r\n  input.string,\r\n  input.number\r\n    box-sizing border-box\r\n    width 100%\r\n    min-width 0\r\n    min-height 30px\r\n    margin 0\r\n    padding 0 8px\r\n    background $fieldBg\r\n    border 0\r\n    border-radius 6px\r\n    color $textStrong\r\n    font-size 13px\r\n\r\n    &:hover\r\n      background $fieldBgHover\r\n\r\n    &:focus\r\n      background $fieldBgFocus\r\n      box-shadow none\r\n      outline none\r\n\r\n  input[type=checkbox]\r\n    width 18px\r\n    height 18px\r\n\r\n  .field-error\r\n    flex-basis 100%\r\n    font-size 11px\r\n\r\n// A property that is explicitly set on the entity (not a default)\r\n.propertyRowDefined > .text\r\n  color $textStrong\r\n  font-weight 500\r\n\r\n  &::before\r\n    content \'\'\r\n    display inline-block\r\n    width 6px\r\n    height 6px\r\n    margin-right 6px\r\n    border-radius 50%\r\n    background $primary\r\n    vertical-align 1px\r\n\r\n.propertyControl\r\n  display flex\r\n  flex-wrap wrap\r\n  align-items center\r\n  gap 6px\r\n  min-width 0\r\n\r\n  > .select-widget,\r\n  > .mixinValue,\r\n  > .color-widget,\r\n  > .texture,\r\n  > input\r\n    flex 1 1 auto\r\n    min-width 0\r\n    width 100%\r\n\r\n.propertyValue\r\n  overflow hidden\r\n  color #e4e4e7\r\n  font-size 13px\r\n  text-overflow ellipsis\r\n  white-space nowrap\r\n\r\n  &.empty\r\n    color #71717a\r\n    font-style italic\r\n\r\n// Vectors with coloured axis tags\r\n.propertyRow .vec2,\r\n.propertyRow .vec3,\r\n.propertyRow .vec4\r\n  display grid\r\n  gap 6px\r\n  width 100%\r\n\r\n.propertyRow .vec2\r\n  grid-template-columns repeat(2, minmax(0, 1fr))\r\n\r\n.propertyRow .vec3\r\n  grid-template-columns repeat(3, minmax(0, 1fr))\r\n\r\n.propertyRow .vec4\r\n  grid-template-columns repeat(4, minmax(0, 1fr))\r\n\r\n.vec-field\r\n  position relative\r\n  display flex\r\n  flex-wrap wrap\r\n  min-width 0\r\n\r\n.propertyRow .vec-field input.number\r\n  padding-left 22px\r\n\r\n.vec-axis\r\n  position absolute\r\n  top 0\r\n  left 0\r\n  z-index 1\r\n  display flex\r\n  align-items center\r\n  justify-content center\r\n  width 20px\r\n  height 30px\r\n  font-size 10px\r\n  font-weight 700\r\n  pointer-events none\r\n\r\n.axis-x .vec-axis\r\n  color #f87171\r\n\r\n.axis-y .vec-axis\r\n  color #4ade80\r\n\r\n.axis-z .vec-axis\r\n  color #60a5fa\r\n\r\n.axis-w .vec-axis\r\n  color #c084fc\r\n\r\n// Selects, colours and textures inside rows\r\n.propertyRow\r\n  .select__control\r\n    min-height 30px\r\n    background $fieldBg\r\n    border 0\r\n    border-radius 6px\r\n    font-size 13px\r\n\r\n    &:hover\r\n      background $fieldBgHover\r\n\r\n  .select__control--is-focused\r\n    background $fieldBgFocus\r\n\r\n  .select__value-container\r\n    height auto\r\n    min-height 28px\r\n    padding 0 8px\r\n\r\n  .select__indicator\r\n    height auto\r\n\r\n  .color-widget\r\n    display flex\r\n    gap 6px\r\n\r\n    input.color\r\n      flex 0 0 30px\r\n      width 30px\r\n      height 30px\r\n      padding 2px\r\n      border 0\r\n      border-radius 6px\r\n      background $fieldBg\r\n      cursor pointer\r\n\r\n    input.color_value\r\n      flex 1\r\n      width auto\r\n      margin 0\r\n      letter-spacing 0.5px\r\n\r\n  .texture\r\n    flex-wrap nowrap\r\n\r\n    .texture-picker\r\n      flex 0 0 30px\r\n      width 30px\r\n      height 30px\r\n      padding 2px\r\n\r\n    canvas\r\n      width 24px\r\n      height 24px\r\n\r\n// Component cards\r\n.componentCard\r\n  border-top 1px solid $fieldBorder\r\n\r\n  .static\r\n    padding 8px 10px 8px 8px\r\n    background $bg\r\n    border-bottom 0\r\n\r\n    &:hover\r\n      background #1f1f23\r\n\r\n  .componentTitle\r\n    display flex\r\n    align-items center\r\n    gap 8px\r\n    min-width 0\r\n\r\n  .componentName\r\n    overflow hidden\r\n    color $textStrong\r\n    font-size 13px\r\n    font-weight 600\r\n    text-overflow ellipsis\r\n    white-space nowrap\r\n\r\n  .componentInstance\r\n    flex-shrink 0\r\n    padding 0 8px\r\n    border-radius 999px\r\n    background rgba(0, 255, 153, 0.1)\r\n    color $primary\r\n    font-size 11px\r\n    line-height 18px\r\n\r\n  .componentHeaderActions .componentRemove\r\n    display flex\r\n    align-items center\r\n    justify-content center\r\n    width 28px\r\n    height 28px\r\n    padding 0\r\n    border-radius 6px\r\n\r\n    svg\r\n      color #71717a\r\n\r\n    &:hover,\r\n    &:focus-visible\r\n      background #3b1d1b\r\n\r\n      svg\r\n        color #f87171\r\n\r\n  .collapsible-content\r\n    padding 2px 0 14px\r\n\r\n// "Components" bar with add-component search\r\n#addComponentContainer\r\n  display flex\r\n  flex-direction column\r\n  gap 8px\r\n  padding 14px 16px\r\n  background $bgdark\r\n  border-top 1px solid $fieldBorder\r\n\r\n  .addComponentHeading\r\n    display flex\r\n    align-items center\r\n    gap 8px\r\n\r\n  #addComponentHeader\r\n    margin 0\r\n    color $textStrong\r\n    font-size 13px\r\n    font-weight 600\r\n\r\n  .addComponentCount\r\n    min-width 18px\r\n    padding 0 6px\r\n    border-radius 999px\r\n    background #3f3f46\r\n    color #e4e4e7\r\n    font-size 11px\r\n    line-height 18px\r\n    text-align center\r\n\r\n  #addComponent\r\n    width 100%\r\n    text-align left\r\n\r\n    .select__control\r\n      min-height 34px\r\n      background $bg\r\n      border 0\r\n      border-radius 8px\r\n\r\n      &:hover\r\n        background #1f1f23\r\n\r\n    .select__placeholder\r\n      color $labelMuted\r\n\r\n    .option\r\n      display flex\r\n      justify-content space-between\r\n\r\n      span\r\n        color $primary\r\n',
               '@import \'./lib\';\n\n.entityPrint\n  font-family $normalfont\n  line-height 1.15em\n\n.entityName\n  display inline-block\n  overflow hidden\n  position relative\n  text-overflow ellipsis\n  top 3px\n  white-space nowrap\n\n[data-entity-name-type="id"]\n  color $red\n\n[data-entity-name-type="class"]\n  color $green\n\n[data-entity-name-type="mixin"]\n  color $orange\n',
               '.help-lists\r\n  display flex\r\n  justify-content space-around\r\n\r\n.help-list\r\n  list-style none\r\n  margin 0\r\n  padding 0 0 10px\r\n  width 350px\r\n\r\n.help-list li\r\n  margin-right 40px\r\n\r\n.help-key-unit\r\n  line-height 1.8\r\n  margin-right 2em\r\n  padding 5px 0\r\n\r\n.help-key\r\n  bottom 2px\r\n  margin-right 4px\r\n  min-width 60px\r\n  position relative\r\n\r\n.help-key span\r\n  background-color #2e2e2e\r\n  background-repeat repeat-x\r\n  border 1px solid #666\r\n  border-radius 3px\r\n  box-shadow 0 0 5px #000\r\n  color #999\r\n  display inline-block\r\n  font-size 12px\r\n  padding 0 8px\r\n  text-align center\r\n\r\n.help-key-def\r\n  color #bbb\r\n  display inline-block\r\n  margin-left 1em\r\n',
               "@import './lib';\n\n.select__control\n  border 0\n  border-radius 8px\n  cursor pointer\n  min-height 32px\n  font-family $monospace\n  font-size 14px\n\n.select__indicator\n  height 26px\n\n.select__indicator-separator\n  display none\n\n.select__input\n  min-height auto !important\n\n.select__control,\n.select__menu\n  background $bgdark\n\n.select__option\n  padding 5px 10px\n\n.select__placeholder,\n.select__menu\n  color $white\n\n.select__single-value\n  color white\n\n.select__control--is-focused\n  box-shadow none !important\n\n.select__option\n  cursor pointer\n\n.select__clear-indicator\n  display none\n\n.select__label\n  font-size 14px\n\n.select__option--is-focused,\n.select__option--is-selected,\n.select__option:active\n  background $primary\n  color $bgdark\n\n.select__value-container\n  height 32px\n  position static\n  &.select__value-container--is-multi\n    height auto\n    padding 6px\n\n.select__dropdown-indicator\n  padding 3px 8px\n\n.select__multi-value\n  background $bg\n  color $primary\n\n.select__multi-value__label\n  color $primary\n\n.select__value-container--is-multi > :last-child\n  display none\n\n.select__multi-value__remove:hover\n  color #fff\n  background $bg\n",
-              '.modal\n  pointer-events auto\n  animation animateopacity 0.2s ease-out\n  display flex\n  height 100%\n  left 0\n  overflow auto\n  position fixed\n  top 0\n  width 100%\n  z-index 100\n  backdrop-filter blur(4px)\n  background-color rgba(0, 0, 0, .5)\n\n  .modal-content\n    max-height calc(100dvh - 32px)\n    max-width calc(100vw - 32px)\n    display flex\n    flex-direction column\n\n  .modal-header\n    display flex\n    justify-content space-between\n    align-items center\n    flex-shrink 0\n\n    .close\n      background transparent\n      font-size 24px\n      line-height 1\n      padding 6px\n\n  .modal-body\n    min-height 0\n    height auto\n    overflow auto\n\n.modal h3\n  font-size 16px\n  font-weight 500\n  margin 0.6em 0\n\n#textureModal .modal-content\n  height calc(100dvh - 32px)\n  max-height 800px\n  max-width calc(100vw - 32px)\n  width 1200px\n  border-radius 8px\n\n.modal-content\n  animation animatetop 0.2s ease-out\n  animation-duration 0.2s\n  animation-name animatetop\n  background-color #18181B\n  margin auto\n  overflow hidden\n  padding 0\n\n.close\n  color #ffffff80\n  float right\n  font-size 24px\n  font-weight bold\n\n  &:hover\n    cursor pointer\n    color #ffffff\n\n.closehover,\n.closefocus\n  color #08f\n  cursor pointer\n  text-decoration none\n\n.modal-header\n  color white\n  padding 2px 16px\n\n.modal-body\n  overflow auto\n  padding 16px\n  height inherit\n\n  &::-webkit-scrollbar\n    width 8px\n    height 8px\n\n  &::-webkit-scrollbar-track\n    background #18181B\n    border-radius 4px\n\n  &::-webkit-scrollbar-thumb\n    background #3f3f46\n    border-radius 4px\n    transition background 0.2s ease\n\n  &::-webkit-scrollbar-thumb:hover\n    background #52525b\n\n  &::-webkit-scrollbar-corner\n    background #18181B\n\n.modal-footer\n  color white\n  padding 2px 16px\n\n/* Gallery */\n.gallery\n  display flex\n  flex-wrap wrap\n  overflow auto\n  gap 12px\n  padding 2px\n\n/* Toolbar */\n.newimage .gallery,\n.texture-toolbar\n  display flex\n  align-items center\n  gap 12px\n  margin-bottom 12px\n  max-height 65vh\n\n.texture-toolbar\n  flex-wrap wrap\n  max-height none\n\n.url-input-group\n  min-width 220px\n  flex 1\n  display flex\n  gap 8px\n  align-items center\n\n  input\n    min-width 0\n    flex 1\n    padding 8px\n\n.url-input-group .imageUrl\n  flex 1\n  height 32px\n  padding 0 12px\n  border-radius 8px\n  border none\n  background #232323\n  color #00ff99\n  font-size 13px\n\n.url-input-group .imageUrl::placeholder\n  color #666\n\n.url-input-group .load-url-btn\n  height 32px\n  padding 0 16px\n  white-space nowrap\n  font-size 12px\n\n.registry-section\n  margin-bottom 12px\n\n.section-label\n  display block\n  margin-bottom 8px\n  color #888\n  font-size 13px\n\n.gallery-item\n  border-radius 8px\n  box-shadow 0 0 6px rgba(0, 0, 0, 0.6)\n  cursor pointer\n  overflow hidden\n  width 155px\n  transition box-shadow 0.15s ease\n\n.modal .gallery-item\n  padding 0\n  text-align left\n  line-height 1.4\n  display flex\n  flex-direction column\n  flex-shrink 0\n  border 1px solid $grayalt\n  font-weight normal\n\n  img\n    object-fit cover\n\n  .detail\n    display block\n    box-sizing border-box\n    width 100%\n\n.gallery-item.selected,\n.gallery-item:hover\n  box-shadow 0 0 0 2px #00ff99\n\n.gallery-item .detail\n  background-color #323232\n  margin 0\n  min-height 60px\n  padding 4px 8px 8px 8px\n\n.preview\n  width 250px\n  flex-shrink 0\n\n.preview label\n  color #888\n  font-size 12px\n  display block\n  margin-bottom 4px\n\n.preview input\n  display block\n  margin 0 0 12px 0\n  height 24px\n  width 230px\n  border-radius 8px\n\n.preview img\n  border-radius 8px\n  margin-bottom 8px\n\n.preview button\n  width 242px\n  margin-top 8px\n\n.preview button:hover\n  background-color #00ff99\n  color #000\n\n.preview .detail\n  margin-bottom 8px\n\n.preview .detail .title\n  color #fff\n  display block\n  max-width 230px\n  overflow hidden\n  text-overflow ellipsis\n  white-space nowrap\n  font-size 13px\n\n.preview .detail .dimensions\n  color #888\n  font-size 12px\n  display block\n  margin-top 4px\n\n.gallery-item.selected .detail,\n.gallery-item:hover .detail\n  background-color #444\n\n.gallery-item .detail span\n  color #777\n  display block\n  margin-top 4px\n  overflow hidden\n  text-overflow ellipsis\n  white-space nowrap\n  width 140px\n\n.gallery-item.selected .detail span,\n.gallery-item:hover .detail span\n  color #888\n\n.gallery-item .detail span.title\n  color #fff !important\n\n.gallery .loading-indicator\n  background transparent\n  box-shadow none\n  color #888\n  display flex\n  align-items center\n  justify-content center\n  width 100%\n  padding 40px 20px\n  font-size 14px\n  animation pulse 1.5s ease-in-out infinite\n\n@keyframes pulse\n  0%, 100%\n    opacity 0.5\n  50%\n    opacity 1\n\n.modal button\n  appearance none\n  border-radius 0\n  box-shadow none\n  cursor pointer\n  display inline-block\n  font-size 12px\n  line-height 1.8\n  margin 0 0 0 0\n  padding 5px 10px\n\n.modal buttonfocus\n  outline none\n\n.modal button\n  background-color #09090b\n  border none\n  color #fff\n  border-radius 8px\n  font-weight 500\n  padding 8px 16px\n  text-transform capitalize\n  transition all 0.2s ease-in-out\n\n.modal button:hover\n  background-color #00ff99\n  color #000\n\n.modal .modal-header .close:hover\n  background-color transparent\n  color $primary\n\n.modal buttonhover,\n.modal button.hover\n  background-color #346392\n  text-shadow -1px 1px #27496d\n\n.modal buttonactive,\n.modal button.active\n  background-color #27496d\n  text-shadow -1px 1px #193047\n\n.modal buttondisabled\n  background-color #888\n  cursor none\n\n.newimage\n  color #A3A3A3\n  display flex\n  gap 24px\n  font-size 14px\n  justify-content space-between\n  overflow visible\n  max-height none\n\n.newimage input\n  color #00ff99\n  padding 3px 5px\n\n.texture canvas + input\n  margin-left 5px\n\n.texture svg\n  padding-right 5px\n\n.uploader-normal-button .hidden\n  display none\n\n.assets.search\n  position relative\n  margin-top 8px\n  width 100%\n\n.assets.search svg\n  position absolute\n  right 10px\n  top 8px\n\n.assets.search input\n  width calc(100% - 12px)\n  height 20px\n  padding 5px\n  border-radius 8px\n\n.new_asset_options\n  width 100%\n  min-width 0\n  flex 1\n\n  > input\n    width 100%\n    box-sizing border-box\n    min-height 32px\n    margin-bottom 12px\n\n.new_asset_options > ul\n  margin-left 10px\n  padding 5px\n\n.new_asset_options > ul > li\n  padding 10px 0\n\n.new_asset_options .imageUrl\n  margin-left 5px\n  width 350px\n  height 24px\n  border-radius 8px\n\n.texture canvas\n  border 1px solid rgba(255, 255, 255, .15)\n  border-radius 8px\n  cursor pointer\n\n@media (max-width: 620px)\n  .newimage\n    flex-direction column\n\n  .preview\n    width 100%\n',
+              ".modal\r\n  pointer-events auto\r\n  animation animateopacity 0.2s ease-out\r\n  display flex\r\n  height 100%\r\n  left 0\r\n  overflow auto\r\n  position fixed\r\n  top 0\r\n  width 100%\r\n  z-index 100\r\n  backdrop-filter blur(4px)\r\n  background-color rgba(0, 0, 0, .5)\r\n\r\n  .modal-content\r\n    max-height calc(100dvh - 32px)\r\n    max-width calc(100vw - 32px)\r\n    display flex\r\n    flex-direction column\r\n\r\n  .modal-header\r\n    display flex\r\n    justify-content space-between\r\n    align-items center\r\n    flex-shrink 0\r\n\r\n    .close\r\n      background transparent\r\n      font-size 24px\r\n      line-height 1\r\n      padding 6px\r\n\r\n  .modal-body\r\n    min-height 0\r\n    height auto\r\n    overflow auto\r\n\r\n.modal h3\r\n  font-size 16px\r\n  font-weight 500\r\n  margin 0.6em 0\r\n\r\n#textureModal .modal-content\r\n  height calc(100dvh - 32px)\r\n  max-height 800px\r\n  max-width calc(100vw - 32px)\r\n  width 1200px\r\n  border-radius 8px\r\n\r\n.modal-content\r\n  animation animatetop 0.2s ease-out\r\n  animation-duration 0.2s\r\n  animation-name animatetop\r\n  background-color #18181B\r\n  margin auto\r\n  overflow hidden\r\n  padding 0\r\n\r\n.close\r\n  color #ffffff80\r\n  float right\r\n  font-size 24px\r\n  font-weight bold\r\n\r\n  &:hover\r\n    cursor pointer\r\n    color #ffffff\r\n\r\n.closehover,\r\n.closefocus\r\n  color #08f\r\n  cursor pointer\r\n  text-decoration none\r\n\r\n.modal-header\r\n  color white\r\n  padding 2px 16px\r\n\r\n.modal-body\r\n  overflow auto\r\n  padding 16px\r\n  height inherit\r\n\r\n  &::-webkit-scrollbar\r\n    width 8px\r\n    height 8px\r\n\r\n  &::-webkit-scrollbar-track\r\n    background #18181B\r\n    border-radius 4px\r\n\r\n  &::-webkit-scrollbar-thumb\r\n    background #3f3f46\r\n    border-radius 4px\r\n    transition background 0.2s ease\r\n\r\n  &::-webkit-scrollbar-thumb:hover\r\n    background #52525b\r\n\r\n  &::-webkit-scrollbar-corner\r\n    background #18181B\r\n\r\n.modal-footer\r\n  color white\r\n  padding 2px 16px\r\n\r\n.modal button\r\n  appearance none\r\n  border-radius 0\r\n  box-shadow none\r\n  cursor pointer\r\n  display inline-block\r\n  font-size 12px\r\n  line-height 1.8\r\n  margin 0 0 0 0\r\n  padding 5px 10px\r\n\r\n.modal buttonfocus\r\n  outline none\r\n\r\n.modal button\r\n  background-color #09090b\r\n  border none\r\n  color #fff\r\n  border-radius 8px\r\n  font-weight 500\r\n  padding 8px 16px\r\n  text-transform capitalize\r\n  transition all 0.2s ease-in-out\r\n\r\n.modal button:hover\r\n  background-color #00ff99\r\n  color #000\r\n\r\n.modal .modal-header .close:hover\r\n  background-color transparent\r\n  color $primary\r\n\r\n.modal buttonhover,\r\n.modal button.hover\r\n  background-color #346392\r\n  text-shadow -1px 1px #27496d\r\n\r\n.modal buttonactive,\r\n.modal button.active\r\n  background-color #27496d\r\n  text-shadow -1px 1px #193047\r\n\r\n.modal buttondisabled\r\n  background-color #888\r\n  cursor none\r\n\r\n.texture canvas + input\r\n  margin-left 5px\r\n\r\n.texture svg\r\n  padding-right 5px\r\n\r\n.texture canvas\r\n  border 1px solid rgba(255, 255, 255, .15)\r\n  border-radius 8px\r\n  cursor pointer\r\n\r\n@import './textureBrowser'\r\n",
+              '// Texture picker modal ("Choose a texture")\r\n\r\n#textureModal\r\n  .modal-content\r\n    width 1000px\r\n    max-height 760px\r\n\r\n  .modal-body\r\n    flex 1 1 auto\r\n    min-height 0\r\n    overflow hidden\r\n    display flex\r\n    flex-direction column\r\n    gap 12px\r\n    padding 0 16px 16px\r\n\r\n  button:disabled,\r\n  button:disabled:hover\r\n    background-color #27272a\r\n    color #71717a\r\n    cursor not-allowed\r\n\r\n  code\r\n    color $primary\r\n\r\n// Tabs\r\n.tx-tabs\r\n  display flex\r\n  gap 4px\r\n  padding 4px\r\n  background $bgdark\r\n  border-radius 10px\r\n  flex-shrink 0\r\n  flex-wrap wrap\r\n  align-self flex-start\r\n  max-width 100%\r\n\r\n#textureModal .tx-tabs button\r\n  display inline-flex\r\n  align-items center\r\n  gap 8px\r\n  background transparent\r\n  color #a1a1aa\r\n  text-shadow none\r\n  text-transform none\r\n  font-size 13px\r\n  white-space nowrap\r\n  padding 6px 14px\r\n\r\n  &:hover\r\n    background #27272a\r\n    color #fff\r\n\r\n  &.active\r\n    background #27272a\r\n    color $primary\r\n\r\n.tx-count\r\n  background #3f3f46\r\n  color #e4e4e7\r\n  border-radius 999px\r\n  font-size 11px\r\n  line-height 18px\r\n  min-width 18px\r\n  padding 0 6px\r\n  text-align center\r\n\r\n.tx-hint\r\n  flex-shrink 0\r\n  margin 0\r\n  color #a1a1aa\r\n  font-size 13px\r\n\r\n// Layout\r\n.tx-body\r\n  flex 1 1 auto\r\n  min-height 0\r\n  display grid\r\n  grid-template-columns minmax(0, 1fr)\r\n  gap 16px\r\n\r\n  &.with-details\r\n    grid-template-columns minmax(0, 1fr) 280px\r\n\r\n.tx-main\r\n  min-height 0\r\n  overflow auto\r\n  display flex\r\n  flex-direction column\r\n  gap 12px\r\n  padding 2px\r\n\r\n.tx-input\r\n  box-sizing border-box\r\n  width 100%\r\n  min-height 36px\r\n  padding 6px 10px\r\n  border-radius 8px\r\n  border 1px solid #3f3f46\r\n  background $bgdark\r\n  color #fff\r\n  font-size 13px\r\n\r\n  &:focus\r\n    border-color $primary\r\n    outline none\r\n\r\n.tx-muted\r\n  color #a1a1aa\r\n  font-size 12px\r\n  margin 0\r\n\r\n// Texture grid\r\n.tx-grid\r\n  display grid\r\n  grid-template-columns repeat(auto-fill, minmax(140px, 1fr))\r\n  gap 12px\r\n  align-content start\r\n  align-items start\r\n\r\n#textureModal .tx-item\r\n  display flex\r\n  flex-direction column\r\n  align-items stretch\r\n  gap 2px\r\n  padding 0 0 8px\r\n  background $bgdark\r\n  border 1px solid #27272a\r\n  border-radius 10px\r\n  overflow hidden\r\n  text-align left\r\n  text-transform none\r\n  color #fff\r\n  text-shadow none\r\n\r\n  &:hover\r\n    background $bgdark\r\n    color #fff\r\n    border-color #71717a\r\n\r\n  &.selected\r\n    border-color $primary\r\n    box-shadow 0 0 0 1px $primary\r\n\r\n.tx-thumb\r\n  position relative\r\n  display block\r\n  width 100%\r\n  aspect-ratio 1\r\n  overflow hidden\r\n  background #27272a\r\n  margin-bottom 6px\r\n\r\n  img\r\n    position absolute\r\n    inset 0\r\n    display block\r\n    width 100%\r\n    height 100%\r\n    max-width none\r\n    object-fit cover\r\n    image-rendering auto\r\n\r\n.tx-thumb-empty\r\n  position absolute\r\n  inset 0\r\n  display flex\r\n  align-items center\r\n  justify-content center\r\n  color #71717a\r\n  font-size 12px\r\n\r\n.tx-badge\r\n  position absolute\r\n  top 6px\r\n  left 6px\r\n  background $primary\r\n  color #000\r\n  font-size 11px\r\n  font-weight 600\r\n  border-radius 999px\r\n  padding 0 8px\r\n  line-height 20px\r\n\r\n.tx-item-name,\r\n.tx-item-meta\r\n  padding 0 10px\r\n  overflow hidden\r\n  text-overflow ellipsis\r\n  white-space nowrap\r\n\r\n.tx-item-name\r\n  font-size 13px\r\n\r\n.tx-item-meta\r\n  font-size 11px\r\n  color #a1a1aa\r\n\r\n// Empty and error states\r\n.tx-empty\r\n  display flex\r\n  flex-direction column\r\n  align-items center\r\n  justify-content center\r\n  gap 12px\r\n  padding 48px 16px\r\n  border 1px dashed #3f3f46\r\n  border-radius 10px\r\n  color #a1a1aa\r\n  text-align center\r\n\r\n  p\r\n    margin 0\r\n\r\n.tx-empty-actions\r\n  display flex\r\n  flex-wrap wrap\r\n  gap 8px\r\n  justify-content center\r\n\r\n#textureModal .tx-empty-actions button\r\n  text-transform none\r\n\r\n.tx-inline-error\r\n  display flex\r\n  align-items center\r\n  gap 12px\r\n\r\n// URL form\r\n.tx-url\r\n  display flex\r\n  flex-direction column\r\n  gap 6px\r\n\r\n  label\r\n    color #a1a1aa\r\n    font-size 12px\r\n\r\n.tx-url-row\r\n  display flex\r\n  gap 8px\r\n\r\n  .tx-input\r\n    flex 1\r\n    min-width 0\r\n\r\n// Details side panel\r\n.tx-details\r\n  min-height 0\r\n  overflow auto\r\n  display flex\r\n  flex-direction column\r\n  gap 8px\r\n  padding 12px\r\n  background $bgdark\r\n  border-radius 10px\r\n\r\n  label\r\n    color #a1a1aa\r\n    font-size 12px\r\n    margin-top 4px\r\n\r\n  p\r\n    margin 0\r\n\r\n.tx-details-empty\r\n  flex 1\r\n  display flex\r\n  align-items center\r\n  justify-content center\r\n  text-align center\r\n  min-height 120px\r\n\r\n.tx-preview-image\r\n  display block\r\n  width 100%\r\n  aspect-ratio 1\r\n  object-fit contain\r\n  background #27272a\r\n  border-radius 8px\r\n\r\n.tx-note\r\n  color #d4d4d8\r\n  font-size 12px\r\n  line-height 1.5\r\n\r\n#textureModal .tx-primary\r\n  margin-top auto\r\n  width 100%\r\n  background $primary\r\n  color #000\r\n  text-transform none\r\n\r\n  &:hover\r\n    background $primaryhover\r\n\r\n// Footer\r\n.tx-footer\r\n  flex-shrink 0\r\n  display flex\r\n  justify-content space-between\r\n  gap 8px\r\n  padding-top 12px\r\n  border-top 1px solid #27272a\r\n\r\n#textureModal .tx-secondary\r\n  background #27272a\r\n  color #fff\r\n  text-transform none\r\n\r\n  &:hover\r\n    background #3f3f46\r\n    color #fff\r\n\r\n#textureModal .tx-danger\r\n  color #ffb4ad\r\n\r\n  &:hover\r\n    background #3b1d1b\r\n    color #ffb4ad\r\n\r\n@media (max-width: 720px)\r\n  .tx-body.with-details\r\n    grid-template-columns minmax(0, 1fr)\r\n    grid-template-rows minmax(0, 1fr) auto\r\n\r\n  .tx-details\r\n    max-height 45vh\r\n\r\n  .tx-grid\r\n    grid-template-columns repeat(auto-fill, minmax(110px, 1fr))\r\n\r\n#textureModal .tx-main,\r\n#textureModal .tx-details\r\n  scrollbar-width thin\r\n  scrollbar-color #3f3f46 transparent\r\n\r\n  &::-webkit-scrollbar\r\n    width 8px\r\n    height 8px\r\n\r\n  &::-webkit-scrollbar-track\r\n    background transparent\r\n\r\n  &::-webkit-scrollbar-thumb\r\n    background #3f3f46\r\n    border-radius 4px\r\n\r\n    &:hover\r\n      background #52525b\r\n',
               "@import './lib';\n\n#viewportBar\n  max-width calc(100vw - 16px)\n  z-index 1\n  align-items center\n  color $white\n  position absolute\n  top 0\n  left 50%\n  transform translateX(-50%)\n  flex-grow 2\n  display flex\n  height 40px\n  font-size 14px\n  justify-content space-between\n  margin 8px auto\n  width auto\n  background $bg\n  border-radius 8px\n\n  .viewportHud-menubar\n    display flex\n    height 40px\n    width 240px\n    align-items center\n    justify-content flex-end\n\n#viewportHud\n  padding 0px 4px\n  margin 0 4px\n  background $bgdark\n  overflow-x auto\n  overflow-y hidden\n  height 30px\n  width 230px\n  border-radius 8px\n  display flex!important\n  align-items center\n  justify-content end\n\n  p\n    margin 0\n    font-size 14px\n\n#pageToolbar\n  display flex\n  align-items center\n  height 48px\n\n  .button\n    width 48px\n    height 48px\n    border 0\n    background none\n    font-size 16px\n    cursor pointer\n\n  .button:hover\n    background #141417\n\n    svg\n      color $primary\n\n.toolbarButtons\n  display flex\n  align-items center\n  height 40px\n\n  *\n    margin-left 0 !important\n    vertical-align middle\n    height 48px\n    align-items center\n\n  a.button\n    & svg\n      padding 12px\n\n    &:not(.active) svg:hover\n      background-color #141417\n\n  .active svg\n    background-color #141417!important\n    color $primary\n\n  .active:hover svg\n    color #fff !important\n\n.local-transform\n  padding-left 10px\n  padding-right 20px\n\n.local-transform label\n  color $lightgray\n  padding-left 8px\n  font-size 14px\n\n.local-transform a.button\n  padding-top 0\n\n#cameraSelect\n  cursor pointer\n  width 120px\n  .select__dropdown-indicator\n    padding-left 3px\n    padding-right 3px\n\n#cameraToolbar\n  align-items center\n  height 40px\n  padding 0 5px\n  display flex\n\n  #cameraSelect\n    width 160px // Adjust width to accommodate icon + text\n    .select__control\n      background-color $bgdark\n      border none\n      min-height 30px // Adjust height\n      height 30px\n      box-shadow none\n      &:hover\n        border-color $grey\n    .select__value-container\n      padding 0 4px\n    .select__single-value\n      color $white\n      display flex\n      align-items center\n      svg\n        margin-right 8px\n        width 16px\n        height 16px\n    .select__indicator-separator\n      display none\n    .select__dropdown-indicator\n      padding 4px\n      color $grey\n      &:hover\n        color $white\n    .select__menu\n      background-color $bgdark\n    .select__option\n      background-color $bgdark\n      color $white\n      display flex\n      align-items center\n      svg\n        margin-right 8px\n        width 24px\n        height 24px\n      &:hover\n        background-color #141417\n        color $primary\n        svg\n          fill $primary\n      &--is-focused\n        background-color #141417 // Keep focus style consistent with hover\n      &--is-selected\n        background-color $bgdark // Keep selected background subtle if needed\n        color $primary\n        svg\n          fill $primary\n\n#viewportHud\n  display none\n  +media--1024()\n    display block\n\n#transformToolbar\n  .button\n    width 40px\n    height 40px\n    padding 0\n    background transparent\n    border 0\n    border-radius 0\n\n    svg\n      width 18px\n      height 18px\n\n@media (max-width: 1000px)\n  #viewportBar .viewportHud-menubar\n    display none\n",
               "@import './lib';\n\n.Select-control\n  background-color #222 !important\n  border none\n  border-radius 0\n  color $primary\n  font-family $monosapce\n\n.Select-menu-outer\n  border none\n\n.Select-menu-outer .is-focused\n  background-color $primary !important\n  color $white\n\n.Select-option\n  background-color #222 !important\n\n.select-widget\n  display inline-block\n  width 100%\n  border-radius 8px\n\n.Select-placeholder,\n.Select--single > .Select-control .Select-value\n  color $primary !important\n\n.Select-value-label\n  color $primary !important\n\n/* Dropdown menu */\n.dropbtn\n  border none\n  color $white\n  cursor pointer\n\n.dropdown\n  display inline-block\n  position relative\n\n.dropdown-content\n  background-color #f9f9f9\n  box-shadow 0 8px 16px 0 rgba(0, 0, 0, 0.2)\n  display none\n  left 8px\n  min-width 38px\n  position absolute\n  z-index 999\n\n.dropdown-content a\n  background-color #232323\n  color #7d7d7d\n  display block\n  padding 10px 14px\n  text-decoration none\n\n.dropdown-content a:hover\n  background-color #007370\n  color $white\n\n.dropdownhover .dropdown-content\n  display block\n\n.dropdownhover .dropbtn\n  color $primary\n\n.color-widget\n  display flex\n  justify-content space-between\n  align-items center\n\n.texture\n  display flex\n  align-items center\n  flex-wrap wrap\n  gap 6px\n\n  input.map_value\n    flex 1\n    min-width 100px\n    margin 0\n\n  .texture-picker\n    box-sizing border-box\n    flex 0 0 40px\n    width 40px\n    height 40px\n    padding 3px\n    display flex\n    align-items center\n    justify-content center\n    border-radius 6px\n\n  canvas\n    display block\n    flex-shrink 0\n    width 32px\n    height 32px\n    border 0\n\n.field-error,\n.form-error\n  color #ffb4ad\n  line-height 1.5\n\ninput[aria-invalid=true]\n  border 1px solid #ffb4ad !important\n\n.vec2,\n.vec3,\n.vec4\n  flex-wrap wrap\n",
-              '.modal-overlay\n  position fixed\n  top 0\n  left 0\n  right 0\n  bottom 0\n  backdrop-filter blur(4px)\n  background-color rgba(0, 0, 0, .5)\n  display flex\n  justify-content center\n  align-items center\n  z-index 1000 /* Ensure modal is on top */\n\n.modal-content\n  color #eee /* Light text */\n  border-radius 8px\n  min-width 300px\n  max-width 600px\n  width 100%\n  box-shadow 0 4px 15px rgba(0, 0, 0, 0.2)\n\n#primitive-modal .modal-header\n  display flex\n  justify-content space-between\n  align-items center\n\n#primitive-modal .modal-content\n  width 600px\n\n.modal-body\n  display flex\n  flex-direction column\n\n#primitive-modal h3\n  text-align center\n  color #fff\n  font-size 16px\n  font-weight 500\n  margin 0.6em 0\n\n.primitive-grid\n  display grid\n  grid-template-columns repeat(auto-fit, minmax(100px, 1fr)) /* Responsive grid */\n  gap 16px\n\n.primitive-button\n  background-color #09090B\n  color white\n  padding 8px\n  border-radius 8px\n  cursor pointer\n  transition background-color 0.2s ease, transform 0.1s ease\n  text-align center\n  aspect-ratio 1\n  border none\n  display flex\n  flex-direction column\n  gap 8px\n  justify-content center\n  align-items center\n\n  svg\n    width 48px\n    height 48px\n    margin 4px auto\n    color $white\n    opacity 1\n\n.primitive-button:hover\n  border 1px solid #00FF99\n\n  svg\n    color inherit\n    opacity 1\n\n\n.primitive-button:active\n  border 1px solid #00FF99\n\n  svg\n    color inherit\n    opacity 1\n\n.modal-close-button\n  background-color #777 /* Different color for cancel */\n  color #eee\n  border 1px solid #999\n  padding 8px 15px\n  border-radius 4px\n  cursor pointer\n  transition background-color 0.2s ease\n  align-self flex-end /* Position cancel button to the right */\n\n.modal-close-button:hover\n  background-color #888\n\n@media (max-width: 620px)\n  #primitive-modal .primitive-grid\n    grid-template-columns repeat(auto-fit, minmax(85px, 1fr))\n'
+              '.modal-content\n  color #eee\n  border-radius 8px\n  min-width 300px\n  max-width 600px\n  width 100%\n  box-shadow 0 4px 15px rgba(0, 0, 0, 0.2)\n\n.modal-body\n  display flex\n  flex-direction column\n',
+              '.add-entity-panel\n  background $bg\n  flex 1 1 auto\n  min-height 0\n  overflow-y auto\n  padding 8px\n  box-sizing border-box\n\n.primitive-grid\n  display grid\n  grid-template-columns repeat(2, minmax(0, 1fr))\n  gap 8px\n\n.primitive-button\n  background-color #09090B\n  color white\n  padding 8px\n  border-radius 8px\n  border 1px solid transparent\n  cursor pointer\n  transition background-color 0.2s ease, border-color 0.2s ease\n  text-align center\n  aspect-ratio 1\n  display flex\n  flex-direction column\n  gap 8px\n  justify-content center\n  align-items center\n  font-size 14px\n\n  svg,\n  .primitive-icon\n    width 48px\n    height 48px\n    margin 4px auto\n    color $white\n    opacity 1\n\n.primitive-button:hover,\n.primitive-button:active,\n.primitive-button:focus-visible\n  border-color #00FF99\n  outline none\n\n  svg\n    color inherit\n    opacity 1\n'
             ],
             sourceRoot: ''
           }
@@ -100358,17 +100651,17 @@ object-assign
           /*#__PURE__*/ __webpack_require__.n(
             react__WEBPACK_IMPORTED_MODULE_0__
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_6__ =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_7__ =
           __webpack_require__(
             /*! prop-types */ './node_modules/prop-types/index.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_6___default =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_7___default =
           /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_6__
+            prop_types__WEBPACK_IMPORTED_MODULE_7__
           );
         /* harmony import */ var _lib_Events__WEBPACK_IMPORTED_MODULE_1__ =
           __webpack_require__(/*! ../../lib/Events */ './src/lib/Events.js');
-        /* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_5__ =
+        /* harmony import */ var react_select__WEBPACK_IMPORTED_MODULE_6__ =
           __webpack_require__(
             /*! react-select */ './node_modules/react-select/dist/react-select.esm.js'
           );
@@ -100382,7 +100675,11 @@ object-assign
           );
         /* harmony import */ var _lib_history__WEBPACK_IMPORTED_MODULE_3__ =
           __webpack_require__(/*! ../../lib/history */ './src/lib/history.js');
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ =
+        /* harmony import */ var _DefaultComponents__WEBPACK_IMPORTED_MODULE_4__ =
+          __webpack_require__(
+            /*! ./DefaultComponents */ './src/components/components/DefaultComponents.js'
+          );
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -100626,12 +100923,12 @@ object-assign
               key: 'renderOption',
               value: function renderOption(option) {
                 var bullet = /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('span', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)('span', {
                   title: 'Component already loaded in the scene',
                   children: '\u25CF'
                 });
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('strong', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)('strong', {
                   className: 'option',
                   children: [
                     option.label,
@@ -100647,24 +100944,52 @@ object-assign
                 var entity = this.props.entity;
                 if (!entity) {
                   return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(
                     'div',
                     {}
                   );
                 }
                 this.getComponentsOptions();
+                var count = Object.keys(entity.components).filter(
+                  function (name) {
+                    return !_DefaultComponents__WEBPACK_IMPORTED_MODULE_4__[
+                      'default'
+                    ].includes(name);
+                  }
+                ).length;
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('div', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)('div', {
                   id: 'addComponentContainer',
                   children: [
                     /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('p', {
-                      id: 'addComponentHeader',
-                      children: 'COMPONENTS'
-                    }),
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(
+                      'div',
+                      {
+                        className: 'addComponentHeading',
+                        children: [
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(
+                            'p',
+                            {
+                              id: 'addComponentHeader',
+                              children: 'Components'
+                            }
+                          ),
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(
+                            'span',
+                            {
+                              className: 'addComponentCount',
+                              title: 'Components on this entity',
+                              children: count
+                            }
+                          )
+                        ]
+                      }
+                    ),
                     /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                      react_select__WEBPACK_IMPORTED_MODULE_5__['default'],
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(
+                      react_select__WEBPACK_IMPORTED_MODULE_6__['default'],
                       {
                         'aria-label': 'Add component',
                         id: 'addComponent',
@@ -100673,7 +100998,8 @@ object-assign
                         options: this.options,
                         simpleValue: true,
                         clearable: true,
-                        placeholder: 'Add component...',
+                        placeholder: '+ Add a component...',
+                        value: null,
                         noResultsText: 'No components found',
                         onChange: this.addComponent,
                         optionRenderer: this.renderOption,
@@ -100691,7 +101017,7 @@ object-assign
          * Check if component has multiplicity.
          */
         _defineProperty(AddComponent, 'propTypes', {
-          entity: prop_types__WEBPACK_IMPORTED_MODULE_6___default().object
+          entity: prop_types__WEBPACK_IMPORTED_MODULE_7___default().object
         });
 
         function isComponentInstanced(entity, componentName) {
@@ -100976,37 +101302,35 @@ object-assign
             },
             {
               key: 'renderCommonAttributes',
-              value: function renderCommonAttributes() {
+              value: function renderCommonAttributes(names) {
                 var entity = this.props.entity;
-                return ['position', 'rotation', 'scale', 'visible'].map(
-                  function (componentName) {
-                    var schema = AFRAME.components[componentName].schema;
-                    var data = entity.object3D[componentName];
-                    if (componentName === 'rotation') {
-                      data = {
-                        x: THREE.MathUtils.radToDeg(entity.object3D.rotation.x),
-                        y: THREE.MathUtils.radToDeg(entity.object3D.rotation.y),
-                        z: THREE.MathUtils.radToDeg(entity.object3D.rotation.z)
-                      };
-                    }
-                    return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
-                      _PropertyRow__WEBPACK_IMPORTED_MODULE_3__['default'],
-                      {
-                        onChange:
-                          _lib_entity__WEBPACK_IMPORTED_MODULE_6__.updateEntity,
-                        name: componentName,
-                        showHelp: true,
-                        schema: schema,
-                        data: data,
-                        isSingle: true,
-                        componentname: componentName,
-                        entity: entity
-                      },
-                      componentName
-                    );
+                return names.map(function (componentName) {
+                  var schema = AFRAME.components[componentName].schema;
+                  var data = entity.object3D[componentName];
+                  if (componentName === 'rotation') {
+                    data = {
+                      x: THREE.MathUtils.radToDeg(entity.object3D.rotation.x),
+                      y: THREE.MathUtils.radToDeg(entity.object3D.rotation.y),
+                      z: THREE.MathUtils.radToDeg(entity.object3D.rotation.z)
+                    };
                   }
-                );
+                  return /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                    _PropertyRow__WEBPACK_IMPORTED_MODULE_3__['default'],
+                    {
+                      onChange:
+                        _lib_entity__WEBPACK_IMPORTED_MODULE_6__.updateEntity,
+                      name: componentName,
+                      showHelp: true,
+                      schema: schema,
+                      data: data,
+                      isSingle: true,
+                      componentname: componentName,
+                      entity: entity
+                    },
+                    componentName
+                  );
+                });
               }
             },
             {
@@ -101044,6 +101368,7 @@ object-assign
                     {}
                   );
                 }
+                var className = (entity.getAttribute('class') || '').trim();
                 return /*#__PURE__*/ (0,
                 react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(
                   _Collapsible__WEBPACK_IMPORTED_MODULE_4__['default'],
@@ -101074,6 +101399,14 @@ object-assign
                           className: 'collapsible-content',
                           children: [
                             /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                              'p',
+                              {
+                                className: 'propertyGroupTitle',
+                                children: 'Identity'
+                              }
+                            ),
+                            /*#__PURE__*/ (0,
                             react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(
                               'div',
                               {
@@ -101090,14 +101423,21 @@ object-assign
                                   ),
                                   /*#__PURE__*/ (0,
                                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
-                                    _widgets__WEBPACK_IMPORTED_MODULE_1__.InputWidget,
+                                    'div',
                                     {
-                                      id: 'entity-id',
-                                      label: 'Entity ID',
-                                      onChange: changeId,
-                                      entity: entity,
-                                      name: 'id',
-                                      value: entity.id
+                                      className: 'propertyControl',
+                                      children: /*#__PURE__*/ (0,
+                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                                        _widgets__WEBPACK_IMPORTED_MODULE_1__.InputWidget,
+                                        {
+                                          id: 'entity-id',
+                                          label: 'Entity ID',
+                                          onChange: changeId,
+                                          entity: entity,
+                                          name: 'id',
+                                          value: entity.id
+                                        }
+                                      )
                                     }
                                   )
                                 ]
@@ -101111,23 +101451,62 @@ object-assign
                                 children: [
                                   /*#__PURE__*/ (0,
                                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
-                                    'label',
+                                    'span',
                                     {
                                       className: 'text',
-                                      children: 'class'
+                                      children: 'Class'
                                     }
                                   ),
                                   /*#__PURE__*/ (0,
                                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
-                                    'span',
+                                    'div',
                                     {
-                                      children: entity.getAttribute('class')
+                                      className: 'propertyControl',
+                                      children: className
+                                        ? /*#__PURE__*/ (0,
+                                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                                            'span',
+                                            {
+                                              className: 'propertyValue',
+                                              title: className,
+                                              children: className
+                                            }
+                                          )
+                                        : /*#__PURE__*/ (0,
+                                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                                            'span',
+                                            {
+                                              className: 'propertyValue empty',
+                                              children: 'None'
+                                            }
+                                          )
                                     }
                                   )
                                 ]
                               }
                             ),
-                            this.renderCommonAttributes(),
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                              'p',
+                              {
+                                className: 'propertyGroupTitle',
+                                children: 'Transform'
+                              }
+                            ),
+                            this.renderCommonAttributes([
+                              'position',
+                              'rotation',
+                              'scale'
+                            ]),
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
+                              'p',
+                              {
+                                className: 'propertyGroupTitle',
+                                children: 'Settings'
+                              }
+                            ),
+                            this.renderCommonAttributes(['visible']),
                             /*#__PURE__*/ (0,
                             react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(
                               _Mixins__WEBPACK_IMPORTED_MODULE_5__['default'],
@@ -101173,15 +101552,15 @@ object-assign
           /*#__PURE__*/ __webpack_require__.n(
             react__WEBPACK_IMPORTED_MODULE_0__
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_9__ =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_10__ =
           __webpack_require__(
             /*! prop-types */ './node_modules/prop-types/index.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_9___default =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_10___default =
           /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_9__
+            prop_types__WEBPACK_IMPORTED_MODULE_10__
           );
-        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_8__ =
+        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_9__ =
           __webpack_require__(
             /*! @fortawesome/free-solid-svg-icons */ './node_modules/@fortawesome/free-solid-svg-icons/index.mjs'
           );
@@ -101209,7 +101588,9 @@ object-assign
           );
         /* harmony import */ var _lib_history__WEBPACK_IMPORTED_MODULE_6__ =
           __webpack_require__(/*! ../../lib/history */ './src/lib/history.js');
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ =
+        /* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_7__ =
+          __webpack_require__(/*! ../../lib/utils */ './src/lib/utils.js');
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -101408,7 +101789,7 @@ object-assign
                 var schema =
                   AFRAME.components[componentName.split('__')[0]].schema;
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                   _PropertyRow__WEBPACK_IMPORTED_MODULE_2__['default'],
                   {
                     name: componentName,
@@ -101425,7 +101806,7 @@ object-assign
                 .sort()
                 .map(function (propertyName) {
                   return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                     _PropertyRow__WEBPACK_IMPORTED_MODULE_2__['default'],
                     {
                       name: propertyName,
@@ -101482,52 +101863,74 @@ object-assign
                     );
                   }
                   return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                     _Collapsible__WEBPACK_IMPORTED_MODULE_3__['default'],
                     {
                       collapsed: this.props.isCollapsed,
                       label: this.props.name,
+                      className: 'componentCard',
                       children: [
                         /*#__PURE__*/ (0,
-                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(
+                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                           'div',
                           {
                             className: 'componentHeader collapsible-header',
                             children: [
                               /*#__PURE__*/ (0,
-                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                                 'span',
                                 {
                                   className: 'componentTitle',
                                   title: subComponentName || componentName,
-                                  children: /*#__PURE__*/ (0,
-                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
-                                    'span',
-                                    {
-                                      children:
-                                        subComponentName || componentName
-                                    }
-                                  )
+                                  children: [
+                                    /*#__PURE__*/ (0,
+                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                      'span',
+                                      {
+                                        className: 'componentName',
+                                        children: (0,
+                                        _lib_utils__WEBPACK_IMPORTED_MODULE_7__.humanize)(
+                                          componentName
+                                        )
+                                      }
+                                    ),
+                                    subComponentName &&
+                                      /*#__PURE__*/ (0,
+                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                        'span',
+                                        {
+                                          className: 'componentInstance',
+                                          children: subComponentName.slice(
+                                            componentName.length + 2
+                                          )
+                                        }
+                                      )
+                                  ]
                                 }
                               ),
                               /*#__PURE__*/ (0,
-                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                 'div',
                                 {
                                   className: 'componentHeaderActions',
                                   children: /*#__PURE__*/ (0,
-                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                     'button',
                                     {
                                       type: 'button',
-                                      title: 'Remove component',
-                                      className: 'button',
+                                      title:
+                                        'Remove ' +
+                                        (subComponentName || componentName),
+                                      'aria-label':
+                                        'Remove ' +
+                                        (subComponentName || componentName),
+                                      className: 'button componentRemove',
                                       onClick: this.removeComponent,
                                       children: /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                         _AwesomeIcon__WEBPACK_IMPORTED_MODULE_1__.AwesomeIcon,
                                         {
-                                          icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_8__.faTrashAlt
+                                          icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_9__.faTrashAlt
                                         }
                                       )
                                     }
@@ -101538,7 +101941,7 @@ object-assign
                           }
                         ),
                         /*#__PURE__*/ (0,
-                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                           'div',
                           {
                             className: 'collapsible-content',
@@ -101572,10 +101975,10 @@ object-assign
           );
         })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
         _defineProperty(Component, 'propTypes', {
-          component: prop_types__WEBPACK_IMPORTED_MODULE_9___default().any,
-          entity: prop_types__WEBPACK_IMPORTED_MODULE_9___default().object,
-          isCollapsed: prop_types__WEBPACK_IMPORTED_MODULE_9___default().bool,
-          name: prop_types__WEBPACK_IMPORTED_MODULE_9___default().string
+          component: prop_types__WEBPACK_IMPORTED_MODULE_10___default().any,
+          entity: prop_types__WEBPACK_IMPORTED_MODULE_10___default().object,
+          isCollapsed: prop_types__WEBPACK_IMPORTED_MODULE_10___default().bool,
+          name: prop_types__WEBPACK_IMPORTED_MODULE_10___default().string
         });
 
         /***/
@@ -102176,21 +102579,21 @@ object-assign
                   className: 'mixinOptions',
                   children: /*#__PURE__*/ (0,
                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)('div', {
-                    className: 'propertyRow',
+                    className: 'propertyRow propertyRowStacked',
                     children: [
                       /*#__PURE__*/ (0,
                       react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
                         'span',
                         {
                           className: 'text',
-                          children: 'mixins'
+                          children: 'Mixins'
                         }
                       ),
                       /*#__PURE__*/ (0,
                       react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
                         'span',
                         {
-                          className: 'mixinValue',
+                          className: 'propertyControl mixinValue',
                           children: /*#__PURE__*/ (0,
                           react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
                             react_select__WEBPACK_IMPORTED_MODULE_4__[
@@ -102247,13 +102650,13 @@ object-assign
           /*#__PURE__*/ __webpack_require__.n(
             react__WEBPACK_IMPORTED_MODULE_0__
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_13__ =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_14__ =
           __webpack_require__(
             /*! prop-types */ './node_modules/prop-types/index.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_13___default =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_14___default =
           /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_13__
+            prop_types__WEBPACK_IMPORTED_MODULE_14__
           );
         /* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ =
           __webpack_require__(/*! clsx */ './node_modules/clsx/dist/clsx.mjs');
@@ -102295,7 +102698,9 @@ object-assign
           );
         /* harmony import */ var _lib_entity__WEBPACK_IMPORTED_MODULE_11__ =
           __webpack_require__(/*! ../../lib/entity */ './src/lib/entity.js');
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ =
+        /* harmony import */ var _lib_utils__WEBPACK_IMPORTED_MODULE_12__ =
+          __webpack_require__(/*! ../../lib/utils */ './src/lib/utils.js');
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -102470,6 +102875,7 @@ object-assign
         }
         /* eslint-disable no-prototype-builtins */
 
+        var STACKED_TYPES = ['vec2', 'vec3', 'vec4'];
         var PropertyRow = /*#__PURE__*/ (function (_React$Component) {
           function PropertyRow(props) {
             var _this;
@@ -102541,7 +102947,7 @@ object-assign
                 };
                 if (props.schema.oneOf && props.schema.oneOf.length > 0) {
                   return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                     _widgets_SelectWidget__WEBPACK_IMPORTED_MODULE_6__[
                       'default'
                     ],
@@ -102556,7 +102962,7 @@ object-assign
                 }
                 if (type === 'map' || isMap) {
                   return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                     _widgets_TextureWidget__WEBPACK_IMPORTED_MODULE_7__[
                       'default'
                     ],
@@ -102566,7 +102972,7 @@ object-assign
                 switch (type) {
                   case 'number': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_NumberWidget__WEBPACK_IMPORTED_MODULE_5__[
                         'default'
                       ],
@@ -102578,7 +102984,7 @@ object-assign
                   }
                   case 'int': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_NumberWidget__WEBPACK_IMPORTED_MODULE_5__[
                         'default'
                       ],
@@ -102596,7 +103002,7 @@ object-assign
                   }
                   case 'vec2': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_Vec2Widget__WEBPACK_IMPORTED_MODULE_10__[
                         'default'
                       ],
@@ -102605,7 +103011,7 @@ object-assign
                   }
                   case 'vec3': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_Vec3Widget__WEBPACK_IMPORTED_MODULE_9__[
                         'default'
                       ],
@@ -102614,7 +103020,7 @@ object-assign
                   }
                   case 'vec4': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_Vec4Widget__WEBPACK_IMPORTED_MODULE_8__[
                         'default'
                       ],
@@ -102623,7 +103029,7 @@ object-assign
                   }
                   case 'color': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_ColorWidget__WEBPACK_IMPORTED_MODULE_3__[
                         'default'
                       ],
@@ -102632,7 +103038,7 @@ object-assign
                   }
                   case 'boolean': {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_BooleanWidget__WEBPACK_IMPORTED_MODULE_2__[
                         'default'
                       ],
@@ -102651,7 +103057,7 @@ object-assign
                       );
                     }
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       _widgets_InputWidget__WEBPACK_IMPORTED_MODULE_4__[
                         'default'
                       ],
@@ -102674,39 +103080,51 @@ object-assign
                       ? void 0
                       : _props$entity$getDOMA2[props.name]
                     : JSON.stringify(props.data);
+                var isDefined = props.isSingle
+                  ? !!props.entity.getDOMAttribute(props.componentname)
+                  : props.name in
+                    (props.entity.getDOMAttribute(props.componentname) || {});
                 var title =
                   props.name +
                   '\n - type: ' +
                   props.schema.type +
                   '\n - value: ' +
-                  value;
+                  value +
+                  (isDefined
+                    ? '\n - set on this entity'
+                    : '\n - default value');
+                var isStacked = STACKED_TYPES.includes(props.schema.type);
                 var className = (0,
                 clsx__WEBPACK_IMPORTED_MODULE_1__['default'])({
                   propertyRow: true,
-                  propertyRowDefined: props.isSingle
-                    ? !!props.entity.getDOMAttribute(props.componentname)
-                    : props.name in
-                      (props.entity.getDOMAttribute(props.componentname) || {})
+                  propertyRowStacked: isStacked,
+                  propertyRowDefined: isDefined
                 });
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)('div', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)('div', {
                   className: className,
                   children: [
                     /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
                       'label',
                       {
-                        htmlFor: ['vec2', 'vec3', 'vec4'].includes(
-                          props.schema.type
-                        )
-                          ? this.id + '-x'
-                          : this.id,
+                        htmlFor: isStacked ? this.id + '-x' : this.id,
                         className: 'text',
                         title: title,
-                        children: props.name
+                        children: (0,
+                        _lib_utils__WEBPACK_IMPORTED_MODULE_12__.humanize)(
+                          props.name
+                        )
                       }
                     ),
-                    this.getWidget(props.schema.type)
+                    /*#__PURE__*/ (0,
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(
+                      'div',
+                      {
+                        className: 'propertyControl',
+                        children: this.getWidget(props.schema.type)
+                      }
+                    )
                   ]
                 });
               }
@@ -102715,26 +103133,26 @@ object-assign
         })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
         _defineProperty(PropertyRow, 'propTypes', {
           componentname:
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().string
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().string
               .isRequired,
-          data: prop_types__WEBPACK_IMPORTED_MODULE_13___default().oneOfType([
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().array.isRequired,
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().bool.isRequired,
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().number
+          data: prop_types__WEBPACK_IMPORTED_MODULE_14___default().oneOfType([
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().array.isRequired,
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().bool.isRequired,
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().number
               .isRequired,
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().object
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().object
               .isRequired,
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().string.isRequired
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().string.isRequired
           ]),
           entity:
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().object
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().object
               .isRequired,
           isSingle:
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().bool.isRequired,
-          name: prop_types__WEBPACK_IMPORTED_MODULE_13___default().string
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().bool.isRequired,
+          name: prop_types__WEBPACK_IMPORTED_MODULE_14___default().string
             .isRequired,
           schema:
-            prop_types__WEBPACK_IMPORTED_MODULE_13___default().object.isRequired
+            prop_types__WEBPACK_IMPORTED_MODULE_14___default().object.isRequired
         });
 
         /***/
@@ -105077,171 +105495,6 @@ object-assign
         /***/
       },
 
-    /***/ './src/components/modals/ModalPrimitive.js':
-      /*!*************************************************!*\
-  !*** ./src/components/modals/ModalPrimitive.js ***!
-  \*************************************************/
-      /***/ (
-        __unused_webpack_module,
-        __webpack_exports__,
-        __webpack_require__
-      ) => {
-        'use strict';
-        __webpack_require__.r(__webpack_exports__);
-        /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-          /* harmony export */ default: () => /* binding */ ModalPrimitive
-          /* harmony export */
-        });
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3__ =
-          __webpack_require__(
-            /*! prop-types */ './node_modules/prop-types/index.js'
-          );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3___default =
-          /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_3__
-          );
-        /* harmony import */ var _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__ =
-          __webpack_require__(
-            /*! ../icons/Primitives */ './src/components/icons/Primitives.js'
-          );
-        /* harmony import */ var _Modal__WEBPACK_IMPORTED_MODULE_1__ =
-          __webpack_require__(
-            /*! ./Modal */ './src/components/modals/Modal.js'
-          );
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ =
-          __webpack_require__(
-            /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
-          );
-
-        var PRIMITIVES = [
-          {
-            type: 'a-box',
-            label: 'Box',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].BOX
-          },
-          {
-            type: 'a-sphere',
-            label: 'Sphere',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .SPHERE
-          },
-          {
-            type: 'a-cylinder',
-            label: 'Cylinder',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .CYLINDER
-          },
-          {
-            type: 'a-cone',
-            label: 'Cone',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].CONE
-          },
-          {
-            type: 'a-torus',
-            label: 'Torus',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .TORUS
-          },
-          {
-            type: 'a-plane',
-            label: 'Plane',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .PLANE
-          },
-          {
-            type: 'a-image',
-            label: 'Image',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .IMAGE
-          },
-          {
-            type: 'a-text',
-            label: 'Text',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].TEXT
-          },
-          {
-            type: 'a-light',
-            label: 'Light',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .LIGHT
-          },
-          {
-            type: 'a-entity',
-            label: 'Empty',
-            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
-              .EMPTY
-          }
-        ];
-        function ModalPrimitive(_ref) {
-          var isOpen = _ref.isOpen,
-            onClose = _ref.onClose,
-            onSelectPrimitive = _ref.onSelectPrimitive;
-          if (!isOpen) {
-            return null;
-          }
-          var handleSelect = function handleSelect(primitiveType) {
-            onSelectPrimitive(primitiveType);
-          };
-          return /*#__PURE__*/ (0,
-          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
-            _Modal__WEBPACK_IMPORTED_MODULE_1__['default'],
-            {
-              id: 'primitive-modal',
-              title: 'Select Primitive',
-              isOpen: isOpen,
-              onClose: onClose,
-              children: /*#__PURE__*/ (0,
-              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)('div', {
-                className: 'primitive-grid',
-                children: PRIMITIVES.map(function (primitive) {
-                  return /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(
-                    'button',
-                    {
-                      className: 'primitive-button',
-                      onClick: function onClick() {
-                        return handleSelect(primitive.type);
-                      },
-                      title: 'Add '.concat(primitive.label),
-                      children: [
-                        typeof primitive.icon === 'string'
-                          ? /*#__PURE__*/ (0,
-                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
-                              'div',
-                              {
-                                style: {
-                                  width: '50px',
-                                  height: '50px',
-                                  margin: '0 auto'
-                                },
-                                dangerouslySetInnerHTML: {
-                                  __html: primitive.icon
-                                }
-                              }
-                            )
-                          : primitive.icon,
-                        primitive.label
-                      ]
-                    },
-                    primitive.type
-                  );
-                })
-              })
-            }
-          );
-        }
-        ModalPrimitive.propTypes = {
-          isOpen:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().bool.isRequired,
-          onClose:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().func.isRequired,
-          onSelectPrimitive:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().func.isRequired
-        };
-
-        /***/
-      },
-
     /***/ './src/components/modals/ModalTextures.js':
       /*!************************************************!*\
   !*** ./src/components/modals/ModalTextures.js ***!
@@ -105527,52 +105780,85 @@ object-assign
             loaded: false
           };
         };
+        var TABS = [
+          {
+            id: 'scene',
+            label: 'In this scene',
+            hint: 'Textures already used in this scene. Click one to apply it.'
+          },
+          {
+            id: 'library',
+            label: 'Library',
+            hint: 'Free sample textures. Pick one to preview it, then apply it.'
+          },
+          {
+            id: 'url',
+            label: 'From URL',
+            hint: 'Paste a link to a JPG, PNG or WebP image. The host must allow cross-origin access.'
+          }
+        ];
         function ImageItem(_ref) {
           var image = _ref.image,
             onClick = _ref.onClick,
-            isSelected = _ref.isSelected;
+            isSelected = _ref.isSelected,
+            badge = _ref.badge;
           var src = image.thumbnail || image.src;
           return /*#__PURE__*/ (0,
           react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('button', {
             type: 'button',
             onClick: onClick,
-            'aria-label': 'Select '.concat(image.name),
+            'aria-label': ''
+              .concat(image.name)
+              .concat(badge ? ' ('.concat(badge, ')') : ''),
             'aria-pressed': !!isSelected,
-            className: 'gallery-item'.concat(isSelected ? ' selected' : ''),
+            className: 'tx-item'.concat(isSelected ? ' selected' : ''),
+            title: image.name,
             children: [
-              src &&
-                /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('img', {
-                  width: '155',
-                  height: '155',
-                  loading: 'lazy',
-                  decoding: 'async',
-                  src: src,
-                  alt: ''
-                }),
               /*#__PURE__*/ (0,
               react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('span', {
-                className: 'detail',
+                className: 'tx-thumb',
                 children: [
-                  /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('span', {
-                    className: 'title',
-                    children: image.name
-                  }),
-                  /*#__PURE__*/ (0,
-                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('span', {
-                    children: filename(image.src)
-                  }),
-                  image.width > 0 &&
+                  src
+                    ? /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                        'img',
+                        {
+                          loading: 'lazy',
+                          decoding: 'async',
+                          src: src,
+                          alt: ''
+                        }
+                      )
+                    : /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                        'span',
+                        {
+                          className: 'tx-thumb-empty',
+                          children: 'No preview'
+                        }
+                      ),
+                  badge &&
                     /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
                       'span',
                       {
-                        children: [image.width, ' x ', image.height]
+                        className: 'tx-badge',
+                        children: badge
                       }
                     )
                 ]
-              })
+              }),
+              /*#__PURE__*/ (0,
+              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('span', {
+                className: 'tx-item-name',
+                children: image.name
+              }),
+              image.width > 0 &&
+                /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('span', {
+                  className: 'tx-item-meta',
+                  children: [image.width, ' \xD7 ', image.height]
+                })
             ]
           });
         }
@@ -105581,7 +105867,8 @@ object-assign
             prop_types__WEBPACK_IMPORTED_MODULE_5___default().object.isRequired,
           onClick:
             prop_types__WEBPACK_IMPORTED_MODULE_5___default().func.isRequired,
-          isSelected: prop_types__WEBPACK_IMPORTED_MODULE_5___default().bool
+          isSelected: prop_types__WEBPACK_IMPORTED_MODULE_5___default().bool,
+          badge: prop_types__WEBPACK_IMPORTED_MODULE_5___default().string
         };
         var ModalTextures = /*#__PURE__*/ (function (_React$Component) {
           function ModalTextures() {
@@ -105596,11 +105883,12 @@ object-assign
             }
             _this = _callSuper(this, ModalTextures, [].concat(args));
             _defineProperty(_this, 'state', {
+              tab: 'scene',
               filterText: '',
               assetsImages: [],
               registryImages: [],
-              addNewDialogOpened: false,
               newUrl: '',
+              previewSource: '',
               isLoading: false,
               isPreviewLoading: false,
               isGalleryLoading: false,
@@ -105614,6 +105902,7 @@ object-assign
               'imageName',
               /*#__PURE__*/ react__WEBPACK_IMPORTED_MODULE_0___default().createRef()
             );
+            _defineProperty(_this, 'tabRefs', {});
             _defineProperty(
               _this,
               'events',
@@ -105621,6 +105910,12 @@ object-assign
             );
             _defineProperty(_this, 'previewVersion', 0);
             _defineProperty(_this, 'assetWatchers', []);
+            _defineProperty(_this, 'onOpen', function () {
+              var hasSceneTextures =
+                !!AFRAME.INSPECTOR.sceneEl.querySelector('a-assets img');
+              _this.generateFromAssets();
+              _this.setTab(hasSceneTextures ? 'scene' : 'library');
+            });
             _defineProperty(_this, 'clearAssetWatchers', function () {
               _this.assetWatchers.splice(0).forEach(function (remove) {
                 return remove();
@@ -105642,19 +105937,23 @@ object-assign
                 return asset.complete && !asset.naturalWidth;
               });
               _this.setState({
-                assetsImages: ready.map(function (asset) {
-                  return {
-                    id: asset.id,
-                    src: asset.src,
-                    name: asset.id,
-                    width: asset.naturalWidth,
-                    height: asset.naturalHeight,
-                    type: 'asset',
-                    value: '#' + asset.id
-                  };
-                }),
+                assetsImages: ready
+                  .map(function (asset) {
+                    return {
+                      id: asset.id,
+                      src: asset.src,
+                      name: asset.id,
+                      width: asset.naturalWidth,
+                      height: asset.naturalHeight,
+                      type: 'asset',
+                      value: '#' + asset.id
+                    };
+                  })
+                  .sort(function (a, b) {
+                    return a.id.localeCompare(b.id);
+                  }),
                 assetError: broken
-                  ? 'Some project images could not be loaded. Check their URLs, then retry.'
+                  ? 'Some scene images could not be loaded. Check their URLs.'
                   : ''
               });
               pending.forEach(function (asset) {
@@ -105667,11 +105966,12 @@ object-assign
               });
               if (pending.length) {
                 _this.assetTimer = setTimeout(function () {
-                  if (_this.mounted && _this.props.isOpen)
+                  if (_this.mounted && _this.props.isOpen) {
                     _this.setState({
                       assetError:
-                        'Some project images are taking too long to load. Check their URLs, then retry.'
+                        'Some scene images are taking too long to load. Check their URLs.'
                     });
+                  }
                 }, 15000);
               }
             });
@@ -105695,29 +105995,46 @@ object-assign
                 registryError: ''
               });
             });
-            _defineProperty(_this, 'ensureRegistry', function () {
+            _defineProperty(_this, 'ensureRegistry', function (retry) {
               var loader = AFRAME.INSPECTOR.assetsLoader;
-              if (loader.hasLoaded) _this.generateFromRegistry();
-              else loader.load();
+              if (loader.hasLoaded && !retry) _this.generateFromRegistry();
+              else if (!loader.isLoading) loader.load();
+              else
+                _this.setState({
+                  isGalleryLoading: true
+                });
             });
-            _defineProperty(_this, 'toggleNewDialog', function () {
+            _defineProperty(_this, 'setTab', function (tab) {
               var _this$cancelPreview, _this2;
               (_this$cancelPreview = (_this2 = _this).cancelPreview) === null ||
                 _this$cancelPreview === void 0 ||
                 _this$cancelPreview.call(_this2);
-              _this.setState(
-                function (state) {
-                  return {
-                    addNewDialogOpened: !state.addNewDialogOpened,
-                    isPreviewLoading: false,
-                    error: '',
-                    preview: emptyPreview()
-                  };
-                },
-                function () {
-                  if (_this.state.addNewDialogOpened) _this.ensureRegistry();
-                }
-              );
+              _this.setState({
+                tab: tab,
+                previewSource: '',
+                preview: emptyPreview(),
+                isPreviewLoading: false,
+                isLoading: false,
+                error: ''
+              });
+              if (tab === 'library') _this.ensureRegistry();
+            });
+            _defineProperty(_this, 'onTabKeyDown', function (event) {
+              var _this$tabRefs$next;
+              var index = TABS.findIndex(function (tab) {
+                return tab.id === _this.state.tab;
+              });
+              var step = {
+                ArrowLeft: -1,
+                ArrowRight: 1
+              }[event.key];
+              if (!step) return;
+              event.preventDefault();
+              var next = TABS[(index + step + TABS.length) % TABS.length].id;
+              _this.setTab(next);
+              (_this$tabRefs$next = _this.tabRefs[next]) === null ||
+                _this$tabRefs$next === void 0 ||
+                _this$tabRefs$next.focus();
             });
             _defineProperty(
               _this,
@@ -105740,6 +106057,7 @@ object-assign
                   clear();
                 };
                 _this.setState({
+                  previewSource: src,
                   preview: emptyPreview(),
                   isPreviewLoading: true,
                   error: ''
@@ -105754,7 +106072,7 @@ object-assign
                     _this.setState({
                       isPreviewLoading: false,
                       error:
-                        'The image could not be loaded. Check the URL and image permissions, then retry.'
+                        'This image could not be loaded. Check the link, and make sure the site allows other pages to use its images.'
                     });
                   }
                 };
@@ -105765,28 +106083,19 @@ object-assign
                     !_this.mounted ||
                     !_this.props.isOpen ||
                     version !== _this.previewVersion
-                  )
+                  ) {
                     return;
-                  _this.setState(
-                    {
-                      isPreviewLoading: false,
-                      preview: {
-                        src: image.src,
-                        name: suggestedName || assetName(src),
-                        width: image.naturalWidth,
-                        height: image.naturalHeight,
-                        loaded: true
-                      }
-                    },
-                    function () {
-                      var _this$imageName$curre;
-                      return (_this$imageName$curre =
-                        _this.imageName.current) === null ||
-                        _this$imageName$curre === void 0
-                        ? void 0
-                        : _this$imageName$curre.focus();
+                  }
+                  _this.setState({
+                    isPreviewLoading: false,
+                    preview: {
+                      src: image.src,
+                      name: suggestedName || assetName(src),
+                      width: image.naturalWidth,
+                      height: image.naturalHeight,
+                      loaded: true
                     }
-                  );
+                  });
                 };
                 image.onerror = fail;
                 timer = setTimeout(fail, 15000);
@@ -105797,32 +106106,45 @@ object-assign
               var src = _this.state.newUrl.trim();
               if (src) _this.loadPreview(src);
             });
-            _defineProperty(_this, 'validAsset', function () {
-              var _this$state = _this.state,
-                preview = _this$state.preview,
-                isLoading = _this$state.isLoading,
-                isPreviewLoading = _this$state.isPreviewLoading;
-              var existing = document.getElementById(preview.name);
+            _defineProperty(_this, 'existingAsset', function () {
+              var preview = _this.state.preview;
+              if (!preview.loaded) return null;
+              return _this.state.assetsImages.find(function (asset) {
+                return asset.src === preview.src;
+              });
+            });
+            _defineProperty(_this, 'nameProblem', function () {
+              var preview = _this.state.preview;
+              if (!preview.loaded || _this.existingAsset()) return '';
+              if (!preview.name) return 'Give the texture a name.';
+              if (!validId(preview.name)) {
+                return 'Start with a letter; use only letters, numbers, - and _.';
+              }
+              if (document.getElementById(preview.name)) {
+                return 'This name is already used in the scene. Pick another.';
+              }
+              return '';
+            });
+            _defineProperty(_this, 'canApply', function () {
               return (
-                preview.loaded &&
-                validId(preview.name) &&
-                !isLoading &&
-                !isPreviewLoading &&
-                (!existing ||
-                  (existing.tagName === 'IMG' && existing.src === preview.src))
+                _this.state.preview.loaded &&
+                !_this.state.isLoading &&
+                !_this.state.isPreviewLoading &&
+                !_this.nameProblem()
               );
             });
-            _defineProperty(_this, 'addNewAsset', function () {
-              if (!_this.validAsset()) return;
-              var preview = _this.state.preview;
-              if (document.getElementById(preview.name)) {
-                _this.setState({
-                  addNewDialogOpened: false,
-                  preview: emptyPreview()
-                });
-                _this.generateFromAssets();
+            _defineProperty(_this, 'applyPreview', function () {
+              if (!_this.canApply()) return;
+              var existing = _this.existingAsset();
+              if (existing) {
+                var _this$props$onClose, _this$props;
+                (_this$props$onClose = (_this$props = _this.props).onClose) ===
+                  null ||
+                  _this$props$onClose === void 0 ||
+                  _this$props$onClose.call(_this$props, existing);
                 return;
               }
+              var preview = _this.state.preview;
               _this.setState({
                 isLoading: true,
                 error: ''
@@ -105833,22 +106155,42 @@ object-assign
                 preview.src,
                 true,
                 function () {
+                  var _this$props$onClose2, _this$props2;
                   if (!_this.mounted || !_this.props.isOpen) return;
                   _this.setState({
-                    addNewDialogOpened: false,
                     isLoading: false,
                     preview: emptyPreview()
                   });
-                  _this.generateFromAssets();
+                  (_this$props$onClose2 = (_this$props2 = _this.props)
+                    .onClose) === null ||
+                    _this$props$onClose2 === void 0 ||
+                    _this$props$onClose2.call(_this$props2, {
+                      id: preview.name,
+                      name: preview.name,
+                      src: preview.src,
+                      type: 'asset',
+                      value: '#' + preview.name
+                    });
                 },
                 function (error) {
-                  if (_this.mounted && _this.props.isOpen)
+                  if (_this.mounted && _this.props.isOpen) {
                     _this.setState({
                       isLoading: false,
                       error: error.message
                     });
+                  }
                 }
               );
+            });
+            _defineProperty(_this, 'removeTexture', function () {
+              var _this$props$onClose3, _this$props3;
+              (_this$props$onClose3 = (_this$props3 = _this.props).onClose) ===
+                null ||
+                _this$props$onClose3 === void 0 ||
+                _this$props$onClose3.call(_this$props3, {
+                  type: 'asset',
+                  value: ''
+                });
             });
             return _this;
           }
@@ -105872,22 +106214,13 @@ object-assign
                     registryError: registryError
                   });
                 });
-                if (this.props.isOpen) this.generateFromAssets();
+                if (this.props.isOpen) this.onOpen();
               }
             },
             {
               key: 'componentDidUpdate',
               value: function componentDidUpdate(prevProps) {
-                if (this.props.isOpen && !prevProps.isOpen) {
-                  this.setState({
-                    addNewDialogOpened: false,
-                    error: '',
-                    preview: emptyPreview(),
-                    isLoading: false,
-                    isPreviewLoading: false
-                  });
-                  this.generateFromAssets();
-                }
+                if (this.props.isOpen && !prevProps.isOpen) this.onOpen();
                 if (!this.props.isOpen && prevProps.isOpen) {
                   var _this$cancelPreview3;
                   (_this$cancelPreview3 = this.cancelPreview) === null ||
@@ -105910,332 +106243,100 @@ object-assign
               }
             },
             {
-              key: 'render',
-              value: function render() {
+              key: 'renderSceneTab',
+              value: function renderSceneTab() {
                 var _this5 = this;
-                if (!this.props.isOpen) return null;
-                var _this$state2 = this.state,
-                  preview = _this$state2.preview,
-                  addNewDialogOpened = _this$state2.addNewDialogOpened,
-                  filterText = _this$state2.filterText,
-                  newUrl = _this$state2.newUrl,
-                  isLoading = _this$state2.isLoading,
-                  isPreviewLoading = _this$state2.isPreviewLoading,
-                  isGalleryLoading = _this$state2.isGalleryLoading,
-                  error = _this$state2.error,
-                  registryError = _this$state2.registryError,
-                  assetError = _this$state2.assetError;
-                var filter = filterText.toLowerCase();
-                var images = this.state.registryImages.filter(function (image) {
-                  return [image.id]
-                    .concat(_toConsumableArray(image.tags))
-                    .some(function (text) {
-                      return String(text).toLowerCase().includes(filter);
-                    });
-                });
-                var existing = document.getElementById(preview.name);
-                var nameConflict =
-                  !!preview.name &&
-                  (!validId(preview.name) ||
-                    (existing && existing.src !== preview.src));
+                var _this$state = this.state,
+                  assetsImages = _this$state.assetsImages,
+                  assetError = _this$state.assetError;
                 return /*#__PURE__*/ (0,
                 react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                  _Modal__WEBPACK_IMPORTED_MODULE_2__['default'],
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment,
                   {
-                    id: 'textureModal',
-                    title: 'Textures',
-                    isOpen: this.props.isOpen,
-                    onClose: this.props.onClose,
-                    closeOnClickOutside: false,
                     children: [
-                      /*#__PURE__*/ (0,
-                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                        'div',
-                        {
-                          className: 'texture-toolbar',
-                          children: [
-                            /*#__PURE__*/ (0,
-                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                              'button',
-                              {
-                                type: 'button',
-                                onClick: this.toggleNewDialog,
-                                children: addNewDialogOpened
-                                  ? 'Back'
-                                  : 'Load texture'
-                              }
-                            ),
-                            addNewDialogOpened &&
-                              /*#__PURE__*/ (0,
-                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                'div',
-                                {
-                                  className: 'url-input-group',
-                                  children: [
-                                    /*#__PURE__*/ (0,
-                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                      'input',
-                                      {
-                                        type: 'url',
-                                        'aria-label': 'Image URL',
-                                        placeholder: 'Paste image URL',
-                                        value: newUrl,
-                                        onChange: function onChange(event) {
-                                          var _this5$cancelPreview;
-                                          (_this5$cancelPreview =
-                                            _this5.cancelPreview) === null ||
-                                            _this5$cancelPreview === void 0 ||
-                                            _this5$cancelPreview.call(_this5);
-                                          _this5.setState({
-                                            newUrl: event.target.value,
-                                            preview: emptyPreview(),
-                                            isPreviewLoading: false,
-                                            error: ''
-                                          });
-                                        },
-                                        onKeyDown: function onKeyDown(event) {
-                                          if (event.key === 'Enter') {
-                                            event.preventDefault();
-                                            _this5.loadImageFromUrl();
-                                          }
-                                        }
-                                      }
-                                    ),
-                                    /*#__PURE__*/ (0,
-                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                      'button',
-                                      {
-                                        type: 'button',
-                                        disabled:
-                                          !newUrl.trim() ||
-                                          isPreviewLoading ||
-                                          isLoading,
-                                        onClick: this.loadImageFromUrl,
-                                        children: 'Load'
-                                      }
-                                    )
-                                  ]
-                                }
-                              )
-                          ]
-                        }
-                      ),
-                      error &&
+                      assetError &&
                         /*#__PURE__*/ (0,
                         react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
                           'p',
                           {
                             role: 'alert',
                             className: 'form-error',
-                            children: error
+                            children: assetError
                           }
                         ),
-                      addNewDialogOpened
+                      assetsImages.length
                         ? /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                            'div',
+                            {
+                              className: 'tx-grid',
+                              children: assetsImages.map(function (image) {
+                                var inUse =
+                                  _this5.props.selectedTexture === image.value;
+                                return /*#__PURE__*/ (0,
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                  ImageItem,
+                                  {
+                                    image: image,
+                                    isSelected: inUse,
+                                    badge: inUse ? 'In use' : undefined,
+                                    onClick: function onClick() {
+                                      var _this5$props$onClose, _this5$props;
+                                      return (_this5$props$onClose =
+                                        (_this5$props = _this5.props)
+                                          .onClose) === null ||
+                                        _this5$props$onClose === void 0
+                                        ? void 0
+                                        : _this5$props$onClose.call(
+                                            _this5$props,
+                                            image
+                                          );
+                                    }
+                                  },
+                                  image.id
+                                );
+                              })
+                            }
+                          )
+                        : /*#__PURE__*/ (0,
                           react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
                             'div',
                             {
-                              className: 'newimage',
+                              className: 'tx-empty',
                               children: [
                                 /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                  'div',
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                  'p',
                                   {
-                                    className: 'new_asset_options',
-                                    children: [
-                                      /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                        'p',
-                                        {
-                                          className: 'section-label',
-                                          children:
-                                            'Choose a library texture or enter an image URL.'
-                                        }
-                                      ),
-                                      /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                        'input',
-                                        {
-                                          'aria-label': 'Filter textures',
-                                          placeholder: 'Filter textures...',
-                                          value: filterText,
-                                          onChange: function onChange(event) {
-                                            return _this5.setState({
-                                              filterText: event.target.value
-                                            });
-                                          }
-                                        }
-                                      ),
-                                      registryError &&
-                                        /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                          'p',
-                                          {
-                                            role: 'alert',
-                                            className: 'form-error',
-                                            children: [
-                                              registryError,
-                                              ' Go back and choose Load texture to retry.'
-                                            ]
-                                          }
-                                        ),
-                                      /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                        'div',
-                                        {
-                                          className: 'gallery',
-                                          'aria-busy': isGalleryLoading,
-                                          children: [
-                                            isGalleryLoading
-                                              ? /*#__PURE__*/ (0,
-                                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                                  'p',
-                                                  {
-                                                    role: 'status',
-                                                    children:
-                                                      'Loading texture library...'
-                                                  }
-                                                )
-                                              : images.map(function (image) {
-                                                  return /*#__PURE__*/ (0,
-                                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                                    ImageItem,
-                                                    {
-                                                      image: image,
-                                                      onClick:
-                                                        function onClick() {
-                                                          return _this5.loadPreview(
-                                                            image.src,
-                                                            assetName(image.src)
-                                                          );
-                                                        }
-                                                    },
-                                                    image.src
-                                                  );
-                                                }),
-                                            !isGalleryLoading &&
-                                              !registryError &&
-                                              !images.length &&
-                                              /*#__PURE__*/ (0,
-                                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                                'p',
-                                                {
-                                                  children:
-                                                    'No matching textures.'
-                                                }
-                                              )
-                                          ]
-                                        }
-                                      )
-                                    ]
+                                    children: 'This scene has no textures yet.'
                                   }
                                 ),
                                 /*#__PURE__*/ (0,
                                 react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
                                   'div',
                                   {
-                                    className: 'preview',
-                                    'aria-busy': isPreviewLoading || isLoading,
+                                    className: 'tx-empty-actions',
                                     children: [
-                                      /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                        'label',
-                                        {
-                                          htmlFor: 'texture-name',
-                                          children: 'Texture name'
-                                        }
-                                      ),
-                                      /*#__PURE__*/ (0,
-                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                        'input',
-                                        {
-                                          id: 'texture-name',
-                                          ref: this.imageName,
-                                          type: 'text',
-                                          value: preview.name,
-                                          'aria-invalid': nameConflict,
-                                          'aria-describedby': nameConflict
-                                            ? 'texture-name-error'
-                                            : undefined,
-                                          onChange: function onChange(event) {
-                                            return _this5.setState({
-                                              preview: _objectSpread(
-                                                _objectSpread({}, preview),
-                                                {},
-                                                {
-                                                  name: event.target.value
-                                                }
-                                              )
-                                            });
-                                          },
-                                          onKeyDown: function onKeyDown(event) {
-                                            if (event.key === 'Enter') {
-                                              event.preventDefault();
-                                              _this5.addNewAsset();
-                                            }
-                                          }
-                                        }
-                                      ),
-                                      nameConflict &&
-                                        /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                          'p',
-                                          {
-                                            id: 'texture-name-error',
-                                            className: 'form-error',
-                                            children:
-                                              'Use a unique name starting with a letter; letters, numbers, hyphens and underscores are allowed.'
-                                          }
-                                        ),
-                                      isPreviewLoading &&
-                                        /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                          'p',
-                                          {
-                                            role: 'status',
-                                            children: 'Loading image...'
-                                          }
-                                        ),
-                                      preview.loaded &&
-                                        /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment,
-                                          {
-                                            children: [
-                                              /*#__PURE__*/ (0,
-                                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                                'img',
-                                                {
-                                                  width: '242',
-                                                  height: '242',
-                                                  src: preview.src,
-                                                  alt: 'Selected texture preview'
-                                                }
-                                              ),
-                                              /*#__PURE__*/ (0,
-                                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                                'p',
-                                                {
-                                                  children: [
-                                                    preview.width,
-                                                    ' x ',
-                                                    preview.height
-                                                  ]
-                                                }
-                                              )
-                                            ]
-                                          }
-                                        ),
                                       /*#__PURE__*/ (0,
                                       react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
                                         'button',
                                         {
                                           type: 'button',
-                                          disabled: !this.validAsset(),
-                                          onClick: this.addNewAsset,
-                                          children: isLoading
-                                            ? 'Adding texture...'
-                                            : 'Load this texture'
+                                          onClick: function onClick() {
+                                            return _this5.setTab('library');
+                                          },
+                                          children: 'Browse the library'
+                                        }
+                                      ),
+                                      /*#__PURE__*/ (0,
+                                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                        'button',
+                                        {
+                                          type: 'button',
+                                          onClick: function onClick() {
+                                            return _this5.setTab('url');
+                                          },
+                                          children: 'Use an image URL'
                                         }
                                       )
                                     ]
@@ -106244,83 +106345,526 @@ object-assign
                               ]
                             }
                           )
-                        : /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                            'div',
-                            {
-                              children: [
-                                /*#__PURE__*/ (0,
+                    ]
+                  }
+                );
+              }
+            },
+            {
+              key: 'renderLibraryTab',
+              value: function renderLibraryTab() {
+                var _this6 = this;
+                var _this$state2 = this.state,
+                  filterText = _this$state2.filterText,
+                  isGalleryLoading = _this$state2.isGalleryLoading,
+                  registryError = _this$state2.registryError,
+                  previewSource = _this$state2.previewSource;
+                var filter = filterText.trim().toLowerCase();
+                var images = this.state.registryImages.filter(function (image) {
+                  return [image.id]
+                    .concat(_toConsumableArray(image.tags))
+                    .some(function (text) {
+                      return String(text).toLowerCase().includes(filter);
+                    });
+                });
+                return /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment,
+                  {
+                    children: [
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                        'input',
+                        {
+                          className: 'tx-input',
+                          type: 'search',
+                          'aria-label': 'Search the texture library',
+                          placeholder:
+                            'Search textures, e.g. wood, brick, sky...',
+                          value: filterText,
+                          onChange: function onChange(event) {
+                            return _this6.setState({
+                              filterText: event.target.value
+                            });
+                          }
+                        }
+                      ),
+                      registryError &&
+                        /*#__PURE__*/ (0,
+                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                          'div',
+                          {
+                            role: 'alert',
+                            className: 'tx-inline-error',
+                            children: [
+                              /*#__PURE__*/ (0,
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                'span',
+                                {
+                                  className: 'form-error',
+                                  children: registryError
+                                }
+                              ),
+                              /*#__PURE__*/ (0,
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                'button',
+                                {
+                                  type: 'button',
+                                  onClick: function onClick() {
+                                    return _this6.ensureRegistry(true);
+                                  },
+                                  children: 'Retry'
+                                }
+                              )
+                            ]
+                          }
+                        ),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                        'div',
+                        {
+                          className: 'tx-grid',
+                          'aria-busy': isGalleryLoading,
+                          children: [
+                            isGalleryLoading
+                              ? /*#__PURE__*/ (0,
                                 react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
                                   'p',
                                   {
-                                    className: 'section-label',
-                                    children: 'Project textures'
+                                    role: 'status',
+                                    className: 'tx-muted',
+                                    children: 'Loading the texture library...'
                                   }
-                                ),
-                                assetError &&
+                                )
+                              : images.map(function (image) {
+                                  return /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                    ImageItem,
+                                    {
+                                      image: image,
+                                      isSelected: previewSource === image.src,
+                                      onClick: function onClick() {
+                                        return _this6.loadPreview(
+                                          image.src,
+                                          assetName(image.src)
+                                        );
+                                      }
+                                    },
+                                    image.src
+                                  );
+                                }),
+                            !isGalleryLoading &&
+                              !registryError &&
+                              !images.length &&
+                              /*#__PURE__*/ (0,
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                                'p',
+                                {
+                                  className: 'tx-muted',
+                                  children: [
+                                    'No textures match \u201C',
+                                    filterText,
+                                    '\u201D.'
+                                  ]
+                                }
+                              )
+                          ]
+                        }
+                      )
+                    ]
+                  }
+                );
+              }
+            },
+            {
+              key: 'renderUrlTab',
+              value: function renderUrlTab() {
+                var _this7 = this;
+                var _this$state3 = this.state,
+                  newUrl = _this$state3.newUrl,
+                  isPreviewLoading = _this$state3.isPreviewLoading,
+                  isLoading = _this$state3.isLoading;
+                return /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('form', {
+                  className: 'tx-url',
+                  onSubmit: function onSubmit(event) {
+                    event.preventDefault();
+                    _this7.loadImageFromUrl();
+                  },
+                  children: [
+                    /*#__PURE__*/ (0,
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                      'label',
+                      {
+                        htmlFor: 'texture-url',
+                        children: 'Image URL'
+                      }
+                    ),
+                    /*#__PURE__*/ (0,
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                      'div',
+                      {
+                        className: 'tx-url-row',
+                        children: [
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                            'input',
+                            {
+                              id: 'texture-url',
+                              className: 'tx-input',
+                              type: 'url',
+                              placeholder: 'https://example.com/texture.jpg',
+                              value: newUrl,
+                              onChange: function onChange(event) {
+                                var _this7$cancelPreview;
+                                (_this7$cancelPreview =
+                                  _this7.cancelPreview) === null ||
+                                  _this7$cancelPreview === void 0 ||
+                                  _this7$cancelPreview.call(_this7);
+                                _this7.setState({
+                                  newUrl: event.target.value,
+                                  previewSource: '',
+                                  preview: emptyPreview(),
+                                  isPreviewLoading: false,
+                                  error: ''
+                                });
+                              }
+                            }
+                          ),
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                            'button',
+                            {
+                              type: 'submit',
+                              disabled:
+                                !newUrl.trim() || isPreviewLoading || isLoading,
+                              children: 'Preview'
+                            }
+                          )
+                        ]
+                      }
+                    )
+                  ]
+                });
+              }
+            },
+            {
+              key: 'renderDetails',
+              value: function renderDetails() {
+                var _this8 = this;
+                var _this$state4 = this.state,
+                  tab = _this$state4.tab,
+                  preview = _this$state4.preview,
+                  isPreviewLoading = _this$state4.isPreviewLoading,
+                  isLoading = _this$state4.isLoading,
+                  error = _this$state4.error;
+                var existing = this.existingAsset();
+                var problem = this.nameProblem();
+                var body;
+                if (isPreviewLoading) {
+                  body = /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('p', {
+                    role: 'status',
+                    className: 'tx-muted',
+                    children: 'Loading preview...'
+                  });
+                } else if (preview.loaded) {
+                  body = /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment,
+                    {
+                      children: [
+                        /*#__PURE__*/ (0,
+                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                          'img',
+                          {
+                            className: 'tx-preview-image',
+                            src: preview.src,
+                            alt: 'Selected texture preview'
+                          }
+                        ),
+                        /*#__PURE__*/ (0,
+                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                          'p',
+                          {
+                            className: 'tx-muted',
+                            children: [
+                              preview.width,
+                              ' \xD7 ',
+                              preview.height,
+                              ' px'
+                            ]
+                          }
+                        ),
+                        existing
+                          ? /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                              'p',
+                              {
+                                className: 'tx-note',
+                                children: [
+                                  'Already in this scene as ',
                                   /*#__PURE__*/ (0,
                                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                                    'p',
+                                    'code',
                                     {
-                                      role: 'alert',
-                                      className: 'form-error',
-                                      children: [
-                                        assetError,
-                                        ' Close and reopen Textures to retry.'
-                                      ]
+                                      children: ['#', existing.id]
                                     }
                                   ),
-                                /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                  'div',
-                                  {
-                                    className: 'gallery',
-                                    children: _toConsumableArray(
-                                      this.state.assetsImages
-                                    )
-                                      .sort(function (a, b) {
-                                        return a.id.localeCompare(b.id);
-                                      })
-                                      .map(function (image) {
-                                        return /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                          ImageItem,
-                                          {
-                                            image: image,
-                                            isSelected:
-                                              _this5.props.selectedTexture ===
-                                              image.value,
-                                            onClick: function onClick() {
-                                              var _this5$props$onClose,
-                                                _this5$props;
-                                              return (_this5$props$onClose =
-                                                (_this5$props = _this5.props)
-                                                  .onClose) === null ||
-                                                _this5$props$onClose === void 0
-                                                ? void 0
-                                                : _this5$props$onClose.call(
-                                                    _this5$props,
-                                                    image
-                                                  );
+                                  '. It will be reused.'
+                                ]
+                              }
+                            )
+                          : /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                              react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment,
+                              {
+                                children: [
+                                  /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                    'label',
+                                    {
+                                      htmlFor: 'texture-name',
+                                      children: 'Name in scene'
+                                    }
+                                  ),
+                                  /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                    'input',
+                                    {
+                                      id: 'texture-name',
+                                      className: 'tx-input',
+                                      ref: this.imageName,
+                                      type: 'text',
+                                      value: preview.name,
+                                      'aria-invalid': !!problem,
+                                      'aria-describedby': 'texture-name-help',
+                                      onChange: function onChange(event) {
+                                        return _this8.setState({
+                                          preview: _objectSpread(
+                                            _objectSpread({}, preview),
+                                            {},
+                                            {
+                                              name: event.target.value
                                             }
-                                          },
-                                          image.id
-                                        );
-                                      })
-                                  }
-                                ),
-                                !this.state.assetsImages.length &&
+                                          )
+                                        });
+                                      },
+                                      onKeyDown: function onKeyDown(event) {
+                                        if (event.key === 'Enter') {
+                                          event.preventDefault();
+                                          _this8.applyPreview();
+                                        }
+                                      }
+                                    }
+                                  ),
                                   /*#__PURE__*/ (0,
                                   react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
                                     'p',
                                     {
+                                      id: 'texture-name-help',
+                                      className: problem
+                                        ? 'form-error'
+                                        : 'tx-muted',
                                       children:
-                                        'No project textures yet. Choose Load texture to add one.'
+                                        problem ||
+                                        'Saved as #'.concat(
+                                          preview.name,
+                                          ' so you can reuse it.'
+                                        )
                                     }
                                   )
-                              ]
-                            }
-                          )
+                                ]
+                              }
+                            )
+                      ]
+                    }
+                  );
+                } else if (!error) {
+                  body = /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('p', {
+                    className: 'tx-muted tx-details-empty',
+                    children:
+                      tab === 'url'
+                        ? 'Enter an image URL and choose Preview.'
+                        : 'Choose a texture to preview it here.'
+                  });
+                }
+                return /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('aside', {
+                  className: 'tx-details',
+                  'aria-label': 'Selected texture',
+                  'aria-busy': isPreviewLoading || isLoading,
+                  children: [
+                    error &&
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('p', {
+                        role: 'alert',
+                        className: 'form-error',
+                        children: error
+                      }),
+                    body,
+                    /*#__PURE__*/ (0,
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'tx-primary',
+                        disabled: !this.canApply(),
+                        onClick: this.applyPreview,
+                        children: isLoading ? 'Applying...' : 'Apply texture'
+                      }
+                    )
+                  ]
+                });
+              }
+            },
+            {
+              key: 'render',
+              value: function render() {
+                var _this9 = this;
+                if (!this.props.isOpen) return null;
+                var _this$state5 = this.state,
+                  tab = _this$state5.tab,
+                  assetsImages = _this$state5.assetsImages;
+                var activeTab = TABS.find(function (item) {
+                  return item.id === tab;
+                });
+                return /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                  _Modal__WEBPACK_IMPORTED_MODULE_2__['default'],
+                  {
+                    id: 'textureModal',
+                    title: 'Choose a texture',
+                    isOpen: this.props.isOpen,
+                    onClose: function onClose() {
+                      var _this9$props$onClose, _this9$props;
+                      return (_this9$props$onClose = (_this9$props =
+                        _this9.props).onClose) === null ||
+                        _this9$props$onClose === void 0
+                        ? void 0
+                        : _this9$props$onClose.call(_this9$props);
+                    },
+                    closeOnClickOutside: false,
+                    children: [
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                        'div',
+                        {
+                          className: 'tx-tabs',
+                          role: 'tablist',
+                          'aria-label': 'Texture source',
+                          onKeyDown: this.onTabKeyDown,
+                          children: TABS.map(function (item) {
+                            return /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                              'button',
+                              {
+                                ref: function ref(node) {
+                                  return (_this9.tabRefs[item.id] = node);
+                                },
+                                type: 'button',
+                                role: 'tab',
+                                id: 'texture-tab-'.concat(item.id),
+                                'aria-selected': tab === item.id,
+                                'aria-controls': 'texture-tabpanel',
+                                tabIndex: tab === item.id ? 0 : -1,
+                                className: tab === item.id ? 'active' : '',
+                                onClick: function onClick() {
+                                  return _this9.setTab(item.id);
+                                },
+                                children: [
+                                  item.label,
+                                  item.id === 'scene' &&
+                                    /*#__PURE__*/ (0,
+                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                      'span',
+                                      {
+                                        className: 'tx-count',
+                                        children: assetsImages.length
+                                      }
+                                    )
+                                ]
+                              },
+                              item.id
+                            );
+                          })
+                        }
+                      ),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)('p', {
+                        className: 'tx-hint',
+                        children: activeTab.hint
+                      }),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                        'div',
+                        {
+                          id: 'texture-tabpanel',
+                          role: 'tabpanel',
+                          'aria-labelledby': 'texture-tab-'.concat(tab),
+                          className: 'tx-body'.concat(
+                            tab === 'scene' ? '' : ' with-details'
+                          ),
+                          children: [
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                              'div',
+                              {
+                                className: 'tx-main',
+                                children: [
+                                  tab === 'scene' && this.renderSceneTab(),
+                                  tab === 'library' && this.renderLibraryTab(),
+                                  tab === 'url' && this.renderUrlTab()
+                                ]
+                              }
+                            ),
+                            tab !== 'scene' && this.renderDetails()
+                          ]
+                        }
+                      ),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
+                        'div',
+                        {
+                          className: 'tx-footer',
+                          children: [
+                            this.props.selectedTexture
+                              ? /*#__PURE__*/ (0,
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                  'button',
+                                  {
+                                    type: 'button',
+                                    className: 'tx-secondary tx-danger',
+                                    onClick: this.removeTexture,
+                                    children: 'Remove current texture'
+                                  }
+                                )
+                              : /*#__PURE__*/ (0,
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                                  'span',
+                                  {}
+                                ),
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
+                              'button',
+                              {
+                                type: 'button',
+                                className: 'tx-secondary',
+                                onClick: function onClick() {
+                                  var _this9$props$onClose2, _this9$props2;
+                                  return (_this9$props$onClose2 =
+                                    (_this9$props2 = _this9.props).onClose) ===
+                                    null || _this9$props$onClose2 === void 0
+                                    ? void 0
+                                    : _this9$props$onClose2.call(_this9$props2);
+                                },
+                                children: 'Cancel'
+                              }
+                            )
+                          ]
+                        }
+                      )
                     ]
                   }
                 );
@@ -106334,6 +106878,160 @@ object-assign
           selectedTexture:
             prop_types__WEBPACK_IMPORTED_MODULE_5___default().string
         });
+
+        /***/
+      },
+
+    /***/ './src/components/scenegraph/AddEntityPanel.js':
+      /*!*****************************************************!*\
+  !*** ./src/components/scenegraph/AddEntityPanel.js ***!
+  \*****************************************************/
+      /***/ (
+        __unused_webpack_module,
+        __webpack_exports__,
+        __webpack_require__
+      ) => {
+        'use strict';
+        __webpack_require__.r(__webpack_exports__);
+        /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+          /* harmony export */ PRIMITIVES: () => /* binding */ PRIMITIVES,
+          /* harmony export */ default: () => /* binding */ AddEntityPanel
+          /* harmony export */
+        });
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2__ =
+          __webpack_require__(
+            /*! prop-types */ './node_modules/prop-types/index.js'
+          );
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_2___default =
+          /*#__PURE__*/ __webpack_require__.n(
+            prop_types__WEBPACK_IMPORTED_MODULE_2__
+          );
+        /* harmony import */ var _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__ =
+          __webpack_require__(
+            /*! ../icons/Primitives */ './src/components/icons/Primitives.js'
+          );
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ =
+          __webpack_require__(
+            /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
+          );
+
+        var PRIMITIVES = [
+          {
+            type: 'a-box',
+            label: 'Box',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].BOX
+          },
+          {
+            type: 'a-sphere',
+            label: 'Sphere',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .SPHERE
+          },
+          {
+            type: 'a-cylinder',
+            label: 'Cylinder',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .CYLINDER
+          },
+          {
+            type: 'a-cone',
+            label: 'Cone',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].CONE
+          },
+          {
+            type: 'a-torus',
+            label: 'Torus',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .TORUS
+          },
+          {
+            type: 'a-plane',
+            label: 'Plane',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .PLANE
+          },
+          {
+            type: 'a-image',
+            label: 'Image',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .IMAGE
+          },
+          {
+            type: 'a-text',
+            label: 'Text',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default'].TEXT
+          },
+          {
+            type: 'a-light',
+            label: 'Light',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .LIGHT
+          },
+          {
+            type: 'a-entity',
+            label: 'Empty',
+            icon: _icons_Primitives__WEBPACK_IMPORTED_MODULE_0__['default']
+              .EMPTY
+          }
+        ];
+        function AddEntityPanel(_ref) {
+          var id = _ref.id,
+            labelledBy = _ref.labelledBy,
+            onSelectPrimitive = _ref.onSelectPrimitive;
+          return /*#__PURE__*/ (0,
+          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)('div', {
+            id: id,
+            className: 'add-entity-panel',
+            role: 'tabpanel',
+            'aria-labelledby': labelledBy,
+            children: /*#__PURE__*/ (0,
+            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)('div', {
+              className: 'primitive-grid',
+              children: PRIMITIVES.map(function (primitive) {
+                return /*#__PURE__*/ (0,
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'primitive-button',
+                    onClick: function onClick() {
+                      return onSelectPrimitive(primitive.type);
+                    },
+                    title: 'Add '.concat(primitive.label),
+                    children: [
+                      typeof primitive.icon === 'string'
+                        ? /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(
+                            'div',
+                            {
+                              className: 'primitive-icon',
+                              dangerouslySetInnerHTML: {
+                                __html: primitive.icon
+                              }
+                            }
+                          )
+                        : primitive.icon,
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(
+                        'span',
+                        {
+                          children: primitive.label
+                        }
+                      )
+                    ]
+                  },
+                  primitive.type
+                );
+              })
+            })
+          });
+        }
+        AddEntityPanel.propTypes = {
+          id: prop_types__WEBPACK_IMPORTED_MODULE_2___default().string,
+          labelledBy: prop_types__WEBPACK_IMPORTED_MODULE_2___default().string,
+          onSelectPrimitive:
+            prop_types__WEBPACK_IMPORTED_MODULE_2___default().func.isRequired
+        };
 
         /***/
       },
@@ -106844,13 +107542,13 @@ object-assign
           /*#__PURE__*/ __webpack_require__.n(
             react__WEBPACK_IMPORTED_MODULE_0__
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_9__ =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_10__ =
           __webpack_require__(
             /*! prop-types */ './node_modules/prop-types/index.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_9___default =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_10___default =
           /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_9__
+            prop_types__WEBPACK_IMPORTED_MODULE_10__
           );
         /* harmony import */ var lodash_debounce__WEBPACK_IMPORTED_MODULE_1__ =
           __webpack_require__(
@@ -106864,7 +107562,7 @@ object-assign
           __webpack_require__(
             /*! ./Entity */ './src/components/scenegraph/Entity.js'
           );
-        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_8__ =
+        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_9__ =
           __webpack_require__(
             /*! @fortawesome/free-solid-svg-icons */ './node_modules/@fortawesome/free-solid-svg-icons/index.mjs'
           );
@@ -106876,11 +107574,15 @@ object-assign
           __webpack_require__(
             /*! ./Toolbar */ './src/components/scenegraph/Toolbar.js'
           );
-        /* harmony import */ var _lib_Events__WEBPACK_IMPORTED_MODULE_5__ =
+        /* harmony import */ var _AddEntityPanel__WEBPACK_IMPORTED_MODULE_5__ =
+          __webpack_require__(
+            /*! ./AddEntityPanel */ './src/components/scenegraph/AddEntityPanel.js'
+          );
+        /* harmony import */ var _lib_Events__WEBPACK_IMPORTED_MODULE_6__ =
           __webpack_require__(/*! ../../lib/Events */ './src/lib/Events.js');
-        /* harmony import */ var _lib_history__WEBPACK_IMPORTED_MODULE_6__ =
+        /* harmony import */ var _lib_history__WEBPACK_IMPORTED_MODULE_7__ =
           __webpack_require__(/*! ../../lib/history */ './src/lib/history.js');
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__ =
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -107079,6 +107781,7 @@ object-assign
             }
             _this = _callSuper(this, SceneGraph, [].concat(args));
             _defineProperty(_this, 'state', {
+              activeTab: 'hierarchy',
               entities: [],
               expandedElements: new WeakMap(),
               filter: '',
@@ -107088,7 +107791,7 @@ object-assign
             _defineProperty(
               _this,
               'events',
-              (0, _lib_Events__WEBPACK_IMPORTED_MODULE_5__.createEventScope)()
+              (0, _lib_Events__WEBPACK_IMPORTED_MODULE_6__.createEventScope)()
             );
             _defineProperty(
               _this,
@@ -107109,6 +107812,31 @@ object-assign
                 }
               )
             );
+            _defineProperty(_this, 'setActiveTab', function (activeTab) {
+              if (activeTab === _this.state.activeTab) return;
+              _this.setState(
+                {
+                  activeTab: activeTab,
+                  scrollTop: 0
+                },
+                function () {
+                  _this.observeSize();
+                  if (activeTab === 'hierarchy' && _this.props.selectedEntity) {
+                    _this.revealSelection();
+                  }
+                }
+              );
+            });
+            _defineProperty(_this, 'addPrimitive', function (element) {
+              if (element)
+                _lib_Events__WEBPACK_IMPORTED_MODULE_6__['default'].emit(
+                  'entitycreate',
+                  {
+                    element: element,
+                    components: {}
+                  }
+                );
+            });
             _defineProperty(_this, 'onChildChange', function (event) {
               var _event$detail$el, _event$detail$el$clos;
               if (
@@ -107195,7 +107923,7 @@ object-assign
               return _this.rowIds.get(entity);
             });
             _defineProperty(_this, 'selectEntity', function (entity) {
-              _lib_Events__WEBPACK_IMPORTED_MODULE_5__['default'].emit(
+              _lib_Events__WEBPACK_IMPORTED_MODULE_6__['default'].emit(
                 'entityselect',
                 entity
               );
@@ -107348,7 +108076,7 @@ object-assign
                 var parent = place === 'inside' ? target : target.parentElement;
                 if (!(parent !== null && parent !== void 0 && parent.object3D))
                   return;
-                return (0, _lib_history__WEBPACK_IMPORTED_MODULE_6__.record)(
+                return (0, _lib_history__WEBPACK_IMPORTED_MODULE_7__.record)(
                   'Move entity',
                   function () {
                     original.object3D.updateWorldMatrix(true, false);
@@ -107388,11 +108116,11 @@ object-assign
                         .join(' ')
                     );
                     clone.setAttribute('scale', scale.toArray().join(' '));
-                    (0, _lib_history__WEBPACK_IMPORTED_MODULE_6__.whenLoaded)(
+                    (0, _lib_history__WEBPACK_IMPORTED_MODULE_7__.whenLoaded)(
                       clone,
                       function () {
                         _this.selectEntity(clone);
-                        _lib_Events__WEBPACK_IMPORTED_MODULE_5__[
+                        _lib_Events__WEBPACK_IMPORTED_MODULE_6__[
                           'default'
                         ].emit('entitycreated', clone);
                       }
@@ -107407,7 +108135,7 @@ object-assign
                       }
                       original.remove();
                       AFRAME.INSPECTOR.history.transfer(original, clone);
-                      _lib_Events__WEBPACK_IMPORTED_MODULE_5__['default'].emit(
+                      _lib_Events__WEBPACK_IMPORTED_MODULE_6__['default'].emit(
                         'scenechanged'
                       );
                       _this.rebuildEntityOptions();
@@ -107527,6 +108255,41 @@ object-assign
               value: function render() {
                 var _this5 = this;
                 if (!this.props.visible) return null;
+                if (this.state.activeTab === 'add') {
+                  return /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)('div', {
+                    id: 'scenegraph',
+                    className: 'scenegraph',
+                    children: [
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                        'div',
+                        {
+                          className: 'scenegraph-toolbar',
+                          children: /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                            _Toolbar__WEBPACK_IMPORTED_MODULE_4__['default'],
+                            {
+                              activeTab: 'add',
+                              onTabChange: this.setActiveTab
+                            }
+                          )
+                        }
+                      ),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                        _AddEntityPanel__WEBPACK_IMPORTED_MODULE_5__['default'],
+                        {
+                          id: (0,
+                          _Toolbar__WEBPACK_IMPORTED_MODULE_4__.panelId)('add'),
+                          labelledBy: (0,
+                          _Toolbar__WEBPACK_IMPORTED_MODULE_4__.tabId)('add'),
+                          onSelectPrimitive: this.addPrimitive
+                        }
+                      )
+                    ]
+                  });
+                }
                 var rows = this.getVisibleEntities();
                 var first = Math.max(
                   0,
@@ -107546,29 +108309,44 @@ object-assign
                   return entity === _this5.props.selectedEntity;
                 });
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)('div', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)('div', {
                   id: 'scenegraph',
                   className: 'scenegraph',
                   children: [
                     /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)('div', {
+                      className: 'scenegraph-toolbar',
+                      children: /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                        _Toolbar__WEBPACK_IMPORTED_MODULE_4__['default'],
+                        {
+                          activeTab: 'hierarchy',
+                          onTabChange: this.setActiveTab
+                        }
+                      )
+                    }),
+                    /*#__PURE__*/ (0,
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                       'div',
                       {
-                        className: 'scenegraph-toolbar',
+                        id: (0, _Toolbar__WEBPACK_IMPORTED_MODULE_4__.panelId)(
+                          'hierarchy'
+                        ),
+                        className: 'hierarchy-panel',
+                        role: 'tabpanel',
+                        'aria-labelledby': (0,
+                        _Toolbar__WEBPACK_IMPORTED_MODULE_4__.tabId)(
+                          'hierarchy'
+                        ),
                         children: [
                           /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
-                            _Toolbar__WEBPACK_IMPORTED_MODULE_4__['default'],
-                            {}
-                          ),
-                          /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                             'div',
                             {
                               className: 'search',
                               children: [
                                 /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                   'input',
                                   {
                                     id: 'filter',
@@ -107595,7 +108373,7 @@ object-assign
                                 ),
                                 this.state.filter
                                   ? /*#__PURE__*/ (0,
-                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                       'button',
                                       {
                                         type: 'button',
@@ -107610,102 +108388,106 @@ object-assign
                                           });
                                         },
                                         children: /*#__PURE__*/ (0,
-                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                        react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                           _AwesomeIcon__WEBPACK_IMPORTED_MODULE_3__.AwesomeIcon,
                                           {
-                                            icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_8__.faTimes
+                                            icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_9__.faTimes
                                           }
                                         )
                                       }
                                     )
                                   : /*#__PURE__*/ (0,
-                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
                                       _AwesomeIcon__WEBPACK_IMPORTED_MODULE_3__.AwesomeIcon,
                                       {
-                                        icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_8__.faSearch
+                                        icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_9__.faSearch
                                       }
                                     )
                               ]
                             }
-                          )
-                        ]
-                      }
-                    ),
-                    /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(
-                      'div',
-                      {
-                        className: 'outliner',
-                        role: 'tree',
-                        'aria-label': 'Scene entities',
-                        tabIndex: '0',
-                        ref: this.outliner,
-                        'aria-activedescendant':
-                          selected >= first && selected < end
-                            ? this.rowId(this.props.selectedEntity)
-                            : undefined,
-                        onKeyDown: this.onKeyDown,
-                        onScroll: function onScroll(event) {
-                          return _this5.setState({
-                            scrollTop: event.currentTarget.scrollTop
-                          });
-                        },
-                        children: [
+                          ),
                           /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(
                             'div',
                             {
-                              role: 'presentation',
-                              'aria-hidden': 'true',
-                              style: {
-                                height: first * ROW_HEIGHT
-                              }
-                            }
-                          ),
-                          rows.slice(first, end).map(function (_ref6) {
-                            var entity = _ref6.entity,
-                              depth = _ref6.depth;
-                            return /*#__PURE__*/ (0,
-                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
-                              _Entity__WEBPACK_IMPORTED_MODULE_2__['default'],
-                              {
-                                id: _this5.rowId(entity),
-                                depth: depth,
-                                entity: entity,
-                                isFiltering: !!_this5.state.filter,
-                                isExpanded:
-                                  !!_this5.state.expandedElements.get(entity),
-                                isSelected:
-                                  entity === _this5.props.selectedEntity,
-                                selectEntity: _this5.handleRowSelect,
-                                toggleExpandedCollapsed:
-                                  _this5.toggleExpandedCollapsed,
-                                onDragStart: _this5.onDragStart,
-                                onDrop: _this5.onDrop
+                              className: 'outliner',
+                              role: 'tree',
+                              'aria-label': 'Scene entities',
+                              tabIndex: '0',
+                              ref: this.outliner,
+                              'aria-activedescendant':
+                                selected >= first && selected < end
+                                  ? this.rowId(this.props.selectedEntity)
+                                  : undefined,
+                              onKeyDown: this.onKeyDown,
+                              onScroll: function onScroll(event) {
+                                return _this5.setState({
+                                  scrollTop: event.currentTarget.scrollTop
+                                });
                               },
-                              _this5.rowId(entity)
-                            );
-                          }),
-                          /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
-                            'div',
-                            {
-                              role: 'presentation',
-                              'aria-hidden': 'true',
-                              style: {
-                                height: (rows.length - end) * ROW_HEIGHT
-                              }
+                              children: [
+                                /*#__PURE__*/ (0,
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                  'div',
+                                  {
+                                    role: 'presentation',
+                                    'aria-hidden': 'true',
+                                    style: {
+                                      height: first * ROW_HEIGHT
+                                    }
+                                  }
+                                ),
+                                rows.slice(first, end).map(function (_ref6) {
+                                  var entity = _ref6.entity,
+                                    depth = _ref6.depth;
+                                  return /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                    _Entity__WEBPACK_IMPORTED_MODULE_2__[
+                                      'default'
+                                    ],
+                                    {
+                                      id: _this5.rowId(entity),
+                                      depth: depth,
+                                      entity: entity,
+                                      isFiltering: !!_this5.state.filter,
+                                      isExpanded:
+                                        !!_this5.state.expandedElements.get(
+                                          entity
+                                        ),
+                                      isSelected:
+                                        entity === _this5.props.selectedEntity,
+                                      selectEntity: _this5.handleRowSelect,
+                                      toggleExpandedCollapsed:
+                                        _this5.toggleExpandedCollapsed,
+                                      onDragStart: _this5.onDragStart,
+                                      onDrop: _this5.onDrop
+                                    },
+                                    _this5.rowId(entity)
+                                  );
+                                }),
+                                /*#__PURE__*/ (0,
+                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                  'div',
+                                  {
+                                    role: 'presentation',
+                                    'aria-hidden': 'true',
+                                    style: {
+                                      height: (rows.length - end) * ROW_HEIGHT
+                                    }
+                                  }
+                                ),
+                                !rows.length &&
+                                  /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(
+                                    'p',
+                                    {
+                                      role: 'status',
+                                      children: 'No matching entities.'
+                                    }
+                                  )
+                              ]
                             }
-                          ),
-                          !rows.length &&
-                            /*#__PURE__*/ (0,
-                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(
-                              'p',
-                              {
-                                role: 'status',
-                                children: 'No matching entities.'
-                              }
-                            )
+                          )
                         ]
                       }
                     )
@@ -107716,10 +108498,10 @@ object-assign
           ]);
         })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
         _defineProperty(SceneGraph, 'propTypes', {
-          scene: prop_types__WEBPACK_IMPORTED_MODULE_9___default().object,
+          scene: prop_types__WEBPACK_IMPORTED_MODULE_10___default().object,
           selectedEntity:
-            prop_types__WEBPACK_IMPORTED_MODULE_9___default().object,
-          visible: prop_types__WEBPACK_IMPORTED_MODULE_9___default().bool
+            prop_types__WEBPACK_IMPORTED_MODULE_10___default().object,
+          visible: prop_types__WEBPACK_IMPORTED_MODULE_10___default().bool
         });
 
         /***/
@@ -107737,7 +108519,10 @@ object-assign
         'use strict';
         __webpack_require__.r(__webpack_exports__);
         /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-          /* harmony export */ default: () => /* binding */ Toolbar
+          /* harmony export */ TABS: () => /* binding */ TABS,
+          /* harmony export */ default: () => /* binding */ Toolbar,
+          /* harmony export */ panelId: () => /* binding */ panelId,
+          /* harmony export */ tabId: () => /* binding */ tabId
           /* harmony export */
         });
         /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ =
@@ -107746,7 +108531,15 @@ object-assign
           /*#__PURE__*/ __webpack_require__.n(
             react__WEBPACK_IMPORTED_MODULE_0__
           );
-        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_5__ =
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_5__ =
+          __webpack_require__(
+            /*! prop-types */ './node_modules/prop-types/index.js'
+          );
+        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_5___default =
+          /*#__PURE__*/ __webpack_require__.n(
+            prop_types__WEBPACK_IMPORTED_MODULE_5__
+          );
+        /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_4__ =
           __webpack_require__(
             /*! @fortawesome/free-solid-svg-icons */ './node_modules/@fortawesome/free-solid-svg-icons/index.mjs'
           );
@@ -107756,11 +108549,7 @@ object-assign
           );
         /* harmony import */ var _lib_Events__WEBPACK_IMPORTED_MODULE_2__ =
           __webpack_require__(/*! ../../lib/Events */ './src/lib/Events.js');
-        /* harmony import */ var _modals_ModalPrimitive__WEBPACK_IMPORTED_MODULE_3__ =
-          __webpack_require__(
-            /*! ../modals/ModalPrimitive */ './src/components/modals/ModalPrimitive.js'
-          );
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ =
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -107900,6 +108689,26 @@ object-assign
           return ('string' === r ? String : Number)(t);
         }
 
+        var TABS = [
+          {
+            id: 'add',
+            label: 'Add Entity',
+            title: 'Add a new entity',
+            icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_4__.faPlus
+          },
+          {
+            id: 'hierarchy',
+            label: 'Hierarchy',
+            title: 'Scene hierarchy',
+            icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_4__.faCube
+          }
+        ];
+        var tabId = function tabId(tab) {
+          return 'scenegraph-tab-'.concat(tab);
+        };
+        var panelId = function panelId(tab) {
+          return 'scenegraph-panel-'.concat(tab);
+        };
         var Toolbar = /*#__PURE__*/ (function (_React$Component) {
           function Toolbar() {
             var _this;
@@ -107913,14 +108722,14 @@ object-assign
             }
             _this = _callSuper(this, Toolbar, [].concat(args));
             _defineProperty(_this, 'state', {
-              isPlaying: false,
-              isAddEntityModalOpen: false
+              isPlaying: false
             });
             _defineProperty(
               _this,
               'events',
               (0, _lib_Events__WEBPACK_IMPORTED_MODULE_2__.createEventScope)()
             );
+            _defineProperty(_this, 'tabRefs', {});
             _defineProperty(_this, 'toggleScenePlaying', function () {
               var scene = AFRAME.INSPECTOR.sceneEl;
               if (_this.state.isPlaying) {
@@ -107937,6 +108746,35 @@ object-assign
                 };
               });
             });
+            _defineProperty(_this, 'onTabKeyDown', function (event) {
+              var _this$tabRefs$TABS$ne;
+              var index = TABS.findIndex(function (tab) {
+                return tab.id === _this.props.activeTab;
+              });
+              var next;
+              switch (event.key) {
+                case 'ArrowLeft':
+                  next = (index - 1 + TABS.length) % TABS.length;
+                  break;
+                case 'ArrowRight':
+                  next = (index + 1) % TABS.length;
+                  break;
+                case 'Home':
+                  next = 0;
+                  break;
+                case 'End':
+                  next = TABS.length - 1;
+                  break;
+                default:
+                  return;
+              }
+              event.preventDefault();
+              event.stopPropagation();
+              _this.props.onTabChange(TABS[next].id);
+              (_this$tabRefs$TABS$ne = _this.tabRefs[TABS[next].id]) === null ||
+                _this$tabRefs$TABS$ne === void 0 ||
+                _this$tabRefs$TABS$ne.focus();
+            });
             return _this;
           }
           _inherits(Toolbar, _React$Component);
@@ -107952,8 +108790,7 @@ object-assign
                 });
                 this.events.on('scenereload', function () {
                   return _this2.setState({
-                    isPlaying: false,
-                    isAddEntityModalOpen: false
+                    isPlaying: false
                   });
                 });
               }
@@ -107969,114 +108806,113 @@ object-assign
               value: function render() {
                 var _this3 = this;
                 return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)('div', {
+                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)('div', {
                   id: 'toolbar',
-                  children: [
-                    /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                      'div',
-                      {
-                        className: 'toolbarActions',
-                        children: [
-                          /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                            'button',
-                            {
-                              type: 'button',
-                              className: 'button',
-                              title: 'Add a new entity',
-                              onClick: function onClick() {
-                                return _this3.setState({
-                                  isAddEntityModalOpen: true
-                                });
+                  children: /*#__PURE__*/ (0,
+                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)('div', {
+                    className: 'toolbarActions',
+                    children: [
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
+                        'div',
+                        {
+                          className: 'toolbarTabs',
+                          role: 'tablist',
+                          'aria-label': 'Scene panel',
+                          onKeyDown: this.onTabKeyDown,
+                          children: TABS.map(function (tab) {
+                            var selected = tab.id === _this3.props.activeTab;
+                            return /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(
+                              'button',
+                              {
+                                ref: function ref(node) {
+                                  return (_this3.tabRefs[tab.id] = node);
+                                },
+                                type: 'button',
+                                role: 'tab',
+                                id: tabId(tab.id),
+                                'aria-selected': selected,
+                                'aria-controls': panelId(tab.id),
+                                tabIndex: selected ? 0 : -1,
+                                className:
+                                  'button tab' + (selected ? ' active' : ''),
+                                title: tab.title,
+                                onClick: function onClick() {
+                                  return _this3.props.onTabChange(tab.id);
+                                },
+                                children: [
+                                  /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
+                                    _AwesomeIcon__WEBPACK_IMPORTED_MODULE_1__.AwesomeIcon,
+                                    {
+                                      icon: tab.icon
+                                    }
+                                  ),
+                                  /*#__PURE__*/ (0,
+                                  react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
+                                    'span',
+                                    {
+                                      children: tab.label
+                                    }
+                                  )
+                                ]
                               },
-                              children: [
-                                /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                  _AwesomeIcon__WEBPACK_IMPORTED_MODULE_1__.AwesomeIcon,
-                                  {
-                                    icon: _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_5__.faPlus
-                                  }
-                                ),
-                                /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                  'span',
-                                  {
-                                    children: 'Add Entity'
-                                  }
-                                )
-                              ]
-                            }
-                          ),
-                          /*#__PURE__*/ (0,
-                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(
-                            'button',
-                            {
-                              type: 'button',
-                              id: 'playPauseScene',
-                              className: 'button',
-                              onClick: this.toggleScenePlaying,
-                              'aria-pressed': this.state.isPlaying,
-                              title: this.state.isPlaying
-                                ? 'Pause scene'
-                                : 'Play scene',
-                              children: [
-                                /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                  _AwesomeIcon__WEBPACK_IMPORTED_MODULE_1__.AwesomeIcon,
-                                  {
-                                    icon: this.state.isPlaying
-                                      ? _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_5__.faPause
-                                      : _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_5__.faPlay
-                                  }
-                                ),
-                                /*#__PURE__*/ (0,
-                                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                                  'span',
-                                  {
-                                    children: this.state.isPlaying
-                                      ? 'Pause Scene'
-                                      : 'Play Scene'
-                                  }
-                                )
-                              ]
-                            }
-                          )
-                        ]
-                      }
-                    ),
-                    /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(
-                      _modals_ModalPrimitive__WEBPACK_IMPORTED_MODULE_3__[
-                        'default'
-                      ],
-                      {
-                        isOpen: this.state.isAddEntityModalOpen,
-                        onClose: function onClose() {
-                          return _this3.setState({
-                            isAddEntityModalOpen: false
-                          });
-                        },
-                        onSelectPrimitive: function onSelectPrimitive(element) {
-                          if (element)
-                            _lib_Events__WEBPACK_IMPORTED_MODULE_2__[
-                              'default'
-                            ].emit('entitycreate', {
-                              element: element,
-                              components: {}
-                            });
-                          _this3.setState({
-                            isAddEntityModalOpen: false
-                          });
+                              tab.id
+                            );
+                          })
                         }
-                      }
-                    )
-                  ]
+                      ),
+                      /*#__PURE__*/ (0,
+                      react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(
+                        'button',
+                        {
+                          type: 'button',
+                          id: 'playPauseScene',
+                          className: 'button',
+                          onClick: this.toggleScenePlaying,
+                          'aria-pressed': this.state.isPlaying,
+                          title: this.state.isPlaying
+                            ? 'Pause scene'
+                            : 'Play scene',
+                          children: [
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
+                              _AwesomeIcon__WEBPACK_IMPORTED_MODULE_1__.AwesomeIcon,
+                              {
+                                icon: this.state.isPlaying
+                                  ? _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_4__.faPause
+                                  : _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_4__.faPlay
+                              }
+                            ),
+                            /*#__PURE__*/ (0,
+                            react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(
+                              'span',
+                              {
+                                children: this.state.isPlaying
+                                  ? 'Pause Scene'
+                                  : 'Play Scene'
+                              }
+                            )
+                          ]
+                        }
+                      )
+                    ]
+                  })
                 });
               }
             }
           ]);
         })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
+        _defineProperty(Toolbar, 'propTypes', {
+          activeTab: prop_types__WEBPACK_IMPORTED_MODULE_5___default().oneOf(
+            TABS.map(function (tab) {
+              return tab.id;
+            })
+          ).isRequired,
+          onTabChange:
+            prop_types__WEBPACK_IMPORTED_MODULE_5___default().func.isRequired
+        });
 
         /***/
       },
@@ -111064,25 +111900,11 @@ object-assign
           /* harmony export */ default: () => /* binding */ Vec2Widget
           /* harmony export */
         });
-        /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ =
-          __webpack_require__(/*! react */ './node_modules/react/index.js');
-        /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default =
-          /*#__PURE__*/ __webpack_require__.n(
-            react__WEBPACK_IMPORTED_MODULE_0__
-          );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3__ =
+        /* harmony import */ var _VectorWidget__WEBPACK_IMPORTED_MODULE_0__ =
           __webpack_require__(
-            /*! prop-types */ './node_modules/prop-types/index.js'
+            /*! ./VectorWidget */ './src/components/widgets/VectorWidget.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3___default =
-          /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_3__
-          );
-        /* harmony import */ var _NumberWidget__WEBPACK_IMPORTED_MODULE_1__ =
-          __webpack_require__(
-            /*! ./NumberWidget */ './src/components/widgets/NumberWidget.js'
-          );
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ =
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -111105,94 +111927,39 @@ object-assign
             _typeof(o)
           );
         }
-        function _classCallCheck(a, n) {
-          if (!(a instanceof n))
-            throw new TypeError('Cannot call a class as a function');
-        }
-        function _defineProperties(e, r) {
-          for (var t = 0; t < r.length; t++) {
-            var o = r[t];
-            (o.enumerable = o.enumerable || !1),
-              (o.configurable = !0),
-              'value' in o && (o.writable = !0),
-              Object.defineProperty(e, _toPropertyKey(o.key), o);
+        function ownKeys(e, r) {
+          var t = Object.keys(e);
+          if (Object.getOwnPropertySymbols) {
+            var o = Object.getOwnPropertySymbols(e);
+            r &&
+              (o = o.filter(function (r) {
+                return Object.getOwnPropertyDescriptor(e, r).enumerable;
+              })),
+              t.push.apply(t, o);
           }
+          return t;
         }
-        function _createClass(e, r, t) {
-          return (
-            r && _defineProperties(e.prototype, r),
-            t && _defineProperties(e, t),
-            Object.defineProperty(e, 'prototype', { writable: !1 }),
-            e
-          );
-        }
-        function _callSuper(t, o, e) {
-          return (
-            (o = _getPrototypeOf(o)),
-            _possibleConstructorReturn(
-              t,
-              _isNativeReflectConstruct()
-                ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor)
-                : o.apply(t, e)
-            )
-          );
-        }
-        function _possibleConstructorReturn(t, e) {
-          if (e && ('object' == _typeof(e) || 'function' == typeof e)) return e;
-          if (void 0 !== e)
-            throw new TypeError(
-              'Derived constructors may only return object or undefined'
-            );
-          return _assertThisInitialized(t);
-        }
-        function _assertThisInitialized(e) {
-          if (void 0 === e)
-            throw new ReferenceError(
-              "this hasn't been initialised - super() hasn't been called"
-            );
+        function _objectSpread(e) {
+          for (var r = 1; r < arguments.length; r++) {
+            var t = null != arguments[r] ? arguments[r] : {};
+            r % 2
+              ? ownKeys(Object(t), !0).forEach(function (r) {
+                  _defineProperty(e, r, t[r]);
+                })
+              : Object.getOwnPropertyDescriptors
+                ? Object.defineProperties(
+                    e,
+                    Object.getOwnPropertyDescriptors(t)
+                  )
+                : ownKeys(Object(t)).forEach(function (r) {
+                    Object.defineProperty(
+                      e,
+                      r,
+                      Object.getOwnPropertyDescriptor(t, r)
+                    );
+                  });
+          }
           return e;
-        }
-        function _isNativeReflectConstruct() {
-          try {
-            var t = !Boolean.prototype.valueOf.call(
-              Reflect.construct(Boolean, [], function () {})
-            );
-          } catch (t) {}
-          return (_isNativeReflectConstruct =
-            function _isNativeReflectConstruct() {
-              return !!t;
-            })();
-        }
-        function _getPrototypeOf(t) {
-          return (
-            (_getPrototypeOf = Object.setPrototypeOf
-              ? Object.getPrototypeOf.bind()
-              : function (t) {
-                  return t.__proto__ || Object.getPrototypeOf(t);
-                }),
-            _getPrototypeOf(t)
-          );
-        }
-        function _inherits(t, e) {
-          if ('function' != typeof e && null !== e)
-            throw new TypeError(
-              'Super expression must either be null or a function'
-            );
-          (t.prototype = Object.create(e && e.prototype, {
-            constructor: { value: t, writable: !0, configurable: !0 }
-          })),
-            Object.defineProperty(t, 'prototype', { writable: !1 }),
-            e && _setPrototypeOf(t, e);
-        }
-        function _setPrototypeOf(t, e) {
-          return (
-            (_setPrototypeOf = Object.setPrototypeOf
-              ? Object.setPrototypeOf.bind()
-              : function (t, e) {
-                  return (t.__proto__ = e), t;
-                }),
-            _setPrototypeOf(t, e)
-          );
         }
         function _defineProperty(e, r, t) {
           return (
@@ -111222,71 +111989,20 @@ object-assign
           return ('string' === r ? String : Number)(t);
         }
 
-        var Vec2Widget = /*#__PURE__*/ (function (_React$Component) {
-          function Vec2Widget() {
-            var _this;
-            _classCallCheck(this, Vec2Widget);
-            for (
-              var _len = arguments.length, args = new Array(_len), _key = 0;
-              _key < _len;
-              _key++
-            ) {
-              args[_key] = arguments[_key];
-            }
-            _this = _callSuper(this, Vec2Widget, [].concat(args));
-            _defineProperty(_this, 'onChange', function (name, value) {
-              var _this$props$onChange, _this$props;
-              var vector = {};
-              ['x', 'y'].forEach(function (axis) {
-                vector[axis] = axis === name ? value : _this.props.value[axis];
-              });
-              (_this$props$onChange = (_this$props = _this.props).onChange) ===
-                null ||
-                _this$props$onChange === void 0 ||
-                _this$props$onChange.call(_this$props, name, vector);
-            });
-            return _this;
-          }
-          _inherits(Vec2Widget, _React$Component);
-          return _createClass(Vec2Widget, [
-            {
-              key: 'render',
-              value: function render() {
-                var _this2 = this;
-                return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)('div', {
-                  role: 'group',
-                  'aria-label': this.props.label,
-                  className: 'vec2',
-                  children: ['x', 'y'].map(function (axis) {
-                    return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
-                      _NumberWidget__WEBPACK_IMPORTED_MODULE_1__['default'],
-                      {
-                        id: _this2.props.id + '-' + axis,
-                        label: _this2.props.label + ' ' + axis.toUpperCase(),
-                        name: axis,
-                        value: _this2.props.value[axis],
-                        onChange: _this2.onChange
-                      },
-                      axis
-                    );
-                  })
-                });
+        var AXES = ['x', 'y'];
+        function Vec2Widget(props) {
+          return /*#__PURE__*/ (0,
+          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(
+            _VectorWidget__WEBPACK_IMPORTED_MODULE_0__['default'],
+            _objectSpread(
+              _objectSpread({}, props),
+              {},
+              {
+                axes: AXES
               }
-            }
-          ]);
-        })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
-        _defineProperty(Vec2Widget, 'propTypes', {
-          id: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          label: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          componentname:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          entity: prop_types__WEBPACK_IMPORTED_MODULE_3___default().object,
-          onChange: prop_types__WEBPACK_IMPORTED_MODULE_3___default().func,
-          value:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().object.isRequired
-        });
+            )
+          );
+        }
 
         /***/
       },
@@ -111306,25 +112022,11 @@ object-assign
           /* harmony export */ default: () => /* binding */ Vec3Widget
           /* harmony export */
         });
-        /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ =
-          __webpack_require__(/*! react */ './node_modules/react/index.js');
-        /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default =
-          /*#__PURE__*/ __webpack_require__.n(
-            react__WEBPACK_IMPORTED_MODULE_0__
-          );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3__ =
+        /* harmony import */ var _VectorWidget__WEBPACK_IMPORTED_MODULE_0__ =
           __webpack_require__(
-            /*! prop-types */ './node_modules/prop-types/index.js'
+            /*! ./VectorWidget */ './src/components/widgets/VectorWidget.js'
           );
-        /* harmony import */ var prop_types__WEBPACK_IMPORTED_MODULE_3___default =
-          /*#__PURE__*/ __webpack_require__.n(
-            prop_types__WEBPACK_IMPORTED_MODULE_3__
-          );
-        /* harmony import */ var _NumberWidget__WEBPACK_IMPORTED_MODULE_1__ =
-          __webpack_require__(
-            /*! ./NumberWidget */ './src/components/widgets/NumberWidget.js'
-          );
-        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ =
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ =
           __webpack_require__(
             /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
           );
@@ -111347,94 +112049,39 @@ object-assign
             _typeof(o)
           );
         }
-        function _classCallCheck(a, n) {
-          if (!(a instanceof n))
-            throw new TypeError('Cannot call a class as a function');
-        }
-        function _defineProperties(e, r) {
-          for (var t = 0; t < r.length; t++) {
-            var o = r[t];
-            (o.enumerable = o.enumerable || !1),
-              (o.configurable = !0),
-              'value' in o && (o.writable = !0),
-              Object.defineProperty(e, _toPropertyKey(o.key), o);
+        function ownKeys(e, r) {
+          var t = Object.keys(e);
+          if (Object.getOwnPropertySymbols) {
+            var o = Object.getOwnPropertySymbols(e);
+            r &&
+              (o = o.filter(function (r) {
+                return Object.getOwnPropertyDescriptor(e, r).enumerable;
+              })),
+              t.push.apply(t, o);
           }
+          return t;
         }
-        function _createClass(e, r, t) {
-          return (
-            r && _defineProperties(e.prototype, r),
-            t && _defineProperties(e, t),
-            Object.defineProperty(e, 'prototype', { writable: !1 }),
-            e
-          );
-        }
-        function _callSuper(t, o, e) {
-          return (
-            (o = _getPrototypeOf(o)),
-            _possibleConstructorReturn(
-              t,
-              _isNativeReflectConstruct()
-                ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor)
-                : o.apply(t, e)
-            )
-          );
-        }
-        function _possibleConstructorReturn(t, e) {
-          if (e && ('object' == _typeof(e) || 'function' == typeof e)) return e;
-          if (void 0 !== e)
-            throw new TypeError(
-              'Derived constructors may only return object or undefined'
-            );
-          return _assertThisInitialized(t);
-        }
-        function _assertThisInitialized(e) {
-          if (void 0 === e)
-            throw new ReferenceError(
-              "this hasn't been initialised - super() hasn't been called"
-            );
+        function _objectSpread(e) {
+          for (var r = 1; r < arguments.length; r++) {
+            var t = null != arguments[r] ? arguments[r] : {};
+            r % 2
+              ? ownKeys(Object(t), !0).forEach(function (r) {
+                  _defineProperty(e, r, t[r]);
+                })
+              : Object.getOwnPropertyDescriptors
+                ? Object.defineProperties(
+                    e,
+                    Object.getOwnPropertyDescriptors(t)
+                  )
+                : ownKeys(Object(t)).forEach(function (r) {
+                    Object.defineProperty(
+                      e,
+                      r,
+                      Object.getOwnPropertyDescriptor(t, r)
+                    );
+                  });
+          }
           return e;
-        }
-        function _isNativeReflectConstruct() {
-          try {
-            var t = !Boolean.prototype.valueOf.call(
-              Reflect.construct(Boolean, [], function () {})
-            );
-          } catch (t) {}
-          return (_isNativeReflectConstruct =
-            function _isNativeReflectConstruct() {
-              return !!t;
-            })();
-        }
-        function _getPrototypeOf(t) {
-          return (
-            (_getPrototypeOf = Object.setPrototypeOf
-              ? Object.getPrototypeOf.bind()
-              : function (t) {
-                  return t.__proto__ || Object.getPrototypeOf(t);
-                }),
-            _getPrototypeOf(t)
-          );
-        }
-        function _inherits(t, e) {
-          if ('function' != typeof e && null !== e)
-            throw new TypeError(
-              'Super expression must either be null or a function'
-            );
-          (t.prototype = Object.create(e && e.prototype, {
-            constructor: { value: t, writable: !0, configurable: !0 }
-          })),
-            Object.defineProperty(t, 'prototype', { writable: !1 }),
-            e && _setPrototypeOf(t, e);
-        }
-        function _setPrototypeOf(t, e) {
-          return (
-            (_setPrototypeOf = Object.setPrototypeOf
-              ? Object.setPrototypeOf.bind()
-              : function (t, e) {
-                  return (t.__proto__ = e), t;
-                }),
-            _setPrototypeOf(t, e)
-          );
         }
         function _defineProperty(e, r, t) {
           return (
@@ -111464,71 +112111,20 @@ object-assign
           return ('string' === r ? String : Number)(t);
         }
 
-        var Vec3Widget = /*#__PURE__*/ (function (_React$Component) {
-          function Vec3Widget() {
-            var _this;
-            _classCallCheck(this, Vec3Widget);
-            for (
-              var _len = arguments.length, args = new Array(_len), _key = 0;
-              _key < _len;
-              _key++
-            ) {
-              args[_key] = arguments[_key];
-            }
-            _this = _callSuper(this, Vec3Widget, [].concat(args));
-            _defineProperty(_this, 'onChange', function (name, value) {
-              var _this$props$onChange, _this$props;
-              var vector = {};
-              ['x', 'y', 'z'].forEach(function (axis) {
-                vector[axis] = axis === name ? value : _this.props.value[axis];
-              });
-              (_this$props$onChange = (_this$props = _this.props).onChange) ===
-                null ||
-                _this$props$onChange === void 0 ||
-                _this$props$onChange.call(_this$props, name, vector);
-            });
-            return _this;
-          }
-          _inherits(Vec3Widget, _React$Component);
-          return _createClass(Vec3Widget, [
-            {
-              key: 'render',
-              value: function render() {
-                var _this2 = this;
-                return /*#__PURE__*/ (0,
-                react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)('div', {
-                  role: 'group',
-                  'aria-label': this.props.label,
-                  className: 'vec3',
-                  children: ['x', 'y', 'z'].map(function (axis) {
-                    return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
-                      _NumberWidget__WEBPACK_IMPORTED_MODULE_1__['default'],
-                      {
-                        id: _this2.props.id + '-' + axis,
-                        label: _this2.props.label + ' ' + axis.toUpperCase(),
-                        name: axis,
-                        value: _this2.props.value[axis],
-                        onChange: _this2.onChange
-                      },
-                      axis
-                    );
-                  })
-                });
+        var AXES = ['x', 'y', 'z'];
+        function Vec3Widget(props) {
+          return /*#__PURE__*/ (0,
+          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(
+            _VectorWidget__WEBPACK_IMPORTED_MODULE_0__['default'],
+            _objectSpread(
+              _objectSpread({}, props),
+              {},
+              {
+                axes: AXES
               }
-            }
-          ]);
-        })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
-        _defineProperty(Vec3Widget, 'propTypes', {
-          id: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          label: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          componentname:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
-          entity: prop_types__WEBPACK_IMPORTED_MODULE_3___default().object,
-          onChange: prop_types__WEBPACK_IMPORTED_MODULE_3___default().func,
-          value:
-            prop_types__WEBPACK_IMPORTED_MODULE_3___default().object.isRequired
-        });
+            )
+          );
+        }
 
         /***/
       },
@@ -111546,6 +112142,128 @@ object-assign
         __webpack_require__.r(__webpack_exports__);
         /* harmony export */ __webpack_require__.d(__webpack_exports__, {
           /* harmony export */ default: () => /* binding */ Vec4Widget
+          /* harmony export */
+        });
+        /* harmony import */ var _VectorWidget__WEBPACK_IMPORTED_MODULE_0__ =
+          __webpack_require__(
+            /*! ./VectorWidget */ './src/components/widgets/VectorWidget.js'
+          );
+        /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ =
+          __webpack_require__(
+            /*! react/jsx-runtime */ './node_modules/react/jsx-runtime.js'
+          );
+        function _typeof(o) {
+          '@babel/helpers - typeof';
+          return (
+            (_typeof =
+              'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
+                ? function (o) {
+                    return typeof o;
+                  }
+                : function (o) {
+                    return o &&
+                      'function' == typeof Symbol &&
+                      o.constructor === Symbol &&
+                      o !== Symbol.prototype
+                      ? 'symbol'
+                      : typeof o;
+                  }),
+            _typeof(o)
+          );
+        }
+        function ownKeys(e, r) {
+          var t = Object.keys(e);
+          if (Object.getOwnPropertySymbols) {
+            var o = Object.getOwnPropertySymbols(e);
+            r &&
+              (o = o.filter(function (r) {
+                return Object.getOwnPropertyDescriptor(e, r).enumerable;
+              })),
+              t.push.apply(t, o);
+          }
+          return t;
+        }
+        function _objectSpread(e) {
+          for (var r = 1; r < arguments.length; r++) {
+            var t = null != arguments[r] ? arguments[r] : {};
+            r % 2
+              ? ownKeys(Object(t), !0).forEach(function (r) {
+                  _defineProperty(e, r, t[r]);
+                })
+              : Object.getOwnPropertyDescriptors
+                ? Object.defineProperties(
+                    e,
+                    Object.getOwnPropertyDescriptors(t)
+                  )
+                : ownKeys(Object(t)).forEach(function (r) {
+                    Object.defineProperty(
+                      e,
+                      r,
+                      Object.getOwnPropertyDescriptor(t, r)
+                    );
+                  });
+          }
+          return e;
+        }
+        function _defineProperty(e, r, t) {
+          return (
+            (r = _toPropertyKey(r)) in e
+              ? Object.defineProperty(e, r, {
+                  value: t,
+                  enumerable: !0,
+                  configurable: !0,
+                  writable: !0
+                })
+              : (e[r] = t),
+            e
+          );
+        }
+        function _toPropertyKey(t) {
+          var i = _toPrimitive(t, 'string');
+          return 'symbol' == _typeof(i) ? i : i + '';
+        }
+        function _toPrimitive(t, r) {
+          if ('object' != _typeof(t) || !t) return t;
+          var e = t[Symbol.toPrimitive];
+          if (void 0 !== e) {
+            var i = e.call(t, r || 'default');
+            if ('object' != _typeof(i)) return i;
+            throw new TypeError('@@toPrimitive must return a primitive value.');
+          }
+          return ('string' === r ? String : Number)(t);
+        }
+
+        var AXES = ['x', 'y', 'z', 'w'];
+        function Vec4Widget(props) {
+          return /*#__PURE__*/ (0,
+          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(
+            _VectorWidget__WEBPACK_IMPORTED_MODULE_0__['default'],
+            _objectSpread(
+              _objectSpread({}, props),
+              {},
+              {
+                axes: AXES
+              }
+            )
+          );
+        }
+
+        /***/
+      },
+
+    /***/ './src/components/widgets/VectorWidget.js':
+      /*!************************************************!*\
+  !*** ./src/components/widgets/VectorWidget.js ***!
+  \************************************************/
+      /***/ (
+        __unused_webpack_module,
+        __webpack_exports__,
+        __webpack_require__
+      ) => {
+        'use strict';
+        __webpack_require__.r(__webpack_exports__);
+        /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+          /* harmony export */ default: () => /* binding */ VectorWidget
           /* harmony export */
         });
         /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ =
@@ -111706,10 +112424,10 @@ object-assign
           return ('string' === r ? String : Number)(t);
         }
 
-        var Vec4Widget = /*#__PURE__*/ (function (_React$Component) {
-          function Vec4Widget() {
+        var VectorWidget = /*#__PURE__*/ (function (_React$Component) {
+          function VectorWidget() {
             var _this;
-            _classCallCheck(this, Vec4Widget);
+            _classCallCheck(this, VectorWidget);
             for (
               var _len = arguments.length, args = new Array(_len), _key = 0;
               _key < _len;
@@ -111717,11 +112435,11 @@ object-assign
             ) {
               args[_key] = arguments[_key];
             }
-            _this = _callSuper(this, Vec4Widget, [].concat(args));
+            _this = _callSuper(this, VectorWidget, [].concat(args));
             _defineProperty(_this, 'onChange', function (name, value) {
               var _this$props$onChange, _this$props;
               var vector = {};
-              ['x', 'y', 'z', 'w'].forEach(function (axis) {
+              _this.props.axes.forEach(function (axis) {
                 vector[axis] = axis === name ? value : _this.props.value[axis];
               });
               (_this$props$onChange = (_this$props = _this.props).onChange) ===
@@ -111731,27 +112449,49 @@ object-assign
             });
             return _this;
           }
-          _inherits(Vec4Widget, _React$Component);
-          return _createClass(Vec4Widget, [
+          _inherits(VectorWidget, _React$Component);
+          return _createClass(VectorWidget, [
             {
               key: 'render',
               value: function render() {
                 var _this2 = this;
+                var axes = this.props.axes;
                 return /*#__PURE__*/ (0,
                 react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)('div', {
                   role: 'group',
                   'aria-label': this.props.label,
-                  className: 'vec4',
-                  children: ['x', 'y', 'z', 'w'].map(function (axis) {
+                  className: 'vec' + axes.length,
+                  children: axes.map(function (axis) {
                     return /*#__PURE__*/ (0,
-                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
-                      _NumberWidget__WEBPACK_IMPORTED_MODULE_1__['default'],
+                    react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(
+                      'span',
                       {
-                        id: _this2.props.id + '-' + axis,
-                        label: _this2.props.label + ' ' + axis.toUpperCase(),
-                        name: axis,
-                        value: _this2.props.value[axis],
-                        onChange: _this2.onChange
+                        className: 'vec-field axis-' + axis,
+                        children: [
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
+                            'span',
+                            {
+                              className: 'vec-axis',
+                              'aria-hidden': 'true',
+                              children: axis.toUpperCase()
+                            }
+                          ),
+                          /*#__PURE__*/ (0,
+                          react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(
+                            _NumberWidget__WEBPACK_IMPORTED_MODULE_1__[
+                              'default'
+                            ],
+                            {
+                              id: _this2.props.id + '-' + axis,
+                              label:
+                                _this2.props.label + ' ' + axis.toUpperCase(),
+                              name: axis,
+                              value: _this2.props.value[axis],
+                              onChange: _this2.onChange
+                            }
+                          )
+                        ]
                       },
                       axis
                     );
@@ -111761,7 +112501,10 @@ object-assign
             }
           ]);
         })(react__WEBPACK_IMPORTED_MODULE_0___default().Component);
-        _defineProperty(Vec4Widget, 'propTypes', {
+        _defineProperty(VectorWidget, 'propTypes', {
+          axes: prop_types__WEBPACK_IMPORTED_MODULE_3___default().arrayOf(
+            prop_types__WEBPACK_IMPORTED_MODULE_3___default().string
+          ).isRequired,
           id: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
           label: prop_types__WEBPACK_IMPORTED_MODULE_3___default().string,
           componentname:
@@ -118448,6 +119191,7 @@ object-assign
             /* binding */ getMajorVersion,
           /* harmony export */ getNumber: () => /* binding */ getNumber,
           /* harmony export */ getOS: () => /* binding */ getOS,
+          /* harmony export */ humanize: () => /* binding */ humanize,
           /* harmony export */ injectCSS: () => /* binding */ injectCSS,
           /* harmony export */ injectJS: () => /* binding */ injectJS,
           /* harmony export */ saveBlob: () => /* binding */ saveBlob,
@@ -118584,6 +119328,27 @@ object-assign
             Object.is(v1.z, v2.z) &&
             Object.is(v1.w, v2.w)
           );
+        }
+
+        /**
+         * Turn a schema or component name into a readable label.
+         * e.g. 'segmentsHeight' -> 'Segments height', 'look-controls' -> 'Look controls'.
+         */
+        function humanize(name) {
+          var words = String(name)
+            .replace(/([a-z\d])([A-Z])/g, '$1 $2')
+            .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+            .replace(/[-_]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .map(function (word, index) {
+              return /^[A-Z\d]{2,}$/.test(word)
+                ? word
+                : index === 0
+                  ? word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                  : word.toLowerCase();
+            });
+          return words.join(' ');
         }
 
         /***/
