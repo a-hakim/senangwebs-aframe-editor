@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import debounce from 'lodash.debounce';
+import Swal from 'sweetalert2';
 import Entity from './Entity';
 import { faSearch, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { AwesomeIcon } from '../AwesomeIcon';
@@ -8,6 +9,7 @@ import Toolbar, { panelId, tabId } from './Toolbar';
 import AddEntityPanel from './AddEntityPanel';
 import Events, { createEventScope } from '../../lib/Events';
 import { record, whenLoaded } from '../../lib/history';
+import { loadSenangStartXR } from '../../lib/senangstartXR';
 
 const ROW_HEIGHT = 40;
 const OVERSCAN = 5;
@@ -21,7 +23,7 @@ export default class SceneGraph extends React.Component {
   };
 
   state = {
-    activeTab: 'hierarchy',
+    activeTab: 'add',
     entities: [],
     expandedElements: new WeakMap(),
     filter: '',
@@ -90,8 +92,25 @@ export default class SceneGraph extends React.Component {
     });
   };
 
-  addPrimitive = (element) => {
-    if (element) Events.emit('entitycreate', { element, components: {} });
+  addPrimitive = async (primitive) => {
+    if (!primitive?.type) return;
+    if (primitive.library === 'senangstart-xr') {
+      try {
+        await loadSenangStartXR();
+      } catch (error) {
+        console.error(error);
+        Swal.fire({
+          icon: 'error',
+          title: 'SenangStart XR unavailable',
+          text: `Could not load the XR GUI library needed for <${primitive.type}>. Check your network connection and try again.`
+        });
+        return;
+      }
+    }
+    Events.emit('entitycreate', {
+      element: primitive.type,
+      components: { ...primitive.components }
+    });
   };
 
   observeSize() {
