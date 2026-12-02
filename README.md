@@ -1,19 +1,23 @@
 # SenangWebs A-Frame Editor
 
-A visual scene editor for [A-Frame](https://aframe.io), also branded **SenangWebs Webverse** in the interface. Build and refine 3D scenes in the browser with a scene tree, transform gizmos, component properties, and a texture library. This project adapts [A-Frame Inspector](https://github.com/aframevr/aframe-inspector) for the SenangWebs ecosystem.
+A visual scene editor for [A-Frame](https://aframe.io), branded **SenangWebs Webverse** in the interface. Create 3D scenes and XR interfaces in your browser with an entity palette, scene hierarchy, transform gizmos, component properties, and a texture library. Built on [A-Frame Inspector](https://github.com/aframevr/aframe-inspector) for the SenangWebs ecosystem.
 
-![SenangWebs Webverse Editor with scene tree, 3D viewport, and component properties](./senangwebs-webverse-editor.png)
+![SenangWebs Webverse Editor with the Add Entity palette, 3D viewport, and selected entity properties](./senangwebs-webverse-editor.png)
+
+[Quick start](#run-locally) · [Scene integration](#add-the-editor-to-a-scene) · [Editing workflow](#editing-workflow) · [Keyboard shortcuts](#keyboard-reference) · [Host API](#host-integration) · [Development](#development-and-builds)
 
 ## Features
 
 - **Scene hierarchy:** search by ID, tag, class, or CSS selector; expand and collapse entities; drag to reorder or reparent; toggle visibility; duplicate and delete.
-- **Entity creation:** add boxes, spheres, cylinders, cones, toruses, planes, images, text, lights, and empty entities from the primitive picker.
+- **Entity palette:** switch between **Add Entity** and **Hierarchy** tabs; add boxes, spheres, cylinders, cones, toruses, planes, images, text, lights, and empty entities.
+- **XR GUI widgets:** add SenangStart XR buttons, labels, inputs, toggles, radio buttons, checkboxes, sliders, progress indicators, flex containers, and a camera cursor.
 - **Visual transforms:** translate, rotate, and scale with viewport gizmos or numeric properties; switch between world and local transform space.
 - **Component editing:** edit entity IDs, visibility, transforms, and mixins; add and remove registered A-Frame components and edit their schema-based properties.
 - **Viewport tools:** perspective and six orthographic views, selection focusing, grid visibility, camera and light helpers, scene playback, and preview mode.
 - **Textures:** choose existing scene images, browse a searchable texture library, or load an image URL with a preview before adding it to the scene.
 - **Persistence:** explicitly save and restore browser drafts, download editable scene HTML, and see unsaved-change feedback.
 - **Host integration:** control the editor through `AFRAME.INSPECTOR`, including transaction-based undo and redo.
+- **Undo and redo:** reverse scene edits with Ctrl/Cmd+Z and restore them with Ctrl/Cmd+Shift+Z or Ctrl/Cmd+Y.
 
 ## Run locally
 
@@ -74,8 +78,8 @@ During local development, use `http://localhost:3333/dist/sw-webverse.js` as the
 
 ## Editing workflow
 
-1. Select an entity in the viewport or scene tree to open its properties. Double-click a tree entry or press **F** to focus the camera on it.
-2. Use **Add Entity** to choose a primitive. Edit its position, rotation, scale, material, and other components in the properties panel.
+1. Choose **Add Entity** to add a primitive or XR GUI widget. Switch to **Hierarchy** to search and organize existing entities.
+2. Select an entity in the viewport or hierarchy to open its properties. Edit its position, rotation, scale, material, and other components. Double-click a tree entry or press **F** to focus the camera on it.
 3. Drag the transform gizmo to move, rotate, or resize the selection. Use the camera dropdown to inspect it from another view.
 4. Organize entities in the scene tree. Drop near a row's top or bottom to reorder, or in its center to nest under that entity.
 5. Use **Play Scene / Pause Scene** to control playback while editing. The headset button switches to scene preview and returns to the editor; **Ctrl+Alt+I** also toggles modes.
@@ -113,6 +117,8 @@ Press **H** to open the shortcut dialog. Most scene shortcuts apply while the ed
 | D | Duplicate selected entity |
 | Delete / Backspace | Delete selected entity |
 | Ctrl/Cmd+C, Ctrl/Cmd+V | Copy and paste an entity within the editor |
+| Ctrl/Cmd+Z | Undo the last scene edit |
+| Ctrl/Cmd+Shift+Z / Ctrl/Cmd+Y | Redo a scene edit |
 | Ctrl/Cmd+F | Focus scene-tree search |
 | 0 | Toggle panels |
 | 1 | Perspective view |
@@ -123,7 +129,15 @@ Press **H** to open the shortcut dialog. Most scene shortcuts apply while the ed
 | H | Open shortcut help |
 | Ctrl+Alt+I | Toggle editor and scene preview |
 
-In the scene tree, **Up/Down**, **Home**, and **End** move selection; **Left/Right** collapse or expand entries. Dialogs support **Tab**, **Shift+Tab**, and **Escape**.
+In the scene tree, **Up/Down**, **Home**, and **End** move selection; **Left/Right** collapse or expand entries. When a scene-panel tab has focus, **Left/Right**, **Home**, and **End** switch tabs. Dialogs support **Tab**, **Shift+Tab**, and **Escape**.
+
+### Build XR interfaces
+
+Expand **XR GUI** in the **Add Entity** tab to browse interface widgets. The editor loads SenangStart XR `2.2.1` from jsDelivr when you first add a widget; a network connection is required unless the library is already registered on the page.
+
+Widgets appear in front of the current camera. Select a flex container, or a widget inside one, before adding another widget to place it within that layout. Adding **Cursor** attaches it to the current camera; choosing it again selects the existing cursor.
+
+New widgets use the editor's green accent, stored as scene attributes so it survives saving and export. HTML downloads retain the XR library script reference, and restoring a browser draft containing XR widgets loads the library before restoring the scene. Keep that script and its font assets accessible when sharing the scene.
 
 ## Configure the texture library
 
