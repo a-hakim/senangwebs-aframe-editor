@@ -51,6 +51,11 @@ export default class ModalHelp extends React.Component {
         { key: ['6'], description: 'Back view' },
         { key: ['7'], description: 'Front view' },
 
+        { key: ['ctrl | cmd', 'z'], description: 'Undo' },
+        {
+          key: ['ctrl | cmd', 'shift', 'z'],
+          description: 'Redo (also ctrl | cmd + y)'
+        },
         { key: ['ctrl | cmd', 's'], description: 'Save browser draft' },
         {
           key: ['ctrl | cmd', 'shift', 's'],

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
 import PrimitiveIcon from '../icons/Primitives';
@@ -16,6 +16,10 @@ export const PRIMITIVES = [
   { type: 'a-light', label: 'Light', icon: PrimitiveIcon.LIGHT },
   { type: 'a-entity', label: 'Empty', icon: PrimitiveIcon.EMPTY }
 ];
+
+// Flex containers draw no panel by default (opacity 0); give them a dark,
+// half-transparent backdrop so the group reads as one panel.
+const FLEX_PANEL = { 'panel-color': '#000000', opacity: 0.5 };
 
 // SenangStart XR GUI primitives (https://bookklik-technologies.github.io/senangstart-xr/).
 // `components` are the initial attributes so a new widget is visible and labelled.
@@ -108,7 +112,8 @@ export const XR_GUI = [
       height: 2,
       'flex-direction': 'column',
       'justify-content': 'center',
-      'align-items': 'center'
+      'align-items': 'center',
+      ...FLEX_PANEL
     }
   },
   {
@@ -121,7 +126,8 @@ export const XR_GUI = [
       height: 1.5,
       'flex-direction': 'row',
       'justify-content': 'center',
-      'align-items': 'center'
+      'align-items': 'center',
+      ...FLEX_PANEL
     }
   },
   {
@@ -132,17 +138,54 @@ export const XR_GUI = [
   }
 ];
 
+// Editor accent for XR GUI widgets, replacing SenangStart's blue defaults
+// (SXR.colors.primary #2563EB / secondary #0EA5E9). Written as attributes on
+// each new element so the colors persist in saved and exported scenes.
+export const XR_ACCENT = '#00FF99';
+export const XR_ACCENT_HOVER = '#00CC7A';
+
+// Accent-related attributes each primitive maps (from its registerPrimitive).
+const ACTIVE_HOVER = {
+  'active-color': XR_ACCENT,
+  'hover-color': XR_ACCENT_HOVER
+};
+const XR_ACCENT_ATTRIBUTES = {
+  'a-sxr-button': { ...ACTIVE_HOVER, 'focus-color': XR_ACCENT_HOVER },
+  'a-sxr-icon-button': ACTIVE_HOVER,
+  'a-sxr-icon-label-button': ACTIVE_HOVER,
+  'a-sxr-input': { 'border-hover-color': XR_ACCENT_HOVER },
+  'a-sxr-toggle': ACTIVE_HOVER,
+  'a-sxr-radio': ACTIVE_HOVER,
+  'a-sxr-checkbox': ACTIVE_HOVER,
+  'a-sxr-slider': ACTIVE_HOVER,
+  'a-sxr-vertical-slider': ACTIVE_HOVER,
+  'a-sxr-progress-bar': { 'active-color': XR_ACCENT },
+  'a-sxr-circle-loader': { 'active-color': XR_ACCENT },
+  'a-sxr-circle-timer': { 'active-color': XR_ACCENT },
+  'a-sxr-flex-container': ACTIVE_HOVER,
+  'a-sxr-cursor': ACTIVE_HOVER
+};
+
 export const ENTITY_CATEGORIES = [
   { id: 'primitives', label: 'Primitives', items: PRIMITIVES },
   {
     id: 'xr-gui',
     label: 'XR GUI',
-    items: XR_GUI.map((item) => ({ ...item, library: 'senangstart-xr' }))
+    items: XR_GUI.map((item) => ({
+      ...item,
+      library: 'senangstart-xr',
+      components: { ...XR_ACCENT_ATTRIBUTES[item.type], ...item.components }
+    }))
   }
 ];
 
 export default function AddEntityPanel({ id, labelledBy, onSelectPrimitive }) {
   const [collapsed, setCollapsed] = useState(() => new Set());
+  // Key of the item being added while its library loads, to show progress
+  // and ignore repeat clicks that would add duplicates.
+  const [pending, setPending] = useState(null);
+  // Clicks can arrive before the re-render that would show `pending`.
+  const pendingRef = useRef(null);
   const toggleCategory = (categoryId) =>
     setCollapsed((previous) => {
       const next = new Set(previous);
@@ -151,12 +194,25 @@ export default function AddEntityPanel({ id, labelledBy, onSelectPrimitive }) {
       return next;
     });
 
+  const select = async (primitive, key) => {
+    if (pendingRef.current) return;
+    pendingRef.current = key;
+    setPending(key);
+    try {
+      await onSelectPrimitive(primitive);
+    } finally {
+      pendingRef.current = null;
+      setPending(null);
+    }
+  };
+
   return (
     <div
       id={id}
-      className="add-entity-panel"
+      className={clsx('add-entity-panel', { busy: pending })}
       role="tabpanel"
       aria-labelledby={labelledBy}
+      aria-busy={Boolean(pending)}
     >
       {ENTITY_CATEGORIES.map((category) => {
         const isCollapsed = collapsed.has(category.id);
@@ -181,25 +237,33 @@ export default function AddEntityPanel({ id, labelledBy, onSelectPrimitive }) {
               <span className="add-entity-category-caret" aria-hidden="true" />
             </button>
             <div id={contentId} className="primitive-grid" hidden={isCollapsed}>
-              {category.items.map((primitive) => (
-                <button
-                  type="button"
-                  key={primitive.id || primitive.type}
-                  className="primitive-button"
-                  onClick={() => onSelectPrimitive(primitive)}
-                  title={`Add ${primitive.label} (<${primitive.type}>)`}
-                >
-                  {typeof primitive.icon === 'string' ? (
-                    <div
-                      className="primitive-icon"
-                      dangerouslySetInnerHTML={{ __html: primitive.icon }}
-                    />
-                  ) : (
-                    primitive.icon
-                  )}
-                  <span className="primitive-label">{primitive.label}</span>
-                </button>
-              ))}
+              {category.items.map((primitive) => {
+                const key = `${category.id}:${primitive.id || primitive.type}`;
+                const isPending = pending === key;
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    className={clsx('primitive-button', {
+                      loading: isPending
+                    })}
+                    onClick={() => select(primitive, key)}
+                    aria-busy={isPending}
+                    aria-disabled={Boolean(pending)}
+                    title={`Add ${primitive.label} (<${primitive.type}>)`}
+                  >
+                    {typeof primitive.icon === 'string' ? (
+                      <div
+                        className="primitive-icon"
+                        dangerouslySetInnerHTML={{ __html: primitive.icon }}
+                      />
+                    ) : (
+                      primitive.icon
+                    )}
+                    <span className="primitive-label">{primitive.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </section>
         );

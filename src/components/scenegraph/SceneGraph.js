@@ -10,6 +10,11 @@ import AddEntityPanel from './AddEntityPanel';
 import Events, { createEventScope } from '../../lib/Events';
 import { record, whenLoaded } from '../../lib/history';
 import { loadSenangStartXR } from '../../lib/senangstartXR';
+import {
+  adoptDefaultCamera,
+  getPlacedWidgetPositions,
+  getXRGuiPlacement
+} from '../../lib/xrGui';
 
 const ROW_HEIGHT = 40;
 const OVERSCAN = 5;
@@ -106,12 +111,33 @@ export default class SceneGraph extends React.Component {
         });
         return;
       }
+      this.addXRGuiWidget(primitive);
+      return;
     }
     Events.emit('entitycreate', {
       element: primitive.type,
       components: { ...primitive.components }
     });
   };
+
+  addXRGuiWidget(primitive) {
+    const cameraEl = AFRAME.INSPECTOR?.currentCameraEl;
+    const placement = getXRGuiPlacement(primitive, {
+      selectedEntity: this.props.selectedEntity,
+      cameraEl,
+      occupied: getPlacedWidgetPositions(this.props.scene)
+    });
+    if (placement.existing) {
+      AFRAME.INSPECTOR.selectEntity(placement.existing);
+      return;
+    }
+    if (placement.adoptCamera) adoptDefaultCamera(cameraEl);
+    Events.emit('entitycreate', {
+      element: primitive.type,
+      parent: placement.parent,
+      components: placement.components
+    });
+  }
 
   observeSize() {
     this.resizeObserver?.disconnect();

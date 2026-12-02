@@ -16,6 +16,13 @@ export function isSenangStartXRLoaded() {
   return Boolean(window.AFRAME?.components?.['sxr-item']);
 }
 
+/** Whether a scene (element tree) contains SenangStart XR widgets. */
+export function usesSenangStartXR(root) {
+  return Array.from(root?.querySelectorAll?.('*') || []).some((el) =>
+    el.tagName.toLowerCase().startsWith('a-sxr-')
+  );
+}
+
 export function loadSenangStartXR() {
   if (isSenangStartXRLoaded()) return Promise.resolve();
   if (loading) return loading;

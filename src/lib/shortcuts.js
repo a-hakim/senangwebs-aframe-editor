@@ -21,6 +21,16 @@ function shouldCaptureKeyEvent(event) {
   );
 }
 
+const NON_TEXT_INPUTS = ['checkbox', 'radio', 'button', 'submit', 'reset'];
+
+// Whether the key event goes to a field with its own text undo.
+function isTextEditing(target) {
+  if (!target?.closest) return false;
+  if (target.closest('textarea, select, [contenteditable="true"]')) return true;
+  const input = target.closest('input');
+  return Boolean(input && !NON_TEXT_INPUTS.includes(input.type));
+}
+
 export const Shortcuts = {
   enabled: false,
   shortcuts: {
@@ -153,6 +163,23 @@ export const Shortcuts = {
       requestAnimationFrame(() => document.getElementById('filter')?.focus());
       return;
     }
+    // Undo/redo run before shouldCaptureKeyEvent, which skips focused buttons:
+    // focus usually stays on the button that made the change. Text fields keep
+    // their native undo.
+    const key = event.key.toLowerCase();
+    if (command && !event.altKey && (key === 'z' || key === 'y')) {
+      if (isTextEditing(event.target)) return;
+      event.preventDefault();
+      const redo = key === 'y' || event.shiftKey;
+      const inspector = AFRAME.INSPECTOR;
+      if (redo ? inspector.canRedo() : inspector.canUndo()) {
+        (redo ? inspector.redo() : inspector.undo()).catch((error) =>
+          console.error(error)
+        );
+      }
+      return;
+    }
+
     if (!shouldCaptureKeyEvent(event) || !AFRAME.INSPECTOR.opened) {
       return;
     }

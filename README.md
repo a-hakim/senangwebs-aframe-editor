@@ -184,7 +184,7 @@ editor.toggle();
 
 ### Undo and redo API
 
-Undo and redo are exposed through the API; the editor does not add undo/redo buttons or keyboard shortcuts.
+Undo and redo are exposed through the API and bound to <kbd>Ctrl/Cmd</kbd>+<kbd>Z</kbd> (undo) and <kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl/Cmd</kbd>+<kbd>Y</kbd> (redo). Text fields keep their own text undo. The editor does not add undo/redo buttons.
 
 ```js
 const editor = AFRAME.INSPECTOR;

@@ -543,6 +543,7 @@ export function getComponentClipboardRepresentation(entity, componentName) {
  * Helper function to add a new entity with a list of components
  * @param  {object} definition Entity definition to add, only components is required:
  *   {element: 'a-entity', id: "hbiuSdYL2", class: "box", components: {geometry: 'primitive:box'}}
+ *   An optional `parent` element receives the entity instead of the scene.
  * @return {Element} Entity created
  */
 export function createEntity(definition, cb) {
@@ -567,7 +568,7 @@ export function createEntity(definition, cb) {
       cb?.(entity);
     });
 
-    AFRAME.scenes[0].appendChild(entity);
+    (definition.parent || AFRAME.scenes[0]).appendChild(entity);
 
     return entity;
   });

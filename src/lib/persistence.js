@@ -1,6 +1,7 @@
 import Events, { createEventScope } from './Events';
 import { getEntityClipboardRepresentation } from './entity';
 import { saveString } from './utils';
+import { loadSenangStartXR, usesSenangStartXR } from './senangstartXR';
 
 export class ScenePersistence {
   constructor(inspector) {
@@ -156,6 +157,15 @@ export class ScenePersistence {
       this.error = 'This draft is invalid. Your current scene has been kept.';
       this.publish();
       return false;
+    }
+    // XR GUI widgets need their library registered, or they come back as
+    // inert elements. A load failure is reported but does not block the draft.
+    if (usesSenangStartXR(savedScene)) {
+      try {
+        await loadSenangStartXR();
+      } catch (error) {
+        console.error(error);
+      }
     }
     this.suspended = true;
     const previous = this.scene;

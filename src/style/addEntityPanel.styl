@@ -63,6 +63,13 @@ $addMuted = #8C8C8D
   .add-entity-category.collapsed .add-entity-category-caret
     transform rotate(-90deg)
 
+  .add-entity-panel.busy
+    cursor progress
+
+    .primitive-button:not(.loading)
+      cursor progress
+      opacity 0.5
+
   .primitive-grid
     display grid
     grid-template-columns repeat(2, minmax(0, 1fr))
@@ -117,3 +124,21 @@ $addMuted = #8C8C8D
 
       .primitive-icon svg
         color $primary
+
+  .primitive-button.loading
+    border-color $primary
+    color $primary
+
+    .primitive-icon svg
+      animation add-entity-pulse 1s ease-in-out infinite alternate
+      color $primary
+
+@keyframes add-entity-pulse
+  from
+    opacity 1
+  to
+    opacity 0.35
+
+@media (prefers-reduced-motion: reduce)
+  #scenegraph .primitive-button.loading .primitive-icon svg
+    animation none
